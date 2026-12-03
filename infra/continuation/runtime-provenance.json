@@ -1,0 +1,13 @@
+{
+  "engineCommit": "5e37b55d69b05ea6bb6518f31f22e2f2b61d6b8f",
+  "ggmlCommit": "60f49e09ce67df544831a357b654318ec2722fb0",
+  "patches": {
+    "semantic-tail-coverage.patch": "5618a0b76987d6f1b37fc78288bdfe60bc85aa6bf021e13c910555e20a65a5c1",
+    "runtime-input-lifetime.patch": "0cc6de87e22b4ebc1712de99b60098aabc21ad43c755566df476db3457a4a026",
+    "continuation-prefix-budget.patch.json": "717f6dbc0ec6348cc17f6c59923ac6f2cad1c0a800e8393a838ba85594f9d6c3"
+  },
+  "modelsManifestSha256": "ec5227ab7d1755feafdd8ec860817302040f25b3f52796c4ca0d75fffa65f4df",
+  "scope": "private personal music; no commercial claims",
+  "gpuQualified": false,
+  "semanticBudgetBasis": "abc-prefix-added-bars-final-clock-v1"
+}

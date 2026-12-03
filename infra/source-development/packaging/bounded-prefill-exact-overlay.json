@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "serviceroad.source-developed.exact-native-overlay.v1",
+  "baseSourcePinsSha256": "49eff33119de68dfad1243141445b1c5297c313dea4fa8da109701c9cb09f41d",
+  "files": [
+    {
+      "path": "include/yue2/autoregressive.h",
+      "beforeSha256": "419e1c22d87edbcdc8f5d600cbfc18f5d7b641ec239d36f73d9c7edae4ab8efe",
+      "afterSha256": "1460d3cc316dd68ec8aeb2922241c6d9aac9ba33d8d1cf7a494aaa015ab76f9d",
+      "replacements": [
+        {
+          "before": "    // boundary can look for one. reached_end is set, because a forced stop at a\n    // boundary leaves a complete result rather than a truncated one.\n    std::function<bool(const std::vector<std::int32_t> & history)> force_stop;\n};\n\nclass AutoregressiveSession {\n",
+          "after": "    // boundary can look for one. reached_end is set, because a forced stop at a\n    // boundary leaves a complete result rather than a truncated one.\n    std::function<bool(const std::vector<std::int32_t> & history)> force_stop;\n    // Zero preserves the original full-prefix prefill. A positive bound\n    // splits only the same request's prefill into causal KV-cache appends.\n    // It never omits source tokens or reuses KV after conditioning changes.\n    std::uint32_t prefill_chunk_tokens = 0;\n    std::function<void(std::uint32_t consumed, std::uint32_t total)> on_prefill_progress = {};\n};\n\nclass AutoregressiveSession {\n"
+        }
+      ]
+    },
+    {
+      "path": "src/autoregressive.cpp",
+      "beforeSha256": "56eafb370cfbf7d22f78a234def3c7d16ff00d0b3cb6437161efe4fd702efb22",
+      "afterSha256": "563543b052802f5ee437d4d6205e9895fe818ea568af50e24bbd9d7526020106",
+      "replacements": [
+        {
+          "before": "    return candidates.back().token;\n}\n\nvoid validate_request(\n    const std::vector<std::int32_t> & prefix,\n    const GenerationSampling & sampling) {\n",
+          "after": "    return candidates.back().token;\n}\n\n// Preserve the entire causal prefix while bounding each prefill graph. This\n// does not share caches across requests or change the sampling distribution's\n// intended conditioning. Floating-point/kernel parity still needs qualification.\ntemplate <typename Append>\nstd::vector<float> prefill_complete_prefix(\n    AutoregressiveSession & session,\n    const std::vector<std::int32_t> & prefix,\n    const AutoregressiveControl & control,\n    const Append & append) {\n    if (control.prefill_chunk_tokens > 24576) {\n        throw std::invalid_argument(\"YuE2 prefill chunk must be in [0,24576]\");\n    }\n    const auto chunk = control.prefill_chunk_tokens == 0\n        ? prefix.size()\n        : static_cast<std::size_t>(control.prefill_chunk_tokens);\n    std::vector<float> logits;\n    for (std::size_t begin = 0; begin < prefix.size(); begin += chunk) {\n        if (control.should_cancel && control.should_cancel()) {\n            throw std::runtime_error(\"YuE2 generation cancelled during prefill\");\n        }\n        const auto end = std::min(begin + chunk, prefix.size());\n        logits = append(session, std::vector<std::int32_t>(\n            prefix.begin() + static_cast<std::ptrdiff_t>(begin),\n            prefix.begin() + static_cast<std::ptrdiff_t>(end)));\n        if (control.on_prefill_progress) {\n            control.on_prefill_progress(static_cast<std::uint32_t>(end),\n                                        static_cast<std::uint32_t>(prefix.size()));\n        }\n    }\n    return logits;\n}\n\nvoid validate_request(\n    const std::vector<std::int32_t> & prefix,\n    const GenerationSampling & sampling) {\n"
+        },
+        {
+          "before": "                                 const std::vector<std::int32_t> & ids) {\n        return target.impl_->state->append(target.impl_->cache, ids, slice);\n    };\n    auto logits = append(*session, prefix);\n    std::mt19937_64 random(seed);\n    AutoregressiveResult result;\n    result.tokens.reserve(sampling.max_tokens);\n",
+          "after": "                                 const std::vector<std::int32_t> & ids) {\n        return target.impl_->state->append(target.impl_->cache, ids, slice);\n    };\n    auto logits = prefill_complete_prefix(*session, prefix, control, append);\n    std::mt19937_64 random(seed);\n    AutoregressiveResult result;\n    result.tokens.reserve(sampling.max_tokens);\n"
+        },
+        {
+          "before": "                                 const std::vector<std::int32_t> & ids) {\n        return target.impl_->state->append(target.impl_->cache, ids, slice);\n    };\n    auto positive_logits = append(*positive, positive_prefix);\n    auto negative_logits = append(*negative, negative_prefix);\n    std::vector<float> guided(kGenerationVocabSize);\n    std::mt19937_64 random(seed);\n    AutoregressiveResult result;\n",
+          "after": "                                 const std::vector<std::int32_t> & ids) {\n        return target.impl_->state->append(target.impl_->cache, ids, slice);\n    };\n    auto positive_logits = prefill_complete_prefix(*positive, positive_prefix, control, append);\n    auto negative_logits = prefill_complete_prefix(*negative, negative_prefix, control, append);\n    std::vector<float> guided(kGenerationVocabSize);\n    std::mt19937_64 random(seed);\n    AutoregressiveResult result;\n"
+        }
+      ]
+    }
+  ]
+}

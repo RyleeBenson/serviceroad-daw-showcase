@@ -1,0 +1,5248 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "intent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "requestedOutcome": {
+          "type": "string"
+        },
+        "hardRequirements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "capability": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "capability",
+              "description"
+            ]
+          }
+        },
+        "softGoals": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ownerBriefReference": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "requestedOutcome",
+        "hardRequirements",
+        "softGoals",
+        "ownerBriefReference"
+      ]
+    },
+    "materials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "sourceReferences": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "referenceId": {
+                  "type": "string"
+                },
+                "contentHash": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "referenceId",
+                "contentHash"
+              ]
+            }
+          },
+          "observationIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "roleProposal": {
+            "type": "string"
+          },
+          "intentOrigin": {
+            "type": "string",
+            "enum": [
+              "owner",
+              "evidence",
+              "inference"
+            ]
+          },
+          "preserveDimensions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "performance_identity",
+                "pitch_contour",
+                "rhythm_articulation",
+                "harmony",
+                "timbre_texture",
+                "timing",
+                "energy",
+                "structure"
+              ]
+            }
+          },
+          "changeDimensions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "performance_identity",
+                "pitch_contour",
+                "rhythm_articulation",
+                "harmony",
+                "timbre_texture",
+                "timing",
+                "energy",
+                "structure"
+              ]
+            }
+          },
+          "uncertainDimensions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "performance_identity",
+                "pitch_contour",
+                "rhythm_articulation",
+                "harmony",
+                "timbre_texture",
+                "timing",
+                "energy",
+                "structure"
+              ]
+            }
+          },
+          "omittedReason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "sourceReferences",
+          "observationIds",
+          "roleProposal",
+          "intentOrigin",
+          "preserveDimensions",
+          "changeDimensions",
+          "uncertainDimensions"
+        ]
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "materialIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "musicalRelationship": {
+            "type": "string"
+          },
+          "evidenceIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confidence": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "materialIds",
+          "musicalRelationship",
+          "evidenceIds",
+          "confidence"
+        ]
+      }
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "dependencies": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "use_reference_traits"
+                ]
+              },
+              "materialIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "compositionTargets": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                }
+              },
+              "sourceRanges": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "referenceId": {
+                      "type": "string"
+                    },
+                    "originalSha256": {
+                      "type": "string"
+                    },
+                    "startSample": {
+                      "type": "integer"
+                    },
+                    "endSample": {
+                      "type": "integer"
+                    },
+                    "sampleRateHz": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "referenceId",
+                    "originalSha256",
+                    "startSample",
+                    "endSample",
+                    "sampleRateHz"
+                  ]
+                }
+              },
+              "destinationScope": {
+                "type": "string",
+                "enum": [
+                  "song",
+                  "selected_material"
+                ]
+              },
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "traits": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "materialId": {
+                          "type": "string"
+                        },
+                        "dimension": {
+                          "type": "string",
+                          "enum": [
+                            "performance_identity",
+                            "pitch_contour",
+                            "rhythm_articulation",
+                            "harmony",
+                            "timbre_texture",
+                            "timing",
+                            "energy",
+                            "structure"
+                          ]
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "observationIds": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "materialId",
+                        "dimension",
+                        "description",
+                        "observationIds"
+                      ]
+                    }
+                  },
+                  "acknowledgedAdvisory": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "traits",
+                  "acknowledgedAdvisory"
+                ]
+              },
+              "preserveAssertions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "materialId": {
+                      "type": "string"
+                    },
+                    "dimension": {
+                      "type": "string",
+                      "enum": [
+                        "performance_identity",
+                        "pitch_contour",
+                        "rhythm_articulation",
+                        "harmony",
+                        "timbre_texture",
+                        "timing",
+                        "energy",
+                        "structure"
+                      ]
+                    },
+                    "guarantee": {
+                      "type": "string",
+                      "enum": [
+                        "direction",
+                        "exact_score",
+                        "exact_pcm"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "materialId",
+                    "dimension",
+                    "guarantee"
+                  ]
+                }
+              },
+              "expectedAudibleChange": {
+                "type": "string"
+              },
+              "requiredCapabilities": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "evidenceIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "unresolvedAssumptions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "dependencies",
+              "kind",
+              "materialIds",
+              "compositionTargets",
+              "sourceRanges",
+              "destinationScope",
+              "parameters",
+              "preserveAssertions",
+              "expectedAudibleChange",
+              "requiredCapabilities",
+              "evidenceIds",
+              "unresolvedAssumptions"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "dependencies": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "transcribe_to_editable_material"
+                ]
+              },
+              "materialIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "compositionTargets": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                }
+              },
+              "sourceRanges": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "referenceId": {
+                      "type": "string"
+                    },
+                    "originalSha256": {
+                      "type": "string"
+                    },
+                    "startSample": {
+                      "type": "integer"
+                    },
+                    "endSample": {
+                      "type": "integer"
+                    },
+                    "sampleRateHz": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "referenceId",
+                    "originalSha256",
+                    "startSample",
+                    "endSample",
+                    "sampleRateHz"
+                  ]
+                }
+              },
+              "destinationScope": {
+                "type": "string",
+                "enum": [
+                  "song",
+                  "selected_material"
+                ]
+              },
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {},
+                "required": []
+              },
+              "preserveAssertions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "materialId": {
+                      "type": "string"
+                    },
+                    "dimension": {
+                      "type": "string",
+                      "enum": [
+                        "performance_identity",
+                        "pitch_contour",
+                        "rhythm_articulation",
+                        "harmony",
+                        "timbre_texture",
+                        "timing",
+                        "energy",
+                        "structure"
+                      ]
+                    },
+                    "guarantee": {
+                      "type": "string",
+                      "enum": [
+                        "direction",
+                        "exact_score",
+                        "exact_pcm"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "materialId",
+                    "dimension",
+                    "guarantee"
+                  ]
+                }
+              },
+              "expectedAudibleChange": {
+                "type": "string"
+              },
+              "requiredCapabilities": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "evidenceIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "unresolvedAssumptions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "dependencies",
+              "kind",
+              "materialIds",
+              "compositionTargets",
+              "sourceRanges",
+              "destinationScope",
+              "parameters",
+              "preserveAssertions",
+              "expectedAudibleChange",
+              "requiredCapabilities",
+              "evidenceIds",
+              "unresolvedAssumptions"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "dependencies": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "place_original_audio"
+                ]
+              },
+              "materialIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "compositionTargets": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                }
+              },
+              "sourceRanges": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "referenceId": {
+                      "type": "string"
+                    },
+                    "originalSha256": {
+                      "type": "string"
+                    },
+                    "startSample": {
+                      "type": "integer"
+                    },
+                    "endSample": {
+                      "type": "integer"
+                    },
+                    "sampleRateHz": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "referenceId",
+                    "originalSha256",
+                    "startSample",
+                    "endSample",
+                    "sampleRateHz"
+                  ]
+                }
+              },
+              "destinationScope": {
+                "type": "string",
+                "enum": [
+                  "song",
+                  "selected_material"
+                ]
+              },
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "operations": {
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "add_track"
+                              ]
+                            },
+                            "track": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": "string"
+                                },
+                                "kind": {
+                                  "type": "string",
+                                  "enum": [
+                                    "mix",
+                                    "native_track",
+                                    "estimated_stem",
+                                    "sample"
+                                  ]
+                                },
+                                "role": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "muted": {
+                                  "type": "boolean"
+                                },
+                                "solo": {
+                                  "type": "boolean"
+                                },
+                                "gainDb": {
+                                  "type": "number"
+                                },
+                                "pan": {
+                                  "type": "number"
+                                },
+                                "locks": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name",
+                                "kind",
+                                "role",
+                                "muted",
+                                "solo",
+                                "gainDb",
+                                "pan",
+                                "locks"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "track"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "place_clip"
+                              ]
+                            },
+                            "clip": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "trackId": {
+                                  "type": "string"
+                                },
+                                "source": {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "assetId": {
+                                      "type": "string"
+                                    },
+                                    "sha256": {
+                                      "type": "string"
+                                    },
+                                    "sampleRateHz": {
+                                      "type": "integer"
+                                    },
+                                    "startSample": {
+                                      "type": "integer"
+                                    },
+                                    "endSample": {
+                                      "type": "integer"
+                                    }
+                                  },
+                                  "required": [
+                                    "assetId",
+                                    "sha256",
+                                    "sampleRateHz",
+                                    "startSample",
+                                    "endSample"
+                                  ]
+                                },
+                                "timelineStartFrame": {
+                                  "type": "integer"
+                                },
+                                "playbackRate": {
+                                  "type": "integer",
+                                  "enum": [
+                                    1
+                                  ]
+                                },
+                                "muted": {
+                                  "type": "boolean"
+                                },
+                                "gainDb": {
+                                  "type": "number"
+                                },
+                                "pan": {
+                                  "type": "number"
+                                },
+                                "fadeInFrames": {
+                                  "type": "integer"
+                                },
+                                "fadeOutFrames": {
+                                  "type": "integer"
+                                },
+                                "locks": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "trackId",
+                                "source",
+                                "timelineStartFrame",
+                                "playbackRate",
+                                "muted",
+                                "gainDb",
+                                "pan",
+                                "fadeInFrames",
+                                "fadeOutFrames",
+                                "locks"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "clip"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "move_clip"
+                              ]
+                            },
+                            "clipId": {
+                              "type": "string"
+                            },
+                            "timelineStartFrame": {
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "clipId",
+                            "timelineStartFrame"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "trim_clip"
+                              ]
+                            },
+                            "clipId": {
+                              "type": "string"
+                            },
+                            "startSample": {
+                              "type": "integer"
+                            },
+                            "endSample": {
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "clipId",
+                            "startSample",
+                            "endSample"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "split_clip"
+                              ]
+                            },
+                            "clipId": {
+                              "type": "string"
+                            },
+                            "splitSample": {
+                              "type": "integer"
+                            },
+                            "leftClipId": {
+                              "type": "string"
+                            },
+                            "rightClipId": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "clipId",
+                            "splitSample",
+                            "leftClipId",
+                            "rightClipId"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "duplicate_clip"
+                              ]
+                            },
+                            "clipId": {
+                              "type": "string"
+                            },
+                            "newClipId": {
+                              "type": "string"
+                            },
+                            "timelineStartFrame": {
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "clipId",
+                            "newClipId",
+                            "timelineStartFrame"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "remove_clip"
+                              ]
+                            },
+                            "clipId": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "clipId"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "set_clip"
+                              ]
+                            },
+                            "clipId": {
+                              "type": "string"
+                            },
+                            "patch": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "muted": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "muted"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "clipId",
+                            "patch"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "set_clip"
+                              ]
+                            },
+                            "clipId": {
+                              "type": "string"
+                            },
+                            "patch": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "gainDb": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "gainDb"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "clipId",
+                            "patch"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "set_clip"
+                              ]
+                            },
+                            "clipId": {
+                              "type": "string"
+                            },
+                            "patch": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "pan": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "pan"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "clipId",
+                            "patch"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "set_clip"
+                              ]
+                            },
+                            "clipId": {
+                              "type": "string"
+                            },
+                            "patch": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "fadeInFrames": {
+                                  "type": "integer"
+                                }
+                              },
+                              "required": [
+                                "fadeInFrames"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "clipId",
+                            "patch"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "set_clip"
+                              ]
+                            },
+                            "clipId": {
+                              "type": "string"
+                            },
+                            "patch": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "fadeOutFrames": {
+                                  "type": "integer"
+                                }
+                              },
+                              "required": [
+                                "fadeOutFrames"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "clipId",
+                            "patch"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "set_track"
+                              ]
+                            },
+                            "trackId": {
+                              "type": "string"
+                            },
+                            "patch": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "name"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "trackId",
+                            "patch"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "set_track"
+                              ]
+                            },
+                            "trackId": {
+                              "type": "string"
+                            },
+                            "patch": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "muted": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "muted"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "trackId",
+                            "patch"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "set_track"
+                              ]
+                            },
+                            "trackId": {
+                              "type": "string"
+                            },
+                            "patch": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "solo": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "solo"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "trackId",
+                            "patch"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "set_track"
+                              ]
+                            },
+                            "trackId": {
+                              "type": "string"
+                            },
+                            "patch": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "gainDb": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "gainDb"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "trackId",
+                            "patch"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "set_track"
+                              ]
+                            },
+                            "trackId": {
+                              "type": "string"
+                            },
+                            "patch": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "pan": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "pan"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "trackId",
+                            "patch"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "required": []
+              },
+              "preserveAssertions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "materialId": {
+                      "type": "string"
+                    },
+                    "dimension": {
+                      "type": "string",
+                      "enum": [
+                        "performance_identity",
+                        "pitch_contour",
+                        "rhythm_articulation",
+                        "harmony",
+                        "timbre_texture",
+                        "timing",
+                        "energy",
+                        "structure"
+                      ]
+                    },
+                    "guarantee": {
+                      "type": "string",
+                      "enum": [
+                        "direction",
+                        "exact_score",
+                        "exact_pcm"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "materialId",
+                    "dimension",
+                    "guarantee"
+                  ]
+                }
+              },
+              "expectedAudibleChange": {
+                "type": "string"
+              },
+              "requiredCapabilities": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "evidenceIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "unresolvedAssumptions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "dependencies",
+              "kind",
+              "materialIds",
+              "compositionTargets",
+              "sourceRanges",
+              "destinationScope",
+              "parameters",
+              "preserveAssertions",
+              "expectedAudibleChange",
+              "requiredCapabilities",
+              "evidenceIds",
+              "unresolvedAssumptions"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "dependencies": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "edit_composition"
+                ]
+              },
+              "materialIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "compositionTargets": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                }
+              },
+              "sourceRanges": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "referenceId": {
+                      "type": "string"
+                    },
+                    "originalSha256": {
+                      "type": "string"
+                    },
+                    "startSample": {
+                      "type": "integer"
+                    },
+                    "endSample": {
+                      "type": "integer"
+                    },
+                    "sampleRateHz": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "referenceId",
+                    "originalSha256",
+                    "startSample",
+                    "endSample",
+                    "sampleRateHz"
+                  ]
+                }
+              },
+              "destinationScope": {
+                "type": "string",
+                "enum": [
+                  "song",
+                  "selected_material"
+                ]
+              },
+              "parameters": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "compositionHash": {
+                        "type": "string"
+                      },
+                      "partIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                        }
+                      },
+                      "eventIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                        }
+                      }
+                    },
+                    "required": [
+                      "compositionHash",
+                      "partIds",
+                      "eventIds"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "schemaVersion": {
+                        "type": "integer",
+                        "enum": [
+                          2
+                        ]
+                      },
+                      "baseRevisionId": {
+                        "type": "string"
+                      },
+                      "planHash": {
+                        "type": "string"
+                      },
+                      "compositionHash": {
+                        "type": "string"
+                      },
+                      "commands": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 32,
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "edit_rational_composition"
+                              ]
+                            },
+                            "occurrenceId": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                            },
+                            "partId": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                            },
+                            "allowedChanges": {
+                              "type": "array",
+                              "minItems": 1,
+                              "maxItems": 3,
+                              "items": {
+                                "type": "string",
+                                "enum": [
+                                  "pitch",
+                                  "timing",
+                                  "dynamics"
+                                ]
+                              }
+                            },
+                            "changes": {
+                              "type": "array",
+                              "minItems": 1,
+                              "maxItems": 256,
+                              "items": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "eventId": {
+                                    "type": "string",
+                                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                                  },
+                                  "midi": {
+                                    "type": [
+                                      "integer",
+                                      "null"
+                                    ]
+                                  },
+                                  "pitchesMidi": {
+                                    "type": [
+                                      "array",
+                                      "null"
+                                    ],
+                                    "items": {
+                                      "type": "integer"
+                                    }
+                                  },
+                                  "startBeat": {
+                                    "anyOf": [
+                                      {
+                                        "type": "object",
+                                        "additionalProperties": false,
+                                        "properties": {
+                                          "n": {
+                                            "type": "integer"
+                                          },
+                                          "d": {
+                                            "type": "integer"
+                                          }
+                                        },
+                                        "required": [
+                                          "n",
+                                          "d"
+                                        ]
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "durationBeats": {
+                                    "anyOf": [
+                                      {
+                                        "type": "object",
+                                        "additionalProperties": false,
+                                        "properties": {
+                                          "n": {
+                                            "type": "integer"
+                                          },
+                                          "d": {
+                                            "type": "integer"
+                                          }
+                                        },
+                                        "required": [
+                                          "n",
+                                          "d"
+                                        ]
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "velocity": {
+                                    "type": [
+                                      "integer",
+                                      "null"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "eventId",
+                                  "midi",
+                                  "pitchesMidi",
+                                  "startBeat",
+                                  "durationBeats",
+                                  "velocity"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "occurrenceId",
+                            "partId",
+                            "allowedChanges",
+                            "changes"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "schemaVersion",
+                      "baseRevisionId",
+                      "planHash",
+                      "compositionHash",
+                      "commands"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "schemaVersion": {
+                        "type": "integer",
+                        "enum": [
+                          3
+                        ]
+                      },
+                      "baseRevisionId": {
+                        "type": "string"
+                      },
+                      "planHash": {
+                        "type": "string"
+                      },
+                      "compositionHash": {
+                        "type": "string"
+                      },
+                      "commands": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 1,
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "edit_rational_structure"
+                              ]
+                            },
+                            "action": {
+                              "type": "string",
+                              "enum": [
+                                "insert",
+                                "replace",
+                                "extend",
+                                "reorder"
+                              ]
+                            },
+                            "sourceOccurrenceId": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                            },
+                            "targetOccurrenceId": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                            },
+                            "newOccurrenceId": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                            },
+                            "occurrenceOrder": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                              },
+                              "maxItems": 128
+                            },
+                            "repeatCount": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 8
+                            },
+                            "transitionIntent": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 2000
+                            },
+                            "endingIntent": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 2000
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "action",
+                            "sourceOccurrenceId",
+                            "targetOccurrenceId",
+                            "newOccurrenceId",
+                            "occurrenceOrder",
+                            "repeatCount",
+                            "transitionIntent",
+                            "endingIntent"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "schemaVersion",
+                      "baseRevisionId",
+                      "planHash",
+                      "compositionHash",
+                      "commands"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "schemaVersion": {
+                        "type": "integer",
+                        "enum": [
+                          4
+                        ]
+                      },
+                      "baseRevisionId": {
+                        "type": "string"
+                      },
+                      "planHash": {
+                        "type": "string"
+                      },
+                      "compositionHash": {
+                        "type": "string"
+                      },
+                      "commands": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 1,
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "replace_rational_phrase"
+                              ]
+                            },
+                            "occurrenceId": {
+                              "type": "string"
+                            },
+                            "partId": {
+                              "type": "string"
+                            },
+                            "voiceId": {
+                              "type": "string"
+                            },
+                            "startBeat": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "n": {
+                                  "type": "integer"
+                                },
+                                "d": {
+                                  "type": "integer"
+                                }
+                              },
+                              "required": [
+                                "n",
+                                "d"
+                              ]
+                            },
+                            "endBeat": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "n": {
+                                  "type": "integer"
+                                },
+                                "d": {
+                                  "type": "integer"
+                                }
+                              },
+                              "required": [
+                                "n",
+                                "d"
+                              ]
+                            },
+                            "baseCompositionSha256": {
+                              "type": "string"
+                            },
+                            "basePhraseSha256": {
+                              "type": "string"
+                            },
+                            "eventIds": {
+                              "type": "array",
+                              "minItems": 1,
+                              "maxItems": 16384,
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "events": {
+                              "type": "array",
+                              "minItems": 1,
+                              "maxItems": 256,
+                              "items": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "type": "string",
+                                    "enum": [
+                                      "note",
+                                      "chord",
+                                      "rest"
+                                    ]
+                                  },
+                                  "startBeat": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "n": {
+                                        "type": "integer"
+                                      },
+                                      "d": {
+                                        "type": "integer"
+                                      }
+                                    },
+                                    "required": [
+                                      "n",
+                                      "d"
+                                    ]
+                                  },
+                                  "durationBeats": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "n": {
+                                        "type": "integer"
+                                      },
+                                      "d": {
+                                        "type": "integer"
+                                      }
+                                    },
+                                    "required": [
+                                      "n",
+                                      "d"
+                                    ]
+                                  },
+                                  "midi": {
+                                    "type": [
+                                      "integer",
+                                      "null"
+                                    ]
+                                  },
+                                  "pitchesMidi": {
+                                    "type": [
+                                      "array",
+                                      "null"
+                                    ],
+                                    "items": {
+                                      "type": "integer"
+                                    }
+                                  },
+                                  "velocity": {
+                                    "type": [
+                                      "integer",
+                                      "null"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "startBeat",
+                                  "durationBeats",
+                                  "midi",
+                                  "pitchesMidi",
+                                  "velocity"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "occurrenceId",
+                            "partId",
+                            "voiceId",
+                            "startBeat",
+                            "endBeat",
+                            "baseCompositionSha256",
+                            "basePhraseSha256",
+                            "eventIds",
+                            "events"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "schemaVersion",
+                      "baseRevisionId",
+                      "planHash",
+                      "compositionHash",
+                      "commands"
+                    ]
+                  }
+                ]
+              },
+              "preserveAssertions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "materialId": {
+                      "type": "string"
+                    },
+                    "dimension": {
+                      "type": "string",
+                      "enum": [
+                        "performance_identity",
+                        "pitch_contour",
+                        "rhythm_articulation",
+                        "harmony",
+                        "timbre_texture",
+                        "timing",
+                        "energy",
+                        "structure"
+                      ]
+                    },
+                    "guarantee": {
+                      "type": "string",
+                      "enum": [
+                        "direction",
+                        "exact_score",
+                        "exact_pcm"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "materialId",
+                    "dimension",
+                    "guarantee"
+                  ]
+                }
+              },
+              "expectedAudibleChange": {
+                "type": "string"
+              },
+              "requiredCapabilities": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "evidenceIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "unresolvedAssumptions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "dependencies",
+              "kind",
+              "materialIds",
+              "compositionTargets",
+              "sourceRanges",
+              "destinationScope",
+              "parameters",
+              "preserveAssertions",
+              "expectedAudibleChange",
+              "requiredCapabilities",
+              "evidenceIds",
+              "unresolvedAssumptions"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "dependencies": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "generate_from_score"
+                ]
+              },
+              "materialIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "compositionTargets": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                }
+              },
+              "sourceRanges": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "referenceId": {
+                      "type": "string"
+                    },
+                    "originalSha256": {
+                      "type": "string"
+                    },
+                    "startSample": {
+                      "type": "integer"
+                    },
+                    "endSample": {
+                      "type": "integer"
+                    },
+                    "sampleRateHz": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "referenceId",
+                    "originalSha256",
+                    "startSample",
+                    "endSample",
+                    "sampleRateHz"
+                  ]
+                }
+              },
+              "destinationScope": {
+                "type": "string",
+                "enum": [
+                  "song",
+                  "selected_material"
+                ]
+              },
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "selectedPartIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                    }
+                  },
+                  "purpose": {
+                    "type": "string",
+                    "enum": [
+                      "vocal",
+                      "instrumental"
+                    ]
+                  },
+                  "projectionAcknowledged": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "selectedPartIds",
+                  "purpose",
+                  "projectionAcknowledged"
+                ]
+              },
+              "preserveAssertions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "materialId": {
+                      "type": "string"
+                    },
+                    "dimension": {
+                      "type": "string",
+                      "enum": [
+                        "performance_identity",
+                        "pitch_contour",
+                        "rhythm_articulation",
+                        "harmony",
+                        "timbre_texture",
+                        "timing",
+                        "energy",
+                        "structure"
+                      ]
+                    },
+                    "guarantee": {
+                      "type": "string",
+                      "enum": [
+                        "direction",
+                        "exact_score",
+                        "exact_pcm"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "materialId",
+                    "dimension",
+                    "guarantee"
+                  ]
+                }
+              },
+              "expectedAudibleChange": {
+                "type": "string"
+              },
+              "requiredCapabilities": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "evidenceIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "unresolvedAssumptions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "dependencies",
+              "kind",
+              "materialIds",
+              "compositionTargets",
+              "sourceRanges",
+              "destinationScope",
+              "parameters",
+              "preserveAssertions",
+              "expectedAudibleChange",
+              "requiredCapabilities",
+              "evidenceIds",
+              "unresolvedAssumptions"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "dependencies": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "reconstruct_waveform"
+                ]
+              },
+              "materialIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "compositionTargets": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                }
+              },
+              "sourceRanges": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "referenceId": {
+                      "type": "string"
+                    },
+                    "originalSha256": {
+                      "type": "string"
+                    },
+                    "startSample": {
+                      "type": "integer"
+                    },
+                    "endSample": {
+                      "type": "integer"
+                    },
+                    "sampleRateHz": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "referenceId",
+                    "originalSha256",
+                    "startSample",
+                    "endSample",
+                    "sampleRateHz"
+                  ]
+                }
+              },
+              "destinationScope": {
+                "type": "string",
+                "enum": [
+                  "song",
+                  "selected_material"
+                ]
+              },
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {},
+                "required": []
+              },
+              "preserveAssertions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "materialId": {
+                      "type": "string"
+                    },
+                    "dimension": {
+                      "type": "string",
+                      "enum": [
+                        "performance_identity",
+                        "pitch_contour",
+                        "rhythm_articulation",
+                        "harmony",
+                        "timbre_texture",
+                        "timing",
+                        "energy",
+                        "structure"
+                      ]
+                    },
+                    "guarantee": {
+                      "type": "string",
+                      "enum": [
+                        "direction",
+                        "exact_score",
+                        "exact_pcm"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "materialId",
+                    "dimension",
+                    "guarantee"
+                  ]
+                }
+              },
+              "expectedAudibleChange": {
+                "type": "string"
+              },
+              "requiredCapabilities": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "evidenceIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "unresolvedAssumptions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "dependencies",
+              "kind",
+              "materialIds",
+              "compositionTargets",
+              "sourceRanges",
+              "destinationScope",
+              "parameters",
+              "preserveAssertions",
+              "expectedAudibleChange",
+              "requiredCapabilities",
+              "evidenceIds",
+              "unresolvedAssumptions"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "dependencies": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "continue_waveform"
+                ]
+              },
+              "materialIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "compositionTargets": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                }
+              },
+              "sourceRanges": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "referenceId": {
+                      "type": "string"
+                    },
+                    "originalSha256": {
+                      "type": "string"
+                    },
+                    "startSample": {
+                      "type": "integer"
+                    },
+                    "endSample": {
+                      "type": "integer"
+                    },
+                    "sampleRateHz": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "referenceId",
+                    "originalSha256",
+                    "startSample",
+                    "endSample",
+                    "sampleRateHz"
+                  ]
+                }
+              },
+              "destinationScope": {
+                "type": "string",
+                "enum": [
+                  "song",
+                  "selected_material"
+                ]
+              },
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {},
+                "required": []
+              },
+              "preserveAssertions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "materialId": {
+                      "type": "string"
+                    },
+                    "dimension": {
+                      "type": "string",
+                      "enum": [
+                        "performance_identity",
+                        "pitch_contour",
+                        "rhythm_articulation",
+                        "harmony",
+                        "timbre_texture",
+                        "timing",
+                        "energy",
+                        "structure"
+                      ]
+                    },
+                    "guarantee": {
+                      "type": "string",
+                      "enum": [
+                        "direction",
+                        "exact_score",
+                        "exact_pcm"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "materialId",
+                    "dimension",
+                    "guarantee"
+                  ]
+                }
+              },
+              "expectedAudibleChange": {
+                "type": "string"
+              },
+              "requiredCapabilities": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "evidenceIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "unresolvedAssumptions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "dependencies",
+              "kind",
+              "materialIds",
+              "compositionTargets",
+              "sourceRanges",
+              "destinationScope",
+              "parameters",
+              "preserveAssertions",
+              "expectedAudibleChange",
+              "requiredCapabilities",
+              "evidenceIds",
+              "unresolvedAssumptions"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "dependencies": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "transform_waveform"
+                ]
+              },
+              "materialIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "compositionTargets": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                }
+              },
+              "sourceRanges": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "referenceId": {
+                      "type": "string"
+                    },
+                    "originalSha256": {
+                      "type": "string"
+                    },
+                    "startSample": {
+                      "type": "integer"
+                    },
+                    "endSample": {
+                      "type": "integer"
+                    },
+                    "sampleRateHz": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "referenceId",
+                    "originalSha256",
+                    "startSample",
+                    "endSample",
+                    "sampleRateHz"
+                  ]
+                }
+              },
+              "destinationScope": {
+                "type": "string",
+                "enum": [
+                  "song",
+                  "selected_material"
+                ]
+              },
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {},
+                "required": []
+              },
+              "preserveAssertions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "materialId": {
+                      "type": "string"
+                    },
+                    "dimension": {
+                      "type": "string",
+                      "enum": [
+                        "performance_identity",
+                        "pitch_contour",
+                        "rhythm_articulation",
+                        "harmony",
+                        "timbre_texture",
+                        "timing",
+                        "energy",
+                        "structure"
+                      ]
+                    },
+                    "guarantee": {
+                      "type": "string",
+                      "enum": [
+                        "direction",
+                        "exact_score",
+                        "exact_pcm"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "materialId",
+                    "dimension",
+                    "guarantee"
+                  ]
+                }
+              },
+              "expectedAudibleChange": {
+                "type": "string"
+              },
+              "requiredCapabilities": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "evidenceIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "unresolvedAssumptions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "dependencies",
+              "kind",
+              "materialIds",
+              "compositionTargets",
+              "sourceRanges",
+              "destinationScope",
+              "parameters",
+              "preserveAssertions",
+              "expectedAudibleChange",
+              "requiredCapabilities",
+              "evidenceIds",
+              "unresolvedAssumptions"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "dependencies": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "separate_estimated_stems"
+                ]
+              },
+              "materialIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "compositionTargets": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                }
+              },
+              "sourceRanges": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "referenceId": {
+                      "type": "string"
+                    },
+                    "originalSha256": {
+                      "type": "string"
+                    },
+                    "startSample": {
+                      "type": "integer"
+                    },
+                    "endSample": {
+                      "type": "integer"
+                    },
+                    "sampleRateHz": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "referenceId",
+                    "originalSha256",
+                    "startSample",
+                    "endSample",
+                    "sampleRateHz"
+                  ]
+                }
+              },
+              "destinationScope": {
+                "type": "string",
+                "enum": [
+                  "song",
+                  "selected_material"
+                ]
+              },
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {},
+                "required": []
+              },
+              "preserveAssertions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "materialId": {
+                      "type": "string"
+                    },
+                    "dimension": {
+                      "type": "string",
+                      "enum": [
+                        "performance_identity",
+                        "pitch_contour",
+                        "rhythm_articulation",
+                        "harmony",
+                        "timbre_texture",
+                        "timing",
+                        "energy",
+                        "structure"
+                      ]
+                    },
+                    "guarantee": {
+                      "type": "string",
+                      "enum": [
+                        "direction",
+                        "exact_score",
+                        "exact_pcm"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "materialId",
+                    "dimension",
+                    "guarantee"
+                  ]
+                }
+              },
+              "expectedAudibleChange": {
+                "type": "string"
+              },
+              "requiredCapabilities": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "evidenceIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "unresolvedAssumptions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "dependencies",
+              "kind",
+              "materialIds",
+              "compositionTargets",
+              "sourceRanges",
+              "destinationScope",
+              "parameters",
+              "preserveAssertions",
+              "expectedAudibleChange",
+              "requiredCapabilities",
+              "evidenceIds",
+              "unresolvedAssumptions"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "dependencies": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "arrange_existing_assets"
+                ]
+              },
+              "materialIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "compositionTargets": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                }
+              },
+              "sourceRanges": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "referenceId": {
+                      "type": "string"
+                    },
+                    "originalSha256": {
+                      "type": "string"
+                    },
+                    "startSample": {
+                      "type": "integer"
+                    },
+                    "endSample": {
+                      "type": "integer"
+                    },
+                    "sampleRateHz": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "referenceId",
+                    "originalSha256",
+                    "startSample",
+                    "endSample",
+                    "sampleRateHz"
+                  ]
+                }
+              },
+              "destinationScope": {
+                "type": "string",
+                "enum": [
+                  "song",
+                  "selected_material"
+                ]
+              },
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "operations": {
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "add_track"
+                              ]
+                            },
+                            "track": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": "string"
+                                },
+                                "kind": {
+                                  "type": "string",
+                                  "enum": [
+                                    "mix",
+                                    "native_track",
+                                    "estimated_stem",
+                                    "sample"
+                                  ]
+                                },
+                                "role": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "muted": {
+                                  "type": "boolean"
+                                },
+                                "solo": {
+                                  "type": "boolean"
+                                },
+                                "gainDb": {
+                                  "type": "number"
+                                },
+                                "pan": {
+                                  "type": "number"
+                                },
+                                "locks": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name",
+                                "kind",
+                                "role",
+                                "muted",
+                                "solo",
+                                "gainDb",
+                                "pan",
+                                "locks"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "track"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "place_clip"
+                              ]
+                            },
+                            "clip": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "trackId": {
+                                  "type": "string"
+                                },
+                                "source": {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "assetId": {
+                                      "type": "string"
+                                    },
+                                    "sha256": {
+                                      "type": "string"
+                                    },
+                                    "sampleRateHz": {
+                                      "type": "integer"
+                                    },
+                                    "startSample": {
+                                      "type": "integer"
+                                    },
+                                    "endSample": {
+                                      "type": "integer"
+                                    }
+                                  },
+                                  "required": [
+                                    "assetId",
+                                    "sha256",
+                                    "sampleRateHz",
+                                    "startSample",
+                                    "endSample"
+                                  ]
+                                },
+                                "timelineStartFrame": {
+                                  "type": "integer"
+                                },
+                                "playbackRate": {
+                                  "type": "integer",
+                                  "enum": [
+                                    1
+                                  ]
+                                },
+                                "muted": {
+                                  "type": "boolean"
+                                },
+                                "gainDb": {
+                                  "type": "number"
+                                },
+                                "pan": {
+                                  "type": "number"
+                                },
+                                "fadeInFrames": {
+                                  "type": "integer"
+                                },
+                                "fadeOutFrames": {
+                                  "type": "integer"
+                                },
+                                "locks": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "trackId",
+                                "source",
+                                "timelineStartFrame",
+                                "playbackRate",
+                                "muted",
+                                "gainDb",
+                                "pan",
+                                "fadeInFrames",
+                                "fadeOutFrames",
+                                "locks"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "clip"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "move_clip"
+                              ]
+                            },
+                            "clipId": {
+                              "type": "string"
+                            },
+                            "timelineStartFrame": {
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "clipId",
+                            "timelineStartFrame"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "trim_clip"
+                              ]
+                            },
+                            "clipId": {
+                              "type": "string"
+                            },
+                            "startSample": {
+                              "type": "integer"
+                            },
+                            "endSample": {
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "clipId",
+                            "startSample",
+                            "endSample"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "split_clip"
+                              ]
+                            },
+                            "clipId": {
+                              "type": "string"
+                            },
+                            "splitSample": {
+                              "type": "integer"
+                            },
+                            "leftClipId": {
+                              "type": "string"
+                            },
+                            "rightClipId": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "clipId",
+                            "splitSample",
+                            "leftClipId",
+                            "rightClipId"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "duplicate_clip"
+                              ]
+                            },
+                            "clipId": {
+                              "type": "string"
+                            },
+                            "newClipId": {
+                              "type": "string"
+                            },
+                            "timelineStartFrame": {
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "clipId",
+                            "newClipId",
+                            "timelineStartFrame"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "remove_clip"
+                              ]
+                            },
+                            "clipId": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "clipId"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "set_clip"
+                              ]
+                            },
+                            "clipId": {
+                              "type": "string"
+                            },
+                            "patch": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "muted": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "muted"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "clipId",
+                            "patch"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "set_clip"
+                              ]
+                            },
+                            "clipId": {
+                              "type": "string"
+                            },
+                            "patch": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "gainDb": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "gainDb"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "clipId",
+                            "patch"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "set_clip"
+                              ]
+                            },
+                            "clipId": {
+                              "type": "string"
+                            },
+                            "patch": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "pan": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "pan"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "clipId",
+                            "patch"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "set_clip"
+                              ]
+                            },
+                            "clipId": {
+                              "type": "string"
+                            },
+                            "patch": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "fadeInFrames": {
+                                  "type": "integer"
+                                }
+                              },
+                              "required": [
+                                "fadeInFrames"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "clipId",
+                            "patch"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "set_clip"
+                              ]
+                            },
+                            "clipId": {
+                              "type": "string"
+                            },
+                            "patch": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "fadeOutFrames": {
+                                  "type": "integer"
+                                }
+                              },
+                              "required": [
+                                "fadeOutFrames"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "clipId",
+                            "patch"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "set_track"
+                              ]
+                            },
+                            "trackId": {
+                              "type": "string"
+                            },
+                            "patch": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "name"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "trackId",
+                            "patch"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "set_track"
+                              ]
+                            },
+                            "trackId": {
+                              "type": "string"
+                            },
+                            "patch": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "muted": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "muted"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "trackId",
+                            "patch"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "set_track"
+                              ]
+                            },
+                            "trackId": {
+                              "type": "string"
+                            },
+                            "patch": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "solo": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "solo"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "trackId",
+                            "patch"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "set_track"
+                              ]
+                            },
+                            "trackId": {
+                              "type": "string"
+                            },
+                            "patch": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "gainDb": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "gainDb"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "trackId",
+                            "patch"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "set_track"
+                              ]
+                            },
+                            "trackId": {
+                              "type": "string"
+                            },
+                            "patch": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "pan": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "pan"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "trackId",
+                            "patch"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "required": []
+              },
+              "preserveAssertions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "materialId": {
+                      "type": "string"
+                    },
+                    "dimension": {
+                      "type": "string",
+                      "enum": [
+                        "performance_identity",
+                        "pitch_contour",
+                        "rhythm_articulation",
+                        "harmony",
+                        "timbre_texture",
+                        "timing",
+                        "energy",
+                        "structure"
+                      ]
+                    },
+                    "guarantee": {
+                      "type": "string",
+                      "enum": [
+                        "direction",
+                        "exact_score",
+                        "exact_pcm"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "materialId",
+                    "dimension",
+                    "guarantee"
+                  ]
+                }
+              },
+              "expectedAudibleChange": {
+                "type": "string"
+              },
+              "requiredCapabilities": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "evidenceIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "unresolvedAssumptions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "dependencies",
+              "kind",
+              "materialIds",
+              "compositionTargets",
+              "sourceRanges",
+              "destinationScope",
+              "parameters",
+              "preserveAssertions",
+              "expectedAudibleChange",
+              "requiredCapabilities",
+              "evidenceIds",
+              "unresolvedAssumptions"
+            ]
+          }
+        ]
+      }
+    },
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "musicalQuestion": {
+            "type": "string"
+          },
+          "changedDecisions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "retainedDecisions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "musicalQuestion",
+          "changedDecisions",
+          "retainedDecisions"
+        ]
+      }
+    },
+    "openIssues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "uncertainty",
+              "missingEvidence",
+              "capability",
+              "permission",
+              "userChoice"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "operationIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "message",
+          "operationIds"
+        ]
+      }
+    },
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "songId",
+        "baseRevisionId",
+        "planHash",
+        "referenceSetHash",
+        "observationSetHashes",
+        "sourceSetHash",
+        "compositionHash",
+        "protectionHash"
+      ],
+      "properties": {
+        "songId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "baseRevisionId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "planHash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "referenceSetHash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "observationSetHashes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "sourceSetHash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "compositionHash": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "protectionHash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "application": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "schemaVersion": {
+              "type": "integer",
+              "const": 1
+            },
+            "kind": {
+              "type": "string",
+              "const": "production_arrangement_application"
+            },
+            "originalDecisionHash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "batchHash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "appliedFromRevisionId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "beforeArrangementHash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "afterArrangementHash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "operations": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "add_track"
+                        ]
+                      },
+                      "track": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "mix",
+                              "native_track",
+                              "estimated_stem",
+                              "sample"
+                            ]
+                          },
+                          "role": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "muted": {
+                            "type": "boolean"
+                          },
+                          "solo": {
+                            "type": "boolean"
+                          },
+                          "gainDb": {
+                            "type": "number"
+                          },
+                          "pan": {
+                            "type": "number"
+                          },
+                          "locks": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "kind",
+                          "role",
+                          "muted",
+                          "solo",
+                          "gainDb",
+                          "pan",
+                          "locks"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "type",
+                      "track"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "place_clip"
+                        ]
+                      },
+                      "clip": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "trackId": {
+                            "type": "string"
+                          },
+                          "source": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "assetId": {
+                                "type": "string"
+                              },
+                              "sha256": {
+                                "type": "string"
+                              },
+                              "sampleRateHz": {
+                                "type": "integer"
+                              },
+                              "startSample": {
+                                "type": "integer"
+                              },
+                              "endSample": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "assetId",
+                              "sha256",
+                              "sampleRateHz",
+                              "startSample",
+                              "endSample"
+                            ]
+                          },
+                          "timelineStartFrame": {
+                            "type": "integer"
+                          },
+                          "playbackRate": {
+                            "type": "integer",
+                            "enum": [
+                              1
+                            ]
+                          },
+                          "muted": {
+                            "type": "boolean"
+                          },
+                          "gainDb": {
+                            "type": "number"
+                          },
+                          "pan": {
+                            "type": "number"
+                          },
+                          "fadeInFrames": {
+                            "type": "integer"
+                          },
+                          "fadeOutFrames": {
+                            "type": "integer"
+                          },
+                          "locks": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "trackId",
+                          "source",
+                          "timelineStartFrame",
+                          "playbackRate",
+                          "muted",
+                          "gainDb",
+                          "pan",
+                          "fadeInFrames",
+                          "fadeOutFrames",
+                          "locks"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "type",
+                      "clip"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "move_clip"
+                        ]
+                      },
+                      "clipId": {
+                        "type": "string"
+                      },
+                      "timelineStartFrame": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "type",
+                      "clipId",
+                      "timelineStartFrame"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "trim_clip"
+                        ]
+                      },
+                      "clipId": {
+                        "type": "string"
+                      },
+                      "startSample": {
+                        "type": "integer"
+                      },
+                      "endSample": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "type",
+                      "clipId",
+                      "startSample",
+                      "endSample"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "split_clip"
+                        ]
+                      },
+                      "clipId": {
+                        "type": "string"
+                      },
+                      "splitSample": {
+                        "type": "integer"
+                      },
+                      "leftClipId": {
+                        "type": "string"
+                      },
+                      "rightClipId": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "type",
+                      "clipId",
+                      "splitSample",
+                      "leftClipId",
+                      "rightClipId"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "duplicate_clip"
+                        ]
+                      },
+                      "clipId": {
+                        "type": "string"
+                      },
+                      "newClipId": {
+                        "type": "string"
+                      },
+                      "timelineStartFrame": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "type",
+                      "clipId",
+                      "newClipId",
+                      "timelineStartFrame"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "remove_clip"
+                        ]
+                      },
+                      "clipId": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "type",
+                      "clipId"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "set_clip"
+                        ]
+                      },
+                      "clipId": {
+                        "type": "string"
+                      },
+                      "patch": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "muted": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "muted"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "type",
+                      "clipId",
+                      "patch"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "set_clip"
+                        ]
+                      },
+                      "clipId": {
+                        "type": "string"
+                      },
+                      "patch": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "gainDb": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "gainDb"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "type",
+                      "clipId",
+                      "patch"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "set_clip"
+                        ]
+                      },
+                      "clipId": {
+                        "type": "string"
+                      },
+                      "patch": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "pan": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "pan"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "type",
+                      "clipId",
+                      "patch"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "set_clip"
+                        ]
+                      },
+                      "clipId": {
+                        "type": "string"
+                      },
+                      "patch": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "fadeInFrames": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "fadeInFrames"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "type",
+                      "clipId",
+                      "patch"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "set_clip"
+                        ]
+                      },
+                      "clipId": {
+                        "type": "string"
+                      },
+                      "patch": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "fadeOutFrames": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "fadeOutFrames"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "type",
+                      "clipId",
+                      "patch"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "set_track"
+                        ]
+                      },
+                      "trackId": {
+                        "type": "string"
+                      },
+                      "patch": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "type",
+                      "trackId",
+                      "patch"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "set_track"
+                        ]
+                      },
+                      "trackId": {
+                        "type": "string"
+                      },
+                      "patch": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "muted": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "muted"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "type",
+                      "trackId",
+                      "patch"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "set_track"
+                        ]
+                      },
+                      "trackId": {
+                        "type": "string"
+                      },
+                      "patch": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "solo": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "solo"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "type",
+                      "trackId",
+                      "patch"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "set_track"
+                        ]
+                      },
+                      "trackId": {
+                        "type": "string"
+                      },
+                      "patch": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "gainDb": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "gainDb"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "type",
+                      "trackId",
+                      "patch"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "set_track"
+                        ]
+                      },
+                      "trackId": {
+                        "type": "string"
+                      },
+                      "patch": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "pan": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "pan"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "type",
+                      "trackId",
+                      "patch"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "required": [
+            "schemaVersion",
+            "kind",
+            "originalDecisionHash",
+            "batchHash",
+            "appliedFromRevisionId",
+            "beforeArrangementHash",
+            "afterArrangementHash",
+            "operations"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "schemaVersion": {
+              "type": "integer",
+              "const": 1
+            },
+            "kind": {
+              "const": "production_composition_application"
+            },
+            "originalDecisionHash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "batchHash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "appliedFromRevisionId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "operations": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 32,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "edit_rational_composition"
+                    ]
+                  },
+                  "occurrenceId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                  },
+                  "partId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                  },
+                  "allowedChanges": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "pitch",
+                        "timing",
+                        "dynamics"
+                      ]
+                    }
+                  },
+                  "changes": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 256,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "eventId": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                        },
+                        "midi": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "pitchesMidi": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {
+                            "type": "integer"
+                          }
+                        },
+                        "startBeat": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "n": {
+                                  "type": "integer"
+                                },
+                                "d": {
+                                  "type": "integer"
+                                }
+                              },
+                              "required": [
+                                "n",
+                                "d"
+                              ]
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "durationBeats": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "n": {
+                                  "type": "integer"
+                                },
+                                "d": {
+                                  "type": "integer"
+                                }
+                              },
+                              "required": [
+                                "n",
+                                "d"
+                              ]
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "velocity": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "eventId",
+                        "midi",
+                        "pitchesMidi",
+                        "startBeat",
+                        "durationBeats",
+                        "velocity"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "type",
+                  "occurrenceId",
+                  "partId",
+                  "allowedChanges",
+                  "changes"
+                ]
+              }
+            },
+            "beforeCompositionHash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "afterCompositionHash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "schemaVersion",
+            "kind",
+            "originalDecisionHash",
+            "batchHash",
+            "appliedFromRevisionId",
+            "beforeCompositionHash",
+            "afterCompositionHash",
+            "operations"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "schemaVersion": {
+              "type": "integer",
+              "const": 1
+            },
+            "kind": {
+              "const": "production_composition_application"
+            },
+            "originalDecisionHash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "batchHash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "appliedFromRevisionId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "operations": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "edit_rational_structure"
+                    ]
+                  },
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "insert",
+                      "replace",
+                      "extend",
+                      "reorder"
+                    ]
+                  },
+                  "sourceOccurrenceId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                  },
+                  "targetOccurrenceId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                  },
+                  "newOccurrenceId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                  },
+                  "occurrenceOrder": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                    },
+                    "maxItems": 128
+                  },
+                  "repeatCount": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 8
+                  },
+                  "transitionIntent": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  },
+                  "endingIntent": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  }
+                },
+                "required": [
+                  "type",
+                  "action",
+                  "sourceOccurrenceId",
+                  "targetOccurrenceId",
+                  "newOccurrenceId",
+                  "occurrenceOrder",
+                  "repeatCount",
+                  "transitionIntent",
+                  "endingIntent"
+                ]
+              }
+            },
+            "beforeCompositionHash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "afterCompositionHash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "reconciliation": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "beforePlanHash": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "afterPlanHash": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "eventLineage": {
+                  "type": "array",
+                  "maxItems": 100000,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "eventId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                      },
+                      "sourceEventId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                      },
+                      "sourceOccurrenceId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                      },
+                      "occurrenceId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                      },
+                      "copyIndex": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 7
+                      }
+                    },
+                    "required": [
+                      "eventId",
+                      "sourceEventId",
+                      "sourceOccurrenceId",
+                      "occurrenceId",
+                      "copyIndex"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "beforePlanHash",
+                "afterPlanHash",
+                "eventLineage"
+              ]
+            }
+          },
+          "required": [
+            "schemaVersion",
+            "kind",
+            "originalDecisionHash",
+            "batchHash",
+            "appliedFromRevisionId",
+            "beforeCompositionHash",
+            "afterCompositionHash",
+            "operations",
+            "reconciliation"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "schemaVersion": {
+              "type": "integer",
+              "const": 1
+            },
+            "kind": {
+              "const": "production_staged_application"
+            },
+            "originalDecisionHash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "graphHash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "manifestHash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "appliedFromRevisionId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "afterPlanHash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "operations": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 64,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "operationId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "edit_composition",
+                      "arrange_existing_assets",
+                      "place_original_audio"
+                    ]
+                  },
+                  "outputHash": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                },
+                "required": [
+                  "operationId",
+                  "kind",
+                  "outputHash"
+                ]
+              }
+            }
+          },
+          "required": [
+            "schemaVersion",
+            "kind",
+            "originalDecisionHash",
+            "graphHash",
+            "manifestHash",
+            "appliedFromRevisionId",
+            "afterPlanHash",
+            "operations"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "schemaVersion": {
+              "type": "integer",
+              "const": 1
+            },
+            "kind": {
+              "const": "production_composition_application"
+            },
+            "originalDecisionHash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "batchHash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "appliedFromRevisionId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "operations": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "replace_rational_phrase"
+                    ]
+                  },
+                  "occurrenceId": {
+                    "type": "string"
+                  },
+                  "partId": {
+                    "type": "string"
+                  },
+                  "voiceId": {
+                    "type": "string"
+                  },
+                  "startBeat": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "n": {
+                        "type": "integer"
+                      },
+                      "d": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "n",
+                      "d"
+                    ]
+                  },
+                  "endBeat": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "n": {
+                        "type": "integer"
+                      },
+                      "d": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "n",
+                      "d"
+                    ]
+                  },
+                  "baseCompositionSha256": {
+                    "type": "string"
+                  },
+                  "basePhraseSha256": {
+                    "type": "string"
+                  },
+                  "eventIds": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 16384,
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "events": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 256,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "note",
+                            "chord",
+                            "rest"
+                          ]
+                        },
+                        "startBeat": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "n": {
+                              "type": "integer"
+                            },
+                            "d": {
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "n",
+                            "d"
+                          ]
+                        },
+                        "durationBeats": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "n": {
+                              "type": "integer"
+                            },
+                            "d": {
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "n",
+                            "d"
+                          ]
+                        },
+                        "midi": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "pitchesMidi": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {
+                            "type": "integer"
+                          }
+                        },
+                        "velocity": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "startBeat",
+                        "durationBeats",
+                        "midi",
+                        "pitchesMidi",
+                        "velocity"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "type",
+                  "occurrenceId",
+                  "partId",
+                  "voiceId",
+                  "startBeat",
+                  "endBeat",
+                  "baseCompositionSha256",
+                  "basePhraseSha256",
+                  "eventIds",
+                  "events"
+                ]
+              }
+            },
+            "beforeCompositionHash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "afterCompositionHash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "reconciliation": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "beforePlanHash": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "afterPlanHash": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "eventLineage": {
+                  "type": "array",
+                  "maxItems": 100000,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "eventId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                      },
+                      "sourceEventIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                        }
+                      }
+                    },
+                    "required": [
+                      "eventId",
+                      "sourceEventIds"
+                    ]
+                  }
+                },
+                "deletedEventIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+                  }
+                }
+              },
+              "required": [
+                "beforePlanHash",
+                "afterPlanHash",
+                "eventLineage",
+                "deletedEventIds"
+              ]
+            }
+          },
+          "required": [
+            "schemaVersion",
+            "kind",
+            "originalDecisionHash",
+            "batchHash",
+            "appliedFromRevisionId",
+            "beforeCompositionHash",
+            "afterCompositionHash",
+            "operations",
+            "reconciliation"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "intent",
+    "materials",
+    "relationships",
+    "operations",
+    "alternatives",
+    "openIssues",
+    "schemaVersion",
+    "binding"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Service Road stored ProductionDecision v1"
+}

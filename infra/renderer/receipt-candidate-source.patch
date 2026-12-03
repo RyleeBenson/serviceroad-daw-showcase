@@ -1,0 +1,149 @@
+diff --git a/app/server/runtime.cpp b/app/server/runtime.cpp
+index b50656f..8e80293 100644
+--- a/app/server/runtime.cpp
++++ b/app/server/runtime.cpp
+@@ -23,6 +23,7 @@
+ #include <cmath>
+ #include <cctype>
+ #include <cstdint>
++#include <cstdlib>
+ #include <fstream>
+ #include <functional>
+ #include <iomanip>
+@@ -3076,9 +3077,49 @@ HttpResponse ServerState::handle_generic_run(const std::string & body_text) {
+             effective_json,
+             model.accepts_language));
+     const auto busy_timeout_ms = parse_busy_timeout_override(body);
+-    const auto timed_result = model_run_mode(model) == engine::runtime::RunMode::Streaming
++    auto timed_result = model_run_mode(model) == engine::runtime::RunMode::Streaming
+         ? run_streaming_model(model, request, {}, busy_timeout_ms)
+         : run_model(model, request, busy_timeout_ms);
++
++    if (timed_result.result.generation_receipt_settings_json.has_value()) {
++        auto parsed_receipt = engine::io::json::parse(
++            *timed_result.result.generation_receipt_settings_json);
++        if (!parsed_receipt.is_object()) {
++            throw std::runtime_error("generation settings receipt must be a JSON object");
++        }
++        auto receipt = parsed_receipt.as_object();
++        receipt.emplace("model", Value::make_string(model.config.id));
++        receipt.emplace("backend", Value::make_string(backend_name(config_.backend)));
++        auto add_environment_value = [&receipt](const std::string & key, const char * variable) {
++            const char * value = std::getenv(variable);
++            receipt.emplace(key, value != nullptr && *value != '\0'
++                ? Value::make_string(value)
++                : Value::make_null());
++        };
++        add_environment_value("renderer_revision", "CONTAINER_APP_REVISION");
++        add_environment_value("image_digest", "SERVICE_ROAD_IMAGE_DIGEST");
++        if (const auto * value = body.find("client_generation_id"); value != nullptr && value->is_string()) {
++            receipt.emplace("client_generation_id", Value::make_string(value->as_string()));
++        }
++        if (const auto * value = body.find("submitted_request_sha256"); value != nullptr && value->is_string()) {
++            receipt.emplace("submitted_request_sha256", Value::make_string(value->as_string()));
++        }
++        if (const auto * value = body.find("submitted_abc_sha256"); value != nullptr && value->is_string()) {
++            receipt.emplace("submitted_abc_sha256", Value::make_string(value->as_string()));
++        }
++        const auto receipt_payload = engine::io::json::stringify(Value::make_object(std::move(receipt)));
++        timed_result.result.output_artifacts.push_back(engine::runtime::make_text_artifact(
++            engine::runtime::ArtifactKind::Custom,
++            "generation_receipt",
++            receipt_payload,
++            {
++                {"mime", "application/json"},
++                {"format", "service-road-generation-receipt+json"},
++                {"version", "1"},
++                {"source", "server"},
++            }));
++        timed_result.result.generation_receipt_settings_json.reset();
++    }
+     return json_response(task_result_json(timed_result.result, timed_result.wall_ms));
+ }
+ 
+diff --git a/include/engine/framework/runtime/session.h b/include/engine/framework/runtime/session.h
+index bdc03f2..5022ae8 100644
+--- a/include/engine/framework/runtime/session.h
++++ b/include/engine/framework/runtime/session.h
+@@ -207,6 +207,9 @@ struct TaskResult {
+     std::vector<WordTimestamp> word_timestamps;
+     std::optional<VoiceArtifact> artifact_output = std::nullopt;
+     std::vector<VoiceArtifact> output_artifacts;
++    // Optional JSON payload with model-parsed/effective settings. Server routes
++    // may enrich it with renderer identity before returning it to the caller.
++    std::optional<std::string> generation_receipt_settings_json = std::nullopt;
+ };
+ 
+ struct StreamEvent {
+diff --git a/src/models/yue2/session.cpp b/src/models/yue2/session.cpp
+index f4e6a68..2a973a0 100644
+--- a/src/models/yue2/session.cpp
++++ b/src/models/yue2/session.cpp
+@@ -4,6 +4,7 @@
+ #include "engine/framework/assets/tensor_source.h"
+ #include "engine/framework/core/attention_fallback.h"
+ #include "engine/framework/io/filesystem.h"
++#include "engine/framework/io/json.h"
+ #include "engine/framework/runtime/options.h"
+ 
+ #include <chrono>
+@@ -27,6 +28,51 @@ std::shared_ptr<const Yue2Assets> require_assets(std::shared_ptr<const Yue2Asset
+     return assets;
+ }
+ 
++engine::io::json::Value sampling_receipt(const Yue2SamplingConfig & sampling) {
++    using engine::io::json::Value;
++    Value::Object fields;
++    fields.emplace("temperature", Value::make_number(sampling.temperature));
++    fields.emplace("top_p", Value::make_number(sampling.top_p));
++    fields.emplace("top_k", Value::make_number(static_cast<double>(sampling.top_k)));
++    fields.emplace("repetition_penalty", Value::make_number(sampling.repetition_penalty));
++    fields.emplace("penalty_window", Value::make_number(static_cast<double>(sampling.penalty_window)));
++    fields.emplace("min_tokens", Value::make_number(static_cast<double>(sampling.min_tokens)));
++    fields.emplace("max_tokens", Value::make_number(static_cast<double>(sampling.max_tokens)));
++    return Value::make_object(std::move(fields));
++}
++
++std::string generation_settings_receipt(const Yue2Request & request) {
++    using engine::io::json::Value;
++
++    Value::Object parsed;
++    parsed.emplace("cot_mode", Value::make_string(cot_mode_name(request.cot)));
++    // Store seeds as decimal strings to preserve all supported uint64 values.
++    parsed.emplace("seed", Value::make_string(std::to_string(request.seed)));
++    parsed.emplace("guidance_scale", Value::make_number(request_guidance_scale(request)));
++    parsed.emplace("num_inference_steps", Value::make_number(static_cast<double>(request.generation.ode_steps)));
++    parsed.emplace("semantic_min_tokens", Value::make_number(static_cast<double>(request.generation.semantic.min_tokens)));
++    parsed.emplace("semantic_max_tokens", Value::make_number(static_cast<double>(request.generation.semantic.max_tokens)));
++    parsed.emplace("abc_present", Value::make_bool(!request.abc.empty()));
++    parsed.emplace("abc_byte_length", Value::make_number(static_cast<double>(request.abc.size())));
++    parsed.emplace("abc_mode", Value::make_string(
++        !request.abc.empty() ? "provided" : request.cot == Yue2CotMode::Off ? "none" : "generated"));
++    if (!request.abc.empty()) {
++        // The client hashes this exact parser output before saving the receipt.
++        parsed.emplace("parsed_abc", Value::make_string(request.abc));
++    }
++
++    Value::Object effective = parsed;
++    effective.emplace("context_tokens", Value::make_number(static_cast<double>(request.generation.context)));
++    effective.emplace("abc_sampling", sampling_receipt(request.generation.abc));
++    effective.emplace("semantic_sampling", sampling_receipt(request.generation.semantic));
++
++    Value::Object root;
++    root.emplace("schema_version", Value::make_number(1));
++    root.emplace("server_parsed_values", Value::make_object(std::move(parsed)));
++    root.emplace("effective_yue2_settings", Value::make_object(std::move(effective)));
++    return engine::io::json::stringify(Value::make_object(std::move(root)));
++}
++
+ engine::assets::TensorStorageType parse_weight_type(
+     const runtime::SessionOptions & options,
+     const char * key,
+@@ -258,6 +304,7 @@ runtime::TaskResult Yue2Session::run(const runtime::TaskRequest & request) {
+     runtime::TaskResult result;
+     auto run_result = pipeline_->run(parsed);
+     result.audio_output = std::move(run_result.audio);
++    result.generation_receipt_settings_json = generation_settings_receipt(parsed);
+     if (!run_result.plan_abc_text.empty()) {
+         result.output_artifacts.push_back(runtime::make_text_artifact(
+             runtime::ArtifactKind::Custom,

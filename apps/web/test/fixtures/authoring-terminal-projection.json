@@ -1,0 +1,39 @@
+{
+  "action": {
+    "id": "11111111-1111-4111-8111-111111111111",
+    "songId": "22222222-2222-4222-8222-222222222222",
+    "requestMessageId": "33333333-3333-4333-8333-333333333333",
+    "kind": "audio_plan",
+    "input": {
+      "type": "audio_plan"
+    },
+    "status": "outcome_unknown",
+    "canContinue": false,
+    "error": {
+      "code": "composer_incomplete"
+    },
+    "activeStepId": "death_metal_alternative",
+    "terminalObservation": {
+      "version": "song-authoring-terminal-observation-v1",
+      "kind": "composer_output_limit_terminal",
+      "songId": "22222222-2222-4222-8222-222222222222",
+      "actionId": "11111111-1111-4111-8111-111111111111",
+      "activeStepId": "death_metal_alternative",
+      "attemptId": "73f6203e-8b64-5a93-9e1d-9ce6631d5679",
+      "responseId": "resp_exact",
+      "requestSha256": "af7554f476e6c3c66a83388e02e134cd9271d8d7857d02853a8debfc3321d56d",
+      "recordSha256": "2a3055ea726e2e100c752529fd4b9d20632170388b88da6f039a00932bc9243e",
+      "evidenceSha256": "709c959e0afef6c47b6392d44901941f7a021270423d601064a5a10baa5f911b",
+      "outstandingExecution": false,
+      "observationOnly": true
+    },
+    "audioPlanContinuation": null,
+    "steps": [
+      {
+        "id": "death_metal_alternative",
+        "status": "planned"
+      }
+    ]
+  },
+  "songId": "22222222-2222-4222-8222-222222222222"
+}

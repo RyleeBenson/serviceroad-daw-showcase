@@ -1,0 +1,25 @@
+{
+  "name": "service-road-control-plane",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "api": "node --env-file-if-exists=.env src/api.mjs",
+    "worker": "node --env-file-if-exists=.env src/worker.mjs",
+    "worker:performance": "node --env-file-if-exists=.env src/performance-worker.mjs",
+    "worker:waveform": "node --env-file-if-exists=.env src/waveform-worker.mjs",
+    "worker:continuation": "node --env-file-if-exists=.env src/continuation-worker.mjs",
+    "migrate": "node --env-file-if-exists=.env src/migrate.mjs",
+    "import:acceptance": "node --env-file-if-exists=.env src/import-acceptance.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@azure/identity": "^4.13.3",
+    "@azure/storage-blob": "^12.33.0",
+    "mssql": "^12.7.2",
+    "undici": "8.10.2"
+  }
+}

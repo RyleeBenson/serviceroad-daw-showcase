@@ -1,0 +1,614 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 67f9ef1..bd0b26a 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -681,8 +681,11 @@ audiocpp_add_model(demucs
+         engine/models/demucs/session.h
+     LOADERS
+         engine::models::demucs::make_htdemucs_loader
++        engine::models::demucs::make_htdemucs_6stems_loader
+     ALIASES
+         htdemucs
++        htdemucs_6stems
++        htdemucs_6s
+ )
+ 
+ audiocpp_add_model(kokoro_tts
+diff --git a/include/engine/models/demucs/assets.h b/include/engine/models/demucs/assets.h
+index e13b535..5bf3566 100644
+--- a/include/engine/models/demucs/assets.h
++++ b/include/engine/models/demucs/assets.h
+@@ -49,6 +49,7 @@ struct HTDemucsConfig {
+     int dconv_comp = 0;
+     float dconv_init = 0.0f;
+     int bottom_channels = 0;
++    bool has_channel_sampler = false;
+     int transformer_layers = 0;
+     float transformer_hidden_scale = 0.0f;
+     int transformer_heads = 0;
+@@ -83,6 +84,8 @@ struct HTDemucsAssets {
+ };
+ 
+ void validate_demucs_weight_storage_type(assets::TensorStorageType storage_type);
+-std::shared_ptr<const HTDemucsAssets> load_htdemucs_assets(const std::filesystem::path & model_path);
++std::shared_ptr<const HTDemucsAssets> load_htdemucs_assets(
++    const std::filesystem::path & model_path,
++    std::string_view family = "htdemucs");
+ 
+ }  // namespace engine::models::demucs
+diff --git a/include/engine/models/demucs/session.h b/include/engine/models/demucs/session.h
+index 74a9d7c..12281d8 100644
+--- a/include/engine/models/demucs/session.h
++++ b/include/engine/models/demucs/session.h
+@@ -11,6 +11,7 @@
+ namespace engine::models::demucs {
+ 
+ std::shared_ptr<runtime::IVoiceModelLoader> make_htdemucs_loader();
++std::shared_ptr<runtime::IVoiceModelLoader> make_htdemucs_6stems_loader();
+ 
+ class HTDemucsSession final
+     : public runtime::RuntimeSessionBase
+@@ -20,7 +21,8 @@ public:
+         runtime::TaskSpec task,
+         runtime::SessionOptions options,
+         std::shared_ptr<const HTDemucsAssets> assets,
+-        std::shared_ptr<const engine::model_spec::ModelContract> contract);
++        std::shared_ptr<const engine::model_spec::ModelContract> contract,
++        std::string family_name = "htdemucs");
+     ~HTDemucsSession() override;
+ 
+     std::string family() const override;
+@@ -33,6 +35,7 @@ private:
+     runtime::TaskSpec task_;
+     std::shared_ptr<const HTDemucsAssets> assets_;
+     std::shared_ptr<const engine::model_spec::ModelContract> contract_;
++    std::string family_name_;
+     assets::TensorStorageType weight_storage_type_ = assets::TensorStorageType::Native;
+     std::unique_ptr<HTDemucsPipeline> pipeline_;
+     int64_t chunk_size_ = 0;
+diff --git a/model_specs/htdemucs_6stems.json b/model_specs/htdemucs_6stems.json
+new file mode 100644
+index 0000000..0ed2014
+--- /dev/null
++++ b/model_specs/htdemucs_6stems.json
+@@ -0,0 +1,118 @@
++{
++  "schema_version": 1,
++  "family": "htdemucs_6stems",
++  "display_name": "HTDemucs 6-stem",
++  "description": "Hybrid Transformer Demucs 6-stem source-separation model that combines waveform and spectrogram processing with Transformer layers to split mixtures into drums, bass, vocals, other, guitar, and piano.",
++  "category": "audio_tools",
++  "status": "supported",
++  "tasks": [
++    "sep"
++  ],
++  "modes": [
++    "offline"
++  ],
++  "languages": [
++    "language_agnostic"
++  ],
++  "capabilities": {
++    "sep": [
++      "stems"
++    ]
++  },
++  "options": {
++    "request": [],
++    "session": [
++      {
++        "name": "weight_type",
++        "type": "enum",
++        "description": "HTDemucs 6-stem weight storage type; default is f32 for host graph planning, f16 on CUDA, otherwise native.",
++        "preset": "weight_type_full",
++        "required": false
++      }
++    ],
++    "load": []
++  },
++  "runtime": {
++    "tags": [
++      "gguf"
++    ]
++  },
++  "ui": {
++    "recommended_package": "htdemucs_6stems_q8_0",
++    "tags": [
++      "Sep",
++      "GGUF"
++    ],
++    "docs": [
++      "docs/audio_tools.md",
++      "docs/gguf.md"
++    ]
++  },
++  "package_defaults": {
++    "download": {
++      "kind": "huggingface_snapshot",
++      "repo": "audio-cpp/audio.cpp-gguf",
++      "revision": "main",
++      "gated": false
++    }
++  },
++  "packages": [
++    {
++      "id": "htdemucs_6stems_q8_0",
++      "display_name": "HTDemucs 6-stem Q8_0 GGUF",
++      "default": true,
++      "format": "gguf",
++      "precision": "q8_0",
++      "target_directory": "HTDemucs-6stems-GGUF",
++      "files": [
++        "HTDemucs-6stems-GGUF/htdemucs-6stems-q8_0.gguf"
++      ],
++      "strip_prefix": "HTDemucs-6stems-GGUF"
++    },
++    {
++      "id": "htdemucs_6stems_f16",
++      "display_name": "HTDemucs 6-stem F16 GGUF",
++      "format": "gguf",
++      "precision": "f16",
++      "target_directory": "HTDemucs-6stems-GGUF",
++      "files": [
++        "HTDemucs-6stems-GGUF/htdemucs-6stems-f16.gguf"
++      ],
++      "strip_prefix": "HTDemucs-6stems-GGUF"
++    }
++  ],
++  "dependencies": [],
++  "sources": [
++    {
++      "format": "gguf",
++      "roots": {
++        "model": ".",
++        "weights": "$gguf"
++      },
++      "files": {
++        "manifest": "model:manifest.json",
++        "submodel_config": "model:5c90dfd2/config.json"
++      },
++      "tensors": {
++        "submodel_weights": {
++          "source": "weights:",
++          "prefix": "submodel_weights"
++        }
++      }
++    },
++    {
++      "format": "safetensors",
++      "roots": {
++        "model": ".",
++        "submodel": "5c90dfd2"
++      },
++      "files": {
++        "manifest": "model:manifest.json",
++        "submodel_config": "submodel:config.json"
++      },
++      "tensors": {
++        "submodel_weights": "submodel:model.safetensors"
++      }
++    }
++  ]
++}
+diff --git a/src/models/demucs/assets.cpp b/src/models/demucs/assets.cpp
+index 50e00ee..921c9c2 100644
+--- a/src/models/demucs/assets.cpp
++++ b/src/models/demucs/assets.cpp
+@@ -108,6 +108,14 @@ HTDemucsConfig parse_config(const assets::ResourceBundle & resources) {
+         throw std::runtime_error("HTDemucs native runtime currently supports only cac path with wiener_iters=0");
+     }
+ 
++    // In the original Demucs code, bottom_channels=0 means no channel up/down-sampler
++    // layers are created, and the transformer operates directly on channels * growth^(depth-1).
++    // Normalize bottom_channels so the pipeline can use it uniformly for transformer dimensions.
++    config.has_channel_sampler = config.bottom_channels > 0;
++    if (!config.has_channel_sampler) {
++        config.bottom_channels = config.channels * static_cast<int>(std::pow(config.growth, config.depth - 1));
++    }
++
+     config.segment_samples = static_cast<int64_t>(std::llround(static_cast<double>(config.sample_rate) * config.segment_seconds));
+     config.stft_freq_bins = config.n_fft / 2;
+     config.stft_frames = static_cast<int>(std::ceil(static_cast<double>(config.segment_samples) / static_cast<double>(config.hop_length)));
+@@ -140,9 +148,11 @@ void validate_demucs_weight_storage_type(assets::TensorStorageType storage_type)
+     }
+ }
+ 
+-std::shared_ptr<const HTDemucsAssets> load_htdemucs_assets(const std::filesystem::path & model_path) {
++std::shared_ptr<const HTDemucsAssets> load_htdemucs_assets(
++    const std::filesystem::path & model_path,
++    std::string_view family) {
+     auto out = std::make_shared<HTDemucsAssets>();
+-    out->resources = engine::model_spec::load_resource_bundle_for_family(model_path, "htdemucs");
++    out->resources = engine::model_spec::load_resource_bundle_for_family(model_path, std::string(family));
+     out->manifest = parse_package_manifest(out->resources);
+     out->submodels.push_back(load_submodel(out->resources));
+     return out;
+diff --git a/src/models/demucs/pipeline.cpp b/src/models/demucs/pipeline.cpp
+index 79caeec..1ab0354 100644
+--- a/src/models/demucs/pipeline.cpp
++++ b/src/models/demucs/pipeline.cpp
+@@ -6,6 +6,7 @@
+ #include "engine/framework/debug/profiler.h"
+ #include "engine/framework/modules/activation_modules.h"
+ #include "engine/framework/modules/attention/cross_attention.h"
++#include "engine/framework/modules/attention/scaled_dot_product_attention.h"
+ #include "engine/framework/modules/attention/self_attention.h"
+ #include "engine/framework/modules/attention/types.h"
+ #include "engine/framework/modules/attention/feed_forward.h"
+@@ -432,6 +433,28 @@ LinearWeights packed_attention_projection_range(
+     return {weight, bias};
+ }
+ 
++// ggml's flash attention kernel only supports specific head dimensions.
++// When the model's head_dim is not in this set, fall back to the manual
++// matmul + softmax + matmul attention path (the same one used on CPU).
++bool flash_attn_supports_head_dim(int64_t head_dim) {
++    switch (head_dim) {
++    case 40:
++    case 64:
++    case 72:
++    case 80:
++    case 96:
++    case 112:
++    case 128:
++    case 192:
++    case 256:
++    case 320:
++    case 512:
++    case 576:
++        return true;
++    default:
++        return false;
++    }
++}
+ core::TensorValue build_self_attention_flash(
+     core::ModuleBuildContext & ctx,
+     const core::TensorValue & input,
+@@ -444,7 +467,6 @@ core::TensorValue build_self_attention_flash(
+         binding::linear_config(hidden, hidden * 3, true));
+     const modules::LinearModule out_proj(
+         binding::linear_config(hidden, hidden, true));
+-    const modules::MatMulModule matmul;
+ 
+     auto qkv = qkv_proj.build(
+         ctx,
+@@ -471,7 +493,7 @@ core::TensorValue build_self_attention_flash(
+     auto k_heads = modules::TransposeModule({{0, 2, 1, 3}, k.shape.rank}).build(ctx, k);
+     auto v_heads = modules::TransposeModule({{0, 2, 1, 3}, v.shape.rank}).build(ctx, v);
+     core::TensorValue context;
+-    if (ctx.backend_type == core::BackendType::Cuda) {
++    if (ctx.backend_type == core::BackendType::Cuda && flash_attn_supports_head_dim(head_dim)) {
+         q_heads = ensure_contiguous(ctx, q_heads);
+         k_heads = ensure_contiguous(ctx, k_heads);
+         v_heads = ensure_contiguous(ctx, v_heads);
+@@ -490,15 +512,11 @@ core::TensorValue build_self_attention_flash(
+             core::TensorShape::from_dims({input.shape.dims[0], input.shape.dims[1], config.transformer_heads, head_dim}),
+             GGML_TYPE_F32);
+     } else {
+-        auto k_transposed = modules::TransposeModule({{0, 1, 3, 2}, k_heads.shape.rank}).build(ctx, k_heads);
+-        auto scores = matmul.build(ctx, q_heads, k_transposed);
+-        scores = core::wrap_tensor(ggml_scale(ctx.ggml, scores.tensor, scale), scores.shape, GGML_TYPE_F32);
+-        auto attn = core::wrap_tensor(
+-            ggml_soft_max(ctx.ggml, ensure_contiguous(ctx, scores).tensor),
+-            scores.shape,
+-            GGML_TYPE_F32);
+-        context = matmul.build(ctx, attn, v_heads);
+-        context = modules::TransposeModule({{0, 2, 1, 3}, context.shape.rank}).build(ctx, context);
++        context = modules::ScaledDotProductAttentionModule({
++            head_dim,
++            modules::ScaledDotProductAttentionLowering::Explicit,
++            GGML_PREC_F32,
++        }).build(ctx, q_heads, k_heads, v_heads);
+         context = ensure_contiguous(ctx, context);
+     }
+     context = core::reshape_tensor(
+@@ -531,7 +549,6 @@ core::TensorValue build_cross_attention_flash(
+         binding::linear_config(hidden, hidden * 2, true));
+     const modules::LinearModule out_proj(
+         binding::linear_config(hidden, hidden, true));
+-    const modules::MatMulModule matmul;
+ 
+     auto q = q_proj.build(
+         ctx,
+@@ -558,7 +575,7 @@ core::TensorValue build_cross_attention_flash(
+     auto k_heads = modules::TransposeModule({{0, 2, 1, 3}, k.shape.rank}).build(ctx, k);
+     auto v_heads = modules::TransposeModule({{0, 2, 1, 3}, v.shape.rank}).build(ctx, v);
+     core::TensorValue context;
+-    if (ctx.backend_type == core::BackendType::Cuda) {
++    if (ctx.backend_type == core::BackendType::Cuda && flash_attn_supports_head_dim(head_dim)) {
+         q_heads = ensure_contiguous(ctx, q_heads);
+         k_heads = ensure_contiguous(ctx, k_heads);
+         v_heads = ensure_contiguous(ctx, v_heads);
+@@ -577,15 +594,11 @@ core::TensorValue build_cross_attention_flash(
+             core::TensorShape::from_dims({query.shape.dims[0], query.shape.dims[1], config.transformer_heads, head_dim}),
+             GGML_TYPE_F32);
+     } else {
+-        auto k_transposed = modules::TransposeModule({{0, 1, 3, 2}, k_heads.shape.rank}).build(ctx, k_heads);
+-        auto scores = matmul.build(ctx, q_heads, k_transposed);
+-        scores = core::wrap_tensor(ggml_scale(ctx.ggml, scores.tensor, scale), scores.shape, GGML_TYPE_F32);
+-        auto attn = core::wrap_tensor(
+-            ggml_soft_max(ctx.ggml, ensure_contiguous(ctx, scores).tensor),
+-            scores.shape,
+-            GGML_TYPE_F32);
+-        context = matmul.build(ctx, attn, v_heads);
+-        context = modules::TransposeModule({{0, 2, 1, 3}, context.shape.rank}).build(ctx, context);
++        context = modules::ScaledDotProductAttentionModule({
++            head_dim,
++            modules::ScaledDotProductAttentionLowering::Explicit,
++            GGML_PREC_F32,
++        }).build(ctx, q_heads, k_heads, v_heads);
+         context = ensure_contiguous(ctx, context);
+     }
+     context = core::reshape_tensor(
+@@ -1191,10 +1204,12 @@ HTDemucsWeights load_weights(
+         config.embedding_scale);
+ 
+     const int transformer_in_channels = config.channels * static_cast<int>(std::pow(config.growth, config.depth - 1));
+-    out.channel_upsampler = binding::conv1d_from_source(*out.store, source, "channel_upsampler", storage_type, config.bottom_channels, transformer_in_channels, 1, true);
+-    out.channel_downsampler = binding::conv1d_from_source(*out.store, source, "channel_downsampler", storage_type, transformer_in_channels, config.bottom_channels, 1, true);
+-    out.channel_upsampler_t = binding::conv1d_from_source(*out.store, source, "channel_upsampler_t", storage_type, config.bottom_channels, transformer_in_channels, 1, true);
+-    out.channel_downsampler_t = binding::conv1d_from_source(*out.store, source, "channel_downsampler_t", storage_type, transformer_in_channels, config.bottom_channels, 1, true);
++    if (config.has_channel_sampler) {
++        out.channel_upsampler = binding::conv1d_from_source(*out.store, source, "channel_upsampler", storage_type, config.bottom_channels, transformer_in_channels, 1, true);
++        out.channel_downsampler = binding::conv1d_from_source(*out.store, source, "channel_downsampler", storage_type, transformer_in_channels, config.bottom_channels, 1, true);
++        out.channel_upsampler_t = binding::conv1d_from_source(*out.store, source, "channel_upsampler_t", storage_type, config.bottom_channels, transformer_in_channels, 1, true);
++        out.channel_downsampler_t = binding::conv1d_from_source(*out.store, source, "channel_downsampler_t", storage_type, transformer_in_channels, config.bottom_channels, 1, true);
++    }
+ 
+     if (config.transformer_layers > 0) {
+         CrossTransformerWeights tr;
+@@ -1319,7 +1334,7 @@ struct FixedShapeGraph {
+ protected:
+     void reset_graph_storage() {
+         if (graph_ != nullptr) {
+-            engine::core::release_backend_graph_resources(backend_, graph_);
++            engine::core::release_backend_graph_resources(backend_, graph_, true);
+             graph_ = nullptr;
+         }
+         if (gallocr_ != nullptr) {
+@@ -1462,29 +1477,34 @@ public:
+ 
+         const int64_t freq_channels = x.shape.dims[1];
+         const int64_t time_channels = xt.shape.dims[1];
+-        if (!weights_.channel_upsampler.has_value() || !weights_.transformer.has_value()) {
++        if (!weights_.transformer.has_value()) {
+             throw std::runtime_error("HTDemucs graph requires transformer weights");
+         }
+-        auto x_flat = flatten_freq_time_python_order(ctx, x);
+-        x_flat = modules::Conv1dModule({
+-            freq_channels,
+-            config_.bottom_channels,
+-            1,
+-            1,
+-            0,
+-            1,
+-            weights_.channel_upsampler->bias.has_value(),
+-        }).build(ctx, x_flat, binding::conv1d_data(ctx, weights_.channel_upsampler->weight, weights_.channel_upsampler->bias));
+-        x = unflatten_freq_time_python_order(ctx, x_flat, saved.back().shape.dims[2], saved.back().shape.dims[3]);
+-        xt = modules::Conv1dModule({
+-            time_channels,
+-            config_.bottom_channels,
+-            1,
+-            1,
+-            0,
+-            1,
+-            weights_.channel_upsampler_t->bias.has_value(),
+-        }).build(ctx, xt, binding::conv1d_data(ctx, weights_.channel_upsampler_t->weight, weights_.channel_upsampler_t->bias));
++        if (config_.has_channel_sampler) {
++            if (!weights_.channel_upsampler.has_value()) {
++                throw std::runtime_error("HTDemucs graph requires channel upsampler weights");
++            }
++            auto x_flat = flatten_freq_time_python_order(ctx, x);
++            x_flat = modules::Conv1dModule({
++                freq_channels,
++                config_.bottom_channels,
++                1,
++                1,
++                0,
++                1,
++                weights_.channel_upsampler->bias.has_value(),
++            }).build(ctx, x_flat, binding::conv1d_data(ctx, weights_.channel_upsampler->weight, weights_.channel_upsampler->bias));
++            x = unflatten_freq_time_python_order(ctx, x_flat, saved.back().shape.dims[2], saved.back().shape.dims[3]);
++            xt = modules::Conv1dModule({
++                time_channels,
++                config_.bottom_channels,
++                1,
++                1,
++                0,
++                1,
++                weights_.channel_upsampler_t->bias.has_value(),
++            }).build(ctx, xt, binding::conv1d_data(ctx, weights_.channel_upsampler_t->weight, weights_.channel_upsampler_t->bias));
++        }
+ 
+         const auto freq_pos_host = create_2d_sin_embedding(config_.bottom_channels, static_cast<int>(x.shape.dims[2]), static_cast<int>(x.shape.dims[3]), config_.transformer_max_period);
+         auto freq_pos = constants_->make_f32(
+@@ -1521,27 +1541,32 @@ public:
+         xf = core::reshape_tensor(ctx, ensure_contiguous(ctx, xf), core::TensorShape::from_dims({1, x.shape.dims[3], x.shape.dims[2], config_.bottom_channels}));
+         xf = modules::TransposeModule({{0, 3, 2, 1}, xf.shape.rank}).build(ctx, xf);
+         xtf = modules::TransposeModule({{0, 2, 1}, xtf.shape.rank}).build(ctx, xtf);
+-        xf = flatten_freq_time_python_order(ctx, xf);
+-        xf = modules::Conv1dModule({
+-            config_.bottom_channels,
+-            freq_channels,
+-            1,
+-            1,
+-            0,
+-            1,
+-            weights_.channel_downsampler->bias.has_value(),
+-        }).build(ctx, xf, binding::conv1d_data(ctx, weights_.channel_downsampler->weight, weights_.channel_downsampler->bias));
+-        x = unflatten_freq_time_python_order(ctx, xf, saved.back().shape.dims[2], saved.back().shape.dims[3]);
++        if (config_.has_channel_sampler) {
++            xf = flatten_freq_time_python_order(ctx, xf);
++            xf = modules::Conv1dModule({
++                config_.bottom_channels,
++                freq_channels,
++                1,
++                1,
++                0,
++                1,
++                weights_.channel_downsampler->bias.has_value(),
++            }).build(ctx, xf, binding::conv1d_data(ctx, weights_.channel_downsampler->weight, weights_.channel_downsampler->bias));
++            x = unflatten_freq_time_python_order(ctx, xf, saved.back().shape.dims[2], saved.back().shape.dims[3]);
+ 
+-        xt = modules::Conv1dModule({
+-            config_.bottom_channels,
+-            time_channels,
+-            1,
+-            1,
+-            0,
+-            1,
+-            weights_.channel_downsampler_t->bias.has_value(),
+-        }).build(ctx, xtf, binding::conv1d_data(ctx, weights_.channel_downsampler_t->weight, weights_.channel_downsampler_t->bias));
++            xt = modules::Conv1dModule({
++                config_.bottom_channels,
++                time_channels,
++                1,
++                1,
++                0,
++                1,
++                weights_.channel_downsampler_t->bias.has_value(),
++            }).build(ctx, xtf, binding::conv1d_data(ctx, weights_.channel_downsampler_t->weight, weights_.channel_downsampler_t->bias));
++        } else {
++            x = xf;
++            xt = xtf;
++        }
+ 
+         for (int idx = 0; idx < config_.depth; ++idx) {
+             auto skip = saved.back();
+diff --git a/src/models/demucs/session.cpp b/src/models/demucs/session.cpp
+index 70fbe64..55a4361 100644
+--- a/src/models/demucs/session.cpp
++++ b/src/models/demucs/session.cpp
+@@ -9,16 +9,16 @@
+ #include <algorithm>
+ #include <chrono>
+ #include <cmath>
++#include <filesystem>
+ #include <memory>
+ #include <stdexcept>
++#include <string>
+ #include <utility>
+ #include <vector>
+ 
+ namespace engine::models::demucs {
+ namespace {
+ 
+-constexpr const char * kFamily = "htdemucs";
+-
+ std::shared_ptr<const HTDemucsAssets> require_assets(std::shared_ptr<const HTDemucsAssets> assets) {
+     if (assets == nullptr) {
+         throw std::runtime_error("HTDemucs session requires assets");
+@@ -91,15 +91,17 @@ HTDemucsSession::HTDemucsSession(
+     runtime::TaskSpec task,
+     runtime::SessionOptions options,
+     std::shared_ptr<const HTDemucsAssets> assets,
+-    std::shared_ptr<const engine::model_spec::ModelContract> contract)
++    std::shared_ptr<const engine::model_spec::ModelContract> contract,
++    std::string family_name)
+     : RuntimeSessionBase(runtime::apply_option_v1_compatibility(
+           std::move(options),
+-          {{"weight_type", "htdemucs.weight_type"}},
++          {{"weight_type", family_name + ".weight_type"}},
+           "HTDemucs")),
+       task_(std::move(task)),
+       assets_(require_assets(std::move(assets))),
+-      contract_(require_contract(std::move(contract))) {
+-    runtime::validate_spec_backed_session_options(RuntimeSessionBase::options(), *contract_, kFamily, "HTDemucs");
++      contract_(require_contract(std::move(contract))),
++      family_name_(std::move(family_name)) {
++    runtime::validate_spec_backed_session_options(RuntimeSessionBase::options(), *contract_, family_name_, "HTDemucs");
+     if (task_.task != runtime::VoiceTaskKind::SourceSeparation) {
+         throw std::runtime_error("HTDemucs models only support --task sep");
+     }
+@@ -116,7 +118,7 @@ HTDemucsSession::HTDemucsSession(
+             : assets::TensorStorageType::Native);
+     weight_storage_type_ = option_weight_type(
+         RuntimeSessionBase::options(),
+-        "htdemucs.weight_type",
++        family_name_ + ".weight_type",
+         default_weight_storage);
+     pipeline_ = std::make_unique<HTDemucsPipeline>(assets_->submodels.front(), execution_context(), weight_storage_type_);
+     const auto & config = pipeline_->config();
+@@ -133,7 +135,7 @@ HTDemucsSession::HTDemucsSession(
+ HTDemucsSession::~HTDemucsSession() = default;
+ 
+ std::string HTDemucsSession::family() const {
+-    return kFamily;
++    return family_name_;
+ }
+ 
+ runtime::VoiceTaskKind HTDemucsSession::task_kind() const {
+@@ -167,7 +169,7 @@ void HTDemucsSession::prepare(const runtime::SessionPreparationRequest & request
+ 
+ runtime::TaskResult HTDemucsSession::run(const runtime::TaskRequest & request) {
+     require_prepared("HTDemucs run()");
+-    runtime::validate_spec_backed_request_options(request.options, *contract_, "HTDemucs");
++    runtime::validate_spec_backed_request_options(request.options, *contract_, family_name_);
+     if (!request.audio_input.has_value()) {
+         throw std::runtime_error("HTDemucs run() requires audio_input");
+     }
+@@ -275,13 +277,13 @@ runtime::TaskResult HTDemucsSession::run(const runtime::TaskRequest & request) {
+         }
+         result.named_audio_outputs.push_back(std::move(named));
+     }
+-    debug::timing_log_scalar("htdemucs.normalize_ms", debug::elapsed_ms(normalize_start, normalize_end));
+-    debug::timing_log_scalar("htdemucs.chunk_copy_ms", chunk_copy_ms);
+-    debug::timing_log_scalar("htdemucs.frontend_ms", frontend_ms);
+-    debug::timing_log_scalar("htdemucs.graph.total_ms", graph_ms);
+-    debug::timing_log_scalar("htdemucs.graph.rebuild_ms", graph_rebuild_ms);
+-    debug::timing_log_scalar("htdemucs.postprocess_ms", postprocess_ms);
+-    debug::timing_log_scalar("htdemucs.merge_ms", merge_ms);
++    debug::timing_log_scalar(family_name_ + ".normalize_ms", debug::elapsed_ms(normalize_start, normalize_end));
++    debug::timing_log_scalar(family_name_ + ".chunk_copy_ms", chunk_copy_ms);
++    debug::timing_log_scalar(family_name_ + ".frontend_ms", frontend_ms);
++    debug::timing_log_scalar(family_name_ + ".graph.total_ms", graph_ms);
++    debug::timing_log_scalar(family_name_ + ".graph.rebuild_ms", graph_rebuild_ms);
++    debug::timing_log_scalar(family_name_ + ".postprocess_ms", postprocess_ms);
++    debug::timing_log_scalar(family_name_ + ".merge_ms", merge_ms);
+     debug::timing_log_scalar("session.wall_ms", debug::elapsed_ms(wall_start));
+     return result;
+ }
+@@ -290,8 +292,31 @@ runtime::TaskResult HTDemucsSession::run(const runtime::TaskRequest & request) {
+ // loader wiring stays beside the session it constructs.
+ std::shared_ptr<runtime::IVoiceModelLoader> make_htdemucs_loader() {
+     runtime::SpecBackedVoiceModelConfig<HTDemucsAssets> config;
+-    config.family = kFamily;
+-    config.load_assets = load_htdemucs_assets;
++    config.family = "htdemucs";
++    config.load_assets = [](const std::filesystem::path & path) {
++        return load_htdemucs_assets(path, "htdemucs");
++    };
++    config.create_session = [](const runtime::TaskSpec & task,
++                                const runtime::SessionOptions & options,
++                                std::shared_ptr<const HTDemucsAssets> assets,
++                                std::shared_ptr<const engine::model_spec::ModelContract> contract) {
++        return std::make_unique<HTDemucsSession>(
++            task,
++            options,
++            std::move(assets),
++            std::move(contract),
++            "htdemucs");
++    };
++    return runtime::make_spec_backed_voice_loader(std::move(config));
++}
++
++std::shared_ptr<runtime::IVoiceModelLoader> make_htdemucs_6stems_loader() {
++    runtime::SpecBackedVoiceModelConfig<HTDemucsAssets> config;
++    config.family = "htdemucs_6stems";
++    config.aliases = {"htdemucs_6s"};
++    config.load_assets = [](const std::filesystem::path & path) {
++        return load_htdemucs_assets(path, "htdemucs_6stems");
++    };
+     config.create_session = [](const runtime::TaskSpec & task,
+                                 const runtime::SessionOptions & options,
+                                 std::shared_ptr<const HTDemucsAssets> assets,
+@@ -300,7 +325,8 @@ std::shared_ptr<runtime::IVoiceModelLoader> make_htdemucs_loader() {
+             task,
+             options,
+             std::move(assets),
+-            std::move(contract));
++            std::move(contract),
++            "htdemucs_6stems");
+     };
+     return runtime::make_spec_backed_voice_loader(std::move(config));
+ }

@@ -1,0 +1,43 @@
+{
+  "origin": "Frozen compiler10 baseline, before optional full-Song native harmony extension",
+  "body": {
+    "planRevisionId": "295f266f-9921-4dd6-a294-9d5d49b65fd5",
+    "commitId": "295f266f-9921-4dd6-a294-9d5d49b65fd5",
+    "clientGenerationId": "295f266f-9921-4dd6-a294-9d5d49b65fd5",
+    "idempotencyKey": "native-harmony-version-baseline",
+    "createdAt": "2026-10-05T00:00:00Z",
+    "settings": {
+      "seed": 1,
+      "cot": "full",
+      "guidance_scale": 1,
+      "num_inference_steps": 8,
+      "semantic_min_tokens": 0,
+      "semantic_max_tokens": 2048,
+      "unresolvedAsInstrumental": true,
+      "useCompositionProjection": true,
+      "compositionProjectionMode": "selected_parts",
+      "compositionProjectionPartIds": [
+        "guitar",
+        "vocal"
+      ]
+    }
+  },
+  "expected": {
+    "manifestSha256": "1087cffe5f7c409c716ed14d0c576f8418eb4d6a3662bc90b0ddfb5dc3d8f6f7",
+    "requestHash": "53de954b0b4e2df27a5849bad48db7d375fde41071825e1e830cbd35b6620842",
+    "request": {
+      "lyrics": "[Instrumental]\n\n[Instrumental]\n\n[Instrumental]\n",
+      "seed": 1,
+      "options": {
+        "style": "free-text doom-folk with a clipped double-time lift\nA two-part arrangement with a returning low motif.\n1. Verse; A minor with independent accompaniment..\n2. Chorus; A minor with independent accompaniment..\n3. Verse; A minor with independent accompaniment..\nEnding: Finish the last note, keep the final three beats silent, then stop.\nNative melody conditioning: Guitar (low motif) → Ins, Vocal (lead vocal) → Vocal. Complete Song parts: Guitar (low motif), Drums (percussion), Vocal (lead vocal). Other parts are generative arrangement requests, not supplied native note lanes.\nAdvisory tempo targets by quarter-note beat: 0/1=120 BPM; 16/1=90 BPM; 32/1=120 BPM. Native ABC encodes only the initial tempo; exact timing is not enforced.\nAdvisory harmony by quarter-note beat/duration: beat 0/1, duration 16/1: Am; beat 16/1, duration 16/1: Am; beat 32/1, duration 6/1: Am. Chord symbols and voicings are not native note events in this selected-part projection.\nFollow the full form and ending as musical direction. Native melody conditioning does not enforce exact performance, waveform preservation or separated stems.",
+        "cot": "full",
+        "guidance_scale": 1,
+        "num_inference_steps": 8,
+        "semantic_min_tokens": 0,
+        "semantic_max_tokens": 2048,
+        "abc": "X:1\nT:\nM:4/4\nL:1/32\nQ:1/4=120\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% Verse (verse-a)\nV: Vocal\n=A8 z24 |\nV: Ins\n=C,32- |\nV: Vocal\nz32 |\nV: Ins\n=C,8- =C,8 z16 |\nV: Vocal\nz32 |\nV: Ins\nz32 |\nV: Vocal\nz32 |\nV: Ins\nz32 |\n% Chorus (chorus)\nV: Vocal\n=A8 z24 |\nV: Ins\n=C,32- |\nV: Vocal\nz32 |\nV: Ins\n=C,8- =C,8 z16 |\nV: Vocal\nz32 |\nV: Ins\nz32 |\nV: Vocal\nz32 |\nV: Ins\nz32 |\n% Verse (verse-return)\nV: Vocal\nM:3/4\n=A24 |\nV: Ins\nM:3/4\n=C,24 |\nV: Vocal\nz24 |\nV: Ins\nz24 |\n"
+      }
+    },
+    "projectionSha256": "cd1259aa6b1cf61bdfa8b9bab73936702deeefcef737b267926a2d0197386523"
+  }
+}

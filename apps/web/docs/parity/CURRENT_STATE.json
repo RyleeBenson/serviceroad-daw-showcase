@@ -1,0 +1,154 @@
+{
+  "matrix_ids": [
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G06",
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05",
+    "L06",
+    "L07",
+    "L08",
+    "L09",
+    "R01",
+    "R02",
+    "R03",
+    "V01",
+    "V02",
+    "V03",
+    "V04",
+    "V05",
+    "V06",
+    "M01",
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "S01",
+    "S02",
+    "C01",
+    "X01",
+    "E01",
+    "E02",
+    "E03",
+    "I01",
+    "I02",
+    "I03",
+    "I04",
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05"
+  ],
+  "implemented_ids": [
+    "G01",
+    "G04",
+    "G05",
+    "G06",
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05",
+    "L09",
+    "M01",
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "P02",
+    "P03",
+    "P05"
+  ],
+  "partial_ids": [
+    "G02",
+    "R01",
+    "R02",
+    "R03",
+    "C01",
+    "X01",
+    "E02",
+    "E03",
+    "I01",
+    "I02",
+    "I03",
+    "I04",
+    "P01",
+    "P04"
+  ],
+  "capability_gated_ids": [
+    "G03",
+    "L06",
+    "L07",
+    "L08",
+    "V01",
+    "V02",
+    "V03",
+    "V04",
+    "V05",
+    "V06",
+    "S01",
+    "S02",
+    "E01"
+  ],
+  "unknown_ids": [],
+  "unknown_unopened_controls": [
+    "Styles submenu",
+    "Audio submenu",
+    "Voice submenu",
+    "For You tab",
+    "Staff Picks tab",
+    "New sort options",
+    "anything below Add stem"
+  ],
+  "live_backend_generation_verified": false,
+  "verification_note": "Static/build verification is not live inference.",
+  "lastRepair": {
+    "timestamp": "20260922T034058Z",
+    "compilerDiagnostic": "src/routes/+page.svelte:109:440 invalid closing </section>",
+    "fix": "Removed unmatched trailing </section> after runtime section.",
+    "browserInteractionAcceptance": "not yet performed",
+    "verification": [
+      {
+        "npm run check": 1
+      },
+      {
+        "npm run build": 1
+      },
+      {
+        "npm run test:parity": 0
+      },
+      {
+        "git diff --check": 2
+      },
+      {
+        "git status --short": 0
+      }
+    ]
+  },
+  "verification": {
+    "check_exit": 1,
+    "build_exit": 0,
+    "test_parity_exit": 0,
+    "git_diff_check_exit": 0,
+    "browser_interaction_acceptance": false,
+    "diagnostics_fixed": [
+      "Removed autofocus from lyrics editor textarea (a11y_autofocus).",
+      "Narrowed loadedQ4 nullability with guard after canCreate before use."
+    ]
+  },
+  "browser_interaction_acceptance": false,
+  "last_checkpoint": ".astra-checkpoints/suno-parity-r2-pass-20260922T034436Z.json"
+}

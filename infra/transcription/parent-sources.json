@@ -1,0 +1,20 @@
+[
+  {
+    "name": "configuration_mert2.py",
+    "url": "https://huggingface.co/m-a-p/MERT-v2-FullSong/raw/d8ba1c745e733b3908ce6ad16ebeb17ac7600a42/configuration_mert2.py",
+    "bytes": 3860,
+    "sha256": "77b53ec9d7ee31a599d744fb006e812c7eeaf7390deb46e2f460cf8c17b00bd6"
+  },
+  {
+    "name": "modeling_mert2.py",
+    "url": "https://huggingface.co/m-a-p/MERT-v2-FullSong/raw/d8ba1c745e733b3908ce6ad16ebeb17ac7600a42/modeling_mert2.py",
+    "bytes": 17081,
+    "sha256": "b1a3174e5649c4b26b0c90d8626f0adacfbbba111a58ed3bb72ad651945a2f5c"
+  },
+  {
+    "name": "config.json",
+    "url": "https://huggingface.co/m-a-p/MERT-v2-FullSong/raw/d8ba1c745e733b3908ce6ad16ebeb17ac7600a42/config.json",
+    "bytes": 882,
+    "sha256": "f2e194895f58be3ddba327255db129ff0e3bee550cc0ecf08e4d22d79ce3bca3"
+  }
+]

@@ -1,0 +1,352 @@
+name: Deploy CPU Control Plane to Azure
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Owner-reviewed full current main commit SHA
+        required: true
+      ci_run_id:
+        description: Exact successful trusted-main CI run retaining the tested CPU and Pages bytes
+        required: false
+      ci_run_attempt:
+        description: Exact successful CI attempt (required except qualify-oidc)
+        required: false
+      arrangement_render_enabled:
+        description: Enable the durable CPU arrangement API and existing persistent worker for this release
+        type: boolean
+        default: false
+      arrangement_render_gates_verified:
+        description: Exact image, SQL/Blob permissions, idle queue, worker readiness and bounded private acceptance have been reviewed
+        type: boolean
+        default: false
+      mode:
+        description: Bootstrap creates the approved first app; qualify-oidc only inspects identity claims
+        type: choice
+        options: [update, bootstrap, qualify-oidc]
+        default: update
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: service-road-cpu-release
+  cancel-in-progress: false
+jobs:
+  qualify:
+    # Owner dispatch is the release approval; no unavailable reviewer gate is assumed.
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.repository == 'SelfMadeSE/ServiceRoadDAW' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor == 'SelfMadeSE' &&
+      github.actor_id == '273175456'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Qualify owner/admin dispatch and exact current trusted main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 infra/azure/qualify-release.py
+  verify:
+    needs: qualify
+    if: inputs.mode != 'qualify-oidc'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      RELEASE_COMMIT: ${{ inputs.commit }}
+    # No environment, cloud secrets, OIDC permission, or application execution.
+    outputs:
+      selection_sha256: ${{ steps.select.outputs.selection_sha256 }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Select exact successful current-main source and image gates
+        id: select
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 infra/azure/qualify-tested-release.py select "$RUNNER_TEMP/cpu-selection.json"
+          python3 infra/azure/qualify-tested-release.py download "$RUNNER_TEMP/cpu-selection.json" "$RUNNER_TEMP/cpu-release.zip"
+          python3 infra/azure/qualify-tested-release.py download-pages "$RUNNER_TEMP/cpu-selection.json" "$RUNNER_TEMP/pages-release.zip"
+      - name: Validate raw digests, archives and exact paired image and Pages identities
+        run: |
+          python3 scripts/release/cpu_artifact.py unpack "$RUNNER_TEMP/cpu-release.zip" "$RUNNER_TEMP/cpu-selection.json" .release/cpu
+          python3 infra/azure/qualify-tested-release.py verify-pages "$RUNNER_TEMP/cpu-selection.json" "$RUNNER_TEMP/pages-release.zip" "$RUNNER_TEMP/pages-qualified"
+          docker load -i .release/cpu/image.tar.gz
+          test "$(docker image inspect --format='{{.Id}}' "service-road-control-ci:$RELEASE_COMMIT")" = "$(cat .release/cpu/image-id)"
+  deploy:
+    needs: [qualify, verify]
+    if: >-
+      always() && !cancelled() && needs.qualify.result == 'success' &&
+      (inputs.mode == 'qualify-oidc' || needs.verify.result == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Retain this OIDC environment boundary; it is not a required-reviewer guarantee.
+    environment: cpu-production
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    env:
+      RELEASE_COMMIT: ${{ inputs.commit }}
+      DEPLOY_MODE: ${{ inputs.mode }}
+      CONTROL_CPU_COST_APPROVED: ${{ vars.CONTROL_CPU_COST_APPROVED }}
+      CONTROL_CPU_BOOTSTRAP_GATES_VERIFIED: ${{ vars.CONTROL_CPU_BOOTSTRAP_GATES_VERIFIED }}
+      CONTROL_AGGREGATE_STAGE_BUDGET_REQUIRED: 'true'
+      CONTROL_AGGREGATE_STAGE_BUDGET_POLICY_JSON: ${{ vars.CONTROL_AGGREGATE_STAGE_BUDGET_POLICY_JSON }}
+      CONTROL_RENDERER_JOB_CONFIG_JSON: ${{ vars.CONTROL_RENDERER_JOB_CONFIG_JSON }}
+      CONTROL_ARRANGEMENT_RENDER_ENABLED: ${{ inputs.arrangement_render_enabled && 'true' || 'false' }}
+      CONTROL_ARRANGEMENT_RENDER_GATES_VERIFIED: ${{ inputs.arrangement_render_gates_verified && 'true' || 'false' }}
+      CONTROL_PROVIDER_DISPATCH_ENABLED: ${{ vars.CONTROL_PROVIDER_DISPATCH_ENABLED || 'false' }}
+      CONTROL_COMPOSER_DISPATCH_ENABLED: ${{ vars.CONTROL_COMPOSER_DISPATCH_ENABLED || 'false' }}
+      CONTROL_COMPOSER_GATES_VERIFIED: ${{ vars.CONTROL_COMPOSER_GATES_VERIFIED || 'false' }}
+      CONTROL_COPRODUCER_MODEL_VERSION: ${{ vars.CONTROL_COPRODUCER_MODEL_VERSION }}
+      CONTROL_AUDIO_PERCEPTION_ENABLED: ${{ vars.CONTROL_AUDIO_PERCEPTION_ENABLED || 'false' }}
+      CONTROL_AUDIO_PERCEPTION_ENDPOINT: ${{ vars.CONTROL_AUDIO_PERCEPTION_ENDPOINT }}
+      CONTROL_AUDIO_PERCEPTION_DEPLOYMENT: ${{ vars.CONTROL_AUDIO_PERCEPTION_DEPLOYMENT }}
+      CONTROL_AUDIO_PERCEPTION_MODEL_VERSION: ${{ vars.CONTROL_AUDIO_PERCEPTION_MODEL_VERSION }}
+      CONTROL_AUDIO_PERCEPTION_PILOT_POLICY: ${{ vars.CONTROL_AUDIO_PERCEPTION_PILOT_POLICY }}
+      CONTROL_AUDIO_PERCEPTION_POLICY_MODE: ${{ vars.CONTROL_AUDIO_PERCEPTION_POLICY_MODE || 'pilot' }}
+      CONTROL_AUDIO_PERCEPTION_GENERAL_POLICY: ${{ vars.CONTROL_AUDIO_PERCEPTION_GENERAL_POLICY }}
+      CONTROL_PERFORMANCE_DISPATCH_ENABLED: ${{ vars.CONTROL_PERFORMANCE_DISPATCH_ENABLED || 'false' }}
+      CONTROL_PERFORMANCE_GATES_VERIFIED: ${{ vars.CONTROL_PERFORMANCE_GATES_VERIFIED || 'false' }}
+      CONTROL_TRANSCRIPTION_DISPATCH_ENABLED: ${{ vars.CONTROL_TRANSCRIPTION_DISPATCH_ENABLED || 'false' }}
+      CONTROL_TRANSCRIPTION_TRANSPORT: ${{ vars.CONTROL_TRANSCRIPTION_TRANSPORT || 'http' }}
+      CONTROL_TRANSCRIPTION_MAX_SELECTED_SECONDS: ${{ vars.CONTROL_TRANSCRIPTION_MAX_SELECTED_SECONDS || '30' }}
+      CONTROL_TRANSCRIPTION_JOB_TIMEOUT_SECONDS: ${{ vars.CONTROL_TRANSCRIPTION_JOB_TIMEOUT_SECONDS || '600' }}
+      CONTROL_TRANSCRIPTION_ARM_TIMEOUT_MS: ${{ vars.CONTROL_TRANSCRIPTION_ARM_TIMEOUT_MS || '30000' }}
+      CONTROL_TRANSCRIPTION_PROTOCOL: ${{ vars.CONTROL_TRANSCRIPTION_PROTOCOL }}
+      CONTROL_TRANSCRIPTION_URL: ${{ vars.CONTROL_TRANSCRIPTION_URL }}
+      CONTROL_TRANSCRIPTION_MODEL_ID: ${{ vars.CONTROL_TRANSCRIPTION_MODEL_ID }}
+      CONTROL_TRANSCRIPTION_RUNTIME_COMMIT: ${{ vars.CONTROL_TRANSCRIPTION_RUNTIME_COMMIT }}
+      CONTROL_TRANSCRIPTION_DEPLOYMENT_DIGEST: ${{ vars.CONTROL_TRANSCRIPTION_DEPLOYMENT_DIGEST }}
+      CONTROL_TRANSCRIPTION_MODEL_REPOSITORY: ${{ vars.CONTROL_TRANSCRIPTION_MODEL_REPOSITORY }}
+      CONTROL_TRANSCRIPTION_MODEL_REVISION: ${{ vars.CONTROL_TRANSCRIPTION_MODEL_REVISION }}
+      CONTROL_TRANSCRIPTION_MODEL_SHA256: ${{ vars.CONTROL_TRANSCRIPTION_MODEL_SHA256 }}
+      CONTROL_TRANSCRIPTION_INLINE_WAV_QUALIFIED: ${{ vars.CONTROL_TRANSCRIPTION_INLINE_WAV_QUALIFIED }}
+      CONTROL_TRANSCRIPTION_LICENSE_STATUS: ${{ vars.CONTROL_TRANSCRIPTION_LICENSE_STATUS }}
+      CONTROL_TRANSCRIPTION_JOB_RESOURCE_ID: ${{ vars.CONTROL_TRANSCRIPTION_JOB_RESOURCE_ID }}
+      CONTROL_TRANSCRIPTION_JOB_CONTAINER_NAME: ${{ vars.CONTROL_TRANSCRIPTION_JOB_CONTAINER_NAME }}
+      CONTROL_TRANSCRIPTION_JOB_TEMPLATE_JSON: ${{ vars.CONTROL_TRANSCRIPTION_JOB_TEMPLATE_JSON }}
+      CONTROL_TRANSCRIPTION_MULTIWINDOW_CONFIG_JSON: ${{ vars.CONTROL_TRANSCRIPTION_MULTIWINDOW_CONFIG_JSON }}
+      CONTROL_TRANSCRIPTION_RETAINED_PROFILES_JSON: ${{ vars.CONTROL_TRANSCRIPTION_RETAINED_PROFILES_JSON }}
+      CONTROL_TRANSCRIPTION_GATES_VERIFIED: ${{ vars.CONTROL_TRANSCRIPTION_GATES_VERIFIED || 'false' }}
+      CONTROL_WAVEFORM_ENABLED: ${{ vars.CONTROL_WAVEFORM_ENABLED || 'false' }}
+      CONTROL_WAVEFORM_COORDINATOR_ENABLED: ${{ vars.CONTROL_WAVEFORM_COORDINATOR_ENABLED || 'false' }}
+      CONTROL_WAVEFORM_GATES_VERIFIED: ${{ vars.CONTROL_WAVEFORM_GATES_VERIFIED || 'false' }}
+      CONTROL_WAVEFORM_RUNTIME_JSON: ${{ vars.CONTROL_WAVEFORM_RUNTIME_JSON }}
+      CONTROL_WAVEFORM_BUDGET_POLICY_JSON: ${{ vars.CONTROL_WAVEFORM_BUDGET_POLICY_JSON }}
+      CONTROL_CONTINUATION_ENABLED: ${{ vars.CONTROL_CONTINUATION_ENABLED || 'false' }}
+      CONTROL_CONTINUATION_COORDINATOR_ENABLED: ${{ vars.CONTROL_CONTINUATION_COORDINATOR_ENABLED || 'false' }}
+      CONTROL_CONTINUATION_GATES_VERIFIED: ${{ vars.CONTROL_CONTINUATION_GATES_VERIFIED || 'false' }}
+      CONTROL_CONTINUATION_RUNTIME_JSON: ${{ vars.CONTROL_CONTINUATION_RUNTIME_JSON }}
+      CONTROL_SOURCE_DEVELOPMENT_ENABLED: ${{ vars.CONTROL_SOURCE_DEVELOPMENT_ENABLED || 'false' }}
+      CONTROL_SOURCE_DEVELOPMENT_GATES_VERIFIED: ${{ vars.CONTROL_SOURCE_DEVELOPMENT_GATES_VERIFIED || 'false' }}
+      CONTROL_SOURCE_DEVELOPMENT_RUNTIME_JSON: ${{ vars.CONTROL_SOURCE_DEVELOPMENT_RUNTIME_JSON }}
+      CONTROL_PROVIDER_GATES_VERIFIED: ${{ vars.CONTROL_PROVIDER_GATES_VERIFIED }}
+      AZURE_EXTENSION_USE_DYNAMIC_INSTALL: 'no'
+      CONTROL_PUBLIC_ORIGIN: ${{ vars.CONTROL_PUBLIC_ORIGIN }}
+      CONTROL_ACCESS_ISSUER: ${{ vars.CONTROL_ACCESS_ISSUER }}
+      CONTROL_ACCESS_AUDIENCE: ${{ vars.CONTROL_ACCESS_AUDIENCE }}
+      CONTROL_ACCESS_ALLOWED_EMAILS: ${{ vars.CONTROL_ACCESS_ALLOWED_EMAILS }}
+      CONTROL_AZURE_CLIENT_ID: ${{ vars.CONTROL_AZURE_CLIENT_ID }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Load the single reviewed CPU target
+        run: python3 infra/azure/target_config.py --github-env >> "$GITHUB_ENV"
+      - name: Verify immutable reviewed main commit and explicit gates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 infra/azure/qualify-release.py
+          test "$(git rev-parse HEAD)" = "$RELEASE_COMMIT"
+          if [[ "$DEPLOY_MODE" != qualify-oidc ]]; then
+            CONTROL_IMAGE="$CONTROL_REGISTRY_SERVER/$CONTROL_IMAGE_REPOSITORY@sha256:$(printf '0%.0s' {1..64})" python3 infra/azure/render-control-app.py > /dev/null
+          fi
+      - name: Recheck exact verified selection and download retained bytes before Azure login
+        if: env.DEPLOY_MODE != 'qualify-oidc'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFIED_SELECTION_SHA256: ${{ needs.verify.outputs.selection_sha256 }}
+        run: |
+          python3 infra/azure/qualify-tested-release.py select "$RUNNER_TEMP/cpu-selection.json"
+          test "$(sha256sum "$RUNNER_TEMP/cpu-selection.json" | cut -d ' ' -f 1)" = "$VERIFIED_SELECTION_SHA256"
+          python3 infra/azure/qualify-tested-release.py download "$RUNNER_TEMP/cpu-selection.json" "$RUNNER_TEMP/cpu-release.zip"
+      - name: Validate and load qualified archive as data before authentication
+        if: env.DEPLOY_MODE != 'qualify-oidc'
+        run: |
+          python3 scripts/release/cpu_artifact.py unpack "$RUNNER_TEMP/cpu-release.zip" "$RUNNER_TEMP/cpu-selection.json" .release/cpu
+          docker load -i .release/cpu/image.tar.gz
+          test "$(docker image inspect --format='{{.Id}}' "service-road-control-ci:$RELEASE_COMMIT")" = "$(cat .release/cpu/image-id)"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        if: env.DEPLOY_MODE == 'qualify-oidc'
+        with:
+          node-version: 22.22.0
+      - name: Verify and report selected OIDC claims without Azure login
+        if: env.DEPLOY_MODE == 'qualify-oidc'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node infra/azure/qualify-oidc.mjs
+      - name: Install pinned Azure CLI with isolated empty extension directory
+        if: env.DEPLOY_MODE != 'qualify-oidc'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/service-road-azure-cli"
+          "$RUNNER_TEMP/service-road-azure-cli/bin/python" -m pip install --disable-pip-version-check 'azure-cli==2.90.0'
+          mkdir -p "$RUNNER_TEMP/service-road-azure-extensions"
+          echo "$RUNNER_TEMP/service-road-azure-cli/bin" >> "$GITHUB_PATH"
+          echo "AZURE_EXTENSION_DIR=$RUNNER_TEMP/service-road-azure-extensions" >> "$GITHUB_ENV"
+      - name: Verify core Azure tooling before authentication
+        if: env.DEPLOY_MODE != 'qualify-oidc'
+        run: |
+          az version > /tmp/service-road-azure-tooling.json
+          python3 - <<'PY'
+          import json
+          tooling=json.load(open('/tmp/service-road-azure-tooling.json'))
+          assert tooling['azure-cli'] == '2.90.0'
+          assert tooling.get('extensions', {}) == {}
+          PY
+          printf 'Azure CLI 2.90.0; core Container Apps API 2025-07-01; extensions disabled\n' >> "$GITHUB_STEP_SUMMARY"
+      - uses: azure/login@a457da9ea143d694b1b9c7c869ebb04ebe844ef5 # v2.3.0
+        if: env.DEPLOY_MODE != 'qualify-oidc'
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Verify the isolated target and actual runtime client identity
+        if: env.DEPLOY_MODE != 'qualify-oidc'
+        run: |
+          test "$(az account show --query id -o tsv)" = "$CONTROL_SUBSCRIPTION_ID"
+          az identity show --ids "$CONTROL_AZURE_IDENTITY_RESOURCE_ID" -o json > /tmp/control-runtime-identity.json
+          az identity show --ids "$CONTROL_DEPLOY_IDENTITY_RESOURCE_ID" -o json > /tmp/control-deploy-identity.json
+          python3 - <<'PYID'
+          import json, os
+          runtime = json.load(open('/tmp/control-runtime-identity.json'))
+          deploy = json.load(open('/tmp/control-deploy-identity.json'))
+          assert runtime['id'].casefold() == os.environ['CONTROL_AZURE_IDENTITY_RESOURCE_ID'].casefold()
+          assert runtime['clientId'].casefold() == os.environ['CONTROL_AZURE_CLIENT_ID'].casefold()
+          assert deploy['id'].casefold() == os.environ['CONTROL_DEPLOY_IDENTITY_RESOURCE_ID'].casefold()
+          assert deploy['clientId'].casefold() == os.environ['APPROVED_DEPLOY_CLIENT_ID'].casefold()
+          PYID
+        env:
+          APPROVED_DEPLOY_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+      - name: Qualify CPU registry authentication before image promotion
+        if: env.DEPLOY_MODE != 'qualify-oidc'
+        run: |
+          REGISTRY_URL="https://management.azure.com/subscriptions/$CONTROL_SUBSCRIPTION_ID/resourceGroups/$CONTROL_RESOURCE_GROUP/providers/Microsoft.ContainerRegistry/registries/$CONTROL_REGISTRY_NAME?api-version=2025-11-01"
+          az rest --method get --url "$REGISTRY_URL" --output json > /tmp/control-registry.json
+          python3 infra/azure/verify-cpu-registry.py /tmp/control-registry.json
+      - name: Refuse bootstrap upsert over any existing CPU app
+        if: env.DEPLOY_MODE == 'bootstrap'
+        run: python3 infra/azure/assert-control-absent.py
+      - name: Render desired transcription scope before any image promotion
+        if: env.DEPLOY_MODE != 'qualify-oidc'
+        run: |
+          CONTROL_IMAGE="$CONTROL_REGISTRY_SERVER/$CONTROL_IMAGE_REPOSITORY@sha256:$(printf '0%.0s' {1..64})" python3 infra/azure/render-control-app.py > /tmp/release-target.json
+      - name: Refuse bootstrap with owned or unresolved transcription admission
+        if: env.DEPLOY_MODE == 'bootstrap'
+        run: |
+          printf 'null\n' > /tmp/existing-control-app.json
+          printf '[]\n' > /tmp/existing-control-revisions.json
+          python3 infra/azure/read-transcription-release-state.py /tmp/existing-control-app.json /tmp/existing-control-revisions.json /tmp/release-target.json > /tmp/transcription-release-state.json
+      - name: Refuse unsafe updates while old provider workers may still run
+        if: env.DEPLOY_MODE == 'update'
+        run: |
+          az containerapp show --name "$CONTROL_APP_NAME" --resource-group "$CONTROL_RESOURCE_GROUP" --subscription "$CONTROL_SUBSCRIPTION_ID" -o json > /tmp/existing-control-app.json
+          az containerapp revision list --all --name "$CONTROL_APP_NAME" --resource-group "$CONTROL_RESOURCE_GROUP" --subscription "$CONTROL_SUBSCRIPTION_ID" -o json > /tmp/existing-control-revisions.json
+          python3 infra/azure/read-control-replicas.py /tmp/existing-control-revisions.json > /tmp/existing-control-replicas.json
+          python3 infra/azure/read-transcription-release-state.py /tmp/existing-control-app.json /tmp/existing-control-revisions.json /tmp/release-target.json > /tmp/transcription-release-state.json
+          python3 infra/azure/verify-control-update.py /tmp/existing-control-app.json /tmp/existing-control-revisions.json /tmp/existing-control-replicas.json /tmp/transcription-release-state.json /tmp/release-target.json
+      - name: Recheck source, owner approval and retained artifact identity before promotion
+        if: env.DEPLOY_MODE != 'qualify-oidc'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 infra/azure/qualify-tested-release.py select "$RUNNER_TEMP/cpu-selection-fresh.json"
+          cmp "$RUNNER_TEMP/cpu-selection.json" "$RUNNER_TEMP/cpu-selection-fresh.json"
+      - name: Promote exact loaded image and verify immutable registry/config linkage
+        if: env.DEPLOY_MODE != 'qualify-oidc'
+        run: |
+          az acr login --name "$CONTROL_REGISTRY_NAME" --resource-group "$CONTROL_RESOURCE_GROUP" --subscription "$CONTROL_SUBSCRIPTION_ID"
+          mkdir -p .release/runtime
+          python3 scripts/release/promote_cpu.py .release/cpu/release-manifest.json "$RUNNER_TEMP/cpu-selection.json" "$CONTROL_REGISTRY_SERVER/$CONTROL_IMAGE_REPOSITORY" .release/runtime/cpu-promotion.json
+      - name: Apply reviewed CPU API plus worker only
+        if: env.DEPLOY_MODE != 'qualify-oidc'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Fail closed if main or owner permission changed while CI/promotion ran.
+          python3 infra/azure/qualify-tested-release.py select "$RUNNER_TEMP/cpu-selection-final.json"
+          cmp "$RUNNER_TEMP/cpu-selection.json" "$RUNNER_TEMP/cpu-selection-final.json"
+          python3 infra/azure/render-control-app.py > /tmp/control-app.yaml
+          APP_URL="https://management.azure.com/subscriptions/$CONTROL_SUBSCRIPTION_ID/resourceGroups/$CONTROL_RESOURCE_GROUP/providers/Microsoft.App/containerApps/$CONTROL_APP_NAME?api-version=2025-07-01"
+          if [[ "$DEPLOY_MODE" == bootstrap ]]; then
+            # Recheck immediately before creation; do not upsert an existing app.
+            python3 infra/azure/assert-control-absent.py
+            python3 infra/azure/read-transcription-release-state.py /tmp/existing-control-app.json /tmp/existing-control-revisions.json /tmp/control-app.yaml > /tmp/transcription-release-state.json
+            az rest --method put --url "$APP_URL" --body @/tmp/control-app.yaml --output none
+          else
+            # PATCH cannot create an absent app and does not list secrets.
+            az containerapp show --name "$CONTROL_APP_NAME" --resource-group "$CONTROL_RESOURCE_GROUP" --subscription "$CONTROL_SUBSCRIPTION_ID" -o json > /tmp/current-control-app.json
+            az containerapp revision list --all --name "$CONTROL_APP_NAME" --resource-group "$CONTROL_RESOURCE_GROUP" --subscription "$CONTROL_SUBSCRIPTION_ID" -o json > /tmp/current-control-revisions.json
+            python3 infra/azure/read-control-replicas.py /tmp/current-control-revisions.json > /tmp/current-control-replicas.json
+            python3 infra/azure/read-transcription-release-state.py /tmp/current-control-app.json /tmp/current-control-revisions.json /tmp/control-app.yaml > /tmp/transcription-release-state.json
+            python3 infra/azure/verify-control-update.py /tmp/current-control-app.json /tmp/current-control-revisions.json /tmp/current-control-replicas.json /tmp/transcription-release-state.json /tmp/control-app.yaml
+            python3 infra/azure/render-control-update.py /tmp/current-control-app.json /tmp/control-app.yaml > /tmp/control-app-update.json
+            az rest --method patch --url "$APP_URL" --body @/tmp/control-app-update.json --output none
+          fi
+          # No renderer update, role assignments, network rules or SQL migrations.
+      - name: Qualify active CPU revision and exact safety configuration
+        if: env.DEPLOY_MODE != 'qualify-oidc'
+        run: |
+          qualified=false
+          for attempt in $(seq 1 36); do
+            az containerapp show --name "$CONTROL_APP_NAME" --resource-group "$CONTROL_RESOURCE_GROUP" --subscription "$CONTROL_SUBSCRIPTION_ID" -o json > /tmp/deployed-control-app.json
+            az containerapp revision list --all --name "$CONTROL_APP_NAME" --resource-group "$CONTROL_RESOURCE_GROUP" --subscription "$CONTROL_SUBSCRIPTION_ID" -o json > /tmp/deployed-control-revisions.json
+            python3 infra/azure/read-control-replicas.py /tmp/deployed-control-revisions.json > /tmp/deployed-control-replicas.json
+            if python3 infra/azure/verify-control-app.py /tmp/deployed-control-app.json /tmp/deployed-control-revisions.json /tmp/control-app.yaml /tmp/deployed-control-replicas.json; then
+              qualified=true
+              break
+            fi
+            sleep 10
+          done
+          if [[ "$qualified" != true ]]; then
+            echo 'CPU release is NOT qualified. Inspect active revisions; do not enable provider dispatch or redirect Pages.' >&2
+            exit 1
+          fi
+      - name: Record the ARM-qualified CPU origin and release provenance
+        if: env.DEPLOY_MODE != 'qualify-oidc'
+        run: |
+          mkdir -p .release/runtime
+          python3 infra/azure/write-runtime-receipt.py /tmp/deployed-control-app.json /tmp/deployed-control-revisions.json /tmp/control-app.yaml /tmp/deployed-control-replicas.json .release/runtime/cpu-runtime.json
+      - name: Bound the qualified runtime receipt before upload
+        if: env.DEPLOY_MODE != 'qualify-oidc'
+        run: python3 scripts/release/upload_budget.py receipt .release/runtime/cpu-runtime.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: env.DEPLOY_MODE != 'qualify-oidc'
+        with:
+          name: qualified-cpu-runtime-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .release/runtime/cpu-runtime.json
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - name: Bound promotion evidence before upload
+        id: promotion-budget
+        if: always() && env.DEPLOY_MODE != 'qualify-oidc'
+        run: python3 scripts/release/upload_budget.py receipt .release/runtime/cpu-promotion.json --allow-missing
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always() && env.DEPLOY_MODE != 'qualify-oidc' && steps.promotion-budget.outcome == 'success' && steps.promotion-budget.outputs.upload == 'true'
+        with:
+          name: cpu-promotion-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .release/runtime/cpu-promotion.json
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0

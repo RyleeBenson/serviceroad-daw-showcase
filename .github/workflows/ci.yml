@@ -1,0 +1,225 @@
+name: CI Backend Build & Package
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Exact owner-approved current main for this changed-component build
+        required: true
+        type: string
+      frontend_mode:
+        description: Retain verified unchanged frontend, or compile and package changed frontend once
+        required: true
+        type: choice
+        options: [retain-frontend, build-frontend]
+        default: retain-frontend
+env:
+  RELEASE_COMMIT: ${{ inputs.commit }}
+  FRONTEND_MODE: ${{ inputs.frontend_mode }}
+permissions:
+  contents: read
+  actions: read
+jobs:
+  frontend-identity:
+    name: Retained Frontend Identity
+    if: inputs.frontend_mode == 'retain-frontend'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      pages_identity: ${{ steps.frontend.outputs.pages_identity }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify exact accepted-main source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$GITHUB_REPOSITORY" = SelfMadeSE/ServiceRoadDAW
+          test "$GITHUB_EVENT_NAME" = workflow_dispatch
+          test "$GITHUB_ACTOR" = SelfMadeSE
+          test "$GITHUB_ACTOR_ID" = 273175456
+          test "$GITHUB_TRIGGERING_ACTOR" = SelfMadeSE
+          test "$RELEASE_COMMIT" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/collaborators/SelfMadeSE/permission" --jq '.permission + ":" + (.user.id|tostring)')" = admin:273175456
+          test "$GITHUB_REF" = refs/heads/main
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$GITHUB_SHA"
+      - name: Bind the already built frontend without compiling or uploading it again
+        id: frontend
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/pages/retained_frontend.py "$RUNNER_TEMP/retained-frontend.json"
+  frontend-build:
+    name: Frontend Build & Package
+    if: inputs.frontend_mode == 'build-frontend'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      pages_identity: ${{ steps.frontend.outputs.pages_identity }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify exact accepted-main source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$GITHUB_REPOSITORY" = SelfMadeSE/ServiceRoadDAW
+          test "$GITHUB_EVENT_NAME" = workflow_dispatch
+          test "$GITHUB_ACTOR" = SelfMadeSE
+          test "$GITHUB_ACTOR_ID" = 273175456
+          test "$GITHUB_TRIGGERING_ACTOR" = SelfMadeSE
+          test "$RELEASE_COMMIT" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/collaborators/SelfMadeSE/permission" --jq '.permission + ":" + (.user.id|tostring)')" = admin:273175456
+          test "$GITHUB_REF" = refs/heads/main
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$GITHUB_SHA"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22.22.0
+      - uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4.1.0
+        with:
+          version: 11.19.0
+      - name: Install frozen frontend build dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Compile the frontend once
+        run: pnpm build
+      - name: Preserve the exact compiled static Pages build
+        run: |
+          mkdir -p "$RUNNER_TEMP/pages-release/site"
+          cp -R apps/web/dist/. "$RUNNER_TEMP/pages-release/site/"
+      - name: Bundle Pages Functions once without account credentials
+        working-directory: apps/web
+        env:
+          XDG_CONFIG_HOME: ${{ runner.temp }}/wrangler-config
+          WRANGLER_SEND_METRICS: 'false'
+        run: pnpm dlx wrangler@4.145.0 pages functions build functions --outdir "$RUNNER_TEMP/pages-release/site/_worker.js" --compatibility-date=2026-10-01
+      - name: Package compiled Worker and static bytes with exact source provenance
+        run: |
+          python3 scripts/pages/artifact.py pack "$RUNNER_TEMP/pages-release/site" "$RUNNER_TEMP/pages-release/pages-release.json"
+          python3 scripts/release/upload_budget.py pages "$RUNNER_TEMP/pages-release/pages-release.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        id: pages-upload
+        with:
+          name: tested-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pages-release/pages-release.json
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - name: Bind the uploaded frontend artifact for the paired CPU package
+        id: frontend
+        env:
+          PAGES_ARTIFACT_ID: ${{ steps.pages-upload.outputs.artifact-id }}
+          PAGES_ARTIFACT_DIGEST: sha256:${{ steps.pages-upload.outputs.artifact-digest }}
+        run: python3 scripts/pages/artifact.py identity "$RUNNER_TEMP/built-frontend.json"
+  cpu-image:
+    name: CPU Image Package
+    needs: [frontend-identity, frontend-build]
+    # Exactly one frontend mode must finish; the other must be explicitly skipped.
+    if: >-
+      always() && !cancelled() && github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' && github.repository == 'SelfMadeSE/ServiceRoadDAW' &&
+      ((needs.frontend-identity.result == 'success' && needs.frontend-build.result == 'skipped') ||
+       (needs.frontend-build.result == 'success' && needs.frontend-identity.result == 'skipped'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      RELEASE_COMMIT: ${{ github.sha }}
+      SOURCE_RESULT: ${{ needs.frontend-identity.result == 'success' && needs.frontend-identity.result || needs.frontend-build.result }}
+      PAGES_IDENTITY: ${{ needs.frontend-identity.outputs.pages_identity || needs.frontend-build.outputs.pages_identity }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Refuse a superseded main before the expensive image build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$RELEASE_COMMIT"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$RELEASE_COMMIT"
+      - name: Resolve exact base images and the credential-free build inputs
+        id: cpu-inputs
+        run: python3 scripts/release/build_cpu.py prepare "$RUNNER_TEMP/cpu-build-inputs.json"
+      - name: Set up the pinned isolated CPU builder
+        id: cpu-builder
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+        with:
+          version: v0.38.0
+          driver: docker-container
+          driver-opts: image=${{ steps.cpu-inputs.outputs.buildkit_image }}
+          # Override the action defaults; no host-network or insecure entitlement.
+          buildkitd-flags: --oci-worker-net=bridge
+          platforms: linux/amd64
+          cache-binary: false
+      - name: Build CPU image once using the trusted-main layer cache
+        id: cpu-image-build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
+        env:
+          # Keep existing bounded artifacts; no automatic extra build-record upload.
+          DOCKER_BUILD_RECORD_UPLOAD: 'false'
+          DOCKER_BUILD_SUMMARY: 'false'
+          DOCKER_BUILD_CHECKS_ANNOTATIONS: 'false'
+        with:
+          builder: ${{ steps.cpu-builder.outputs.name }}
+          context: services/control-plane
+          file: ${{ runner.temp }}/cpu-pinned.Dockerfile
+          target: runner
+          platforms: linux/amd64
+          load: true
+          push: false
+          provenance: false
+          sbom: false
+          tags: service-road-control-ci:${{ github.sha }}
+          labels: org.opencontainers.image.revision=${{ github.sha }}
+          # Only this owner-dispatched main lane writes this existing-repository cache.
+          # Export is an optional optimization, never a second build or release gate.
+          cache-from: type=gha,version=2,scope=service-road-cpu-linux-amd64-main-v1,timeout=2m
+          cache-to: type=gha,version=2,scope=service-road-cpu-linux-amd64-main-v1,mode=max,timeout=2m,ignore-error=true
+      - name: Bind exact built image, base images and actual toolchain provenance
+        id: cpu-build
+        env:
+          BUILT_IMAGE_ID: ${{ steps.cpu-image-build.outputs.imageid }}
+          CPU_BUILDER_NODES: ${{ steps.cpu-builder.outputs.nodes }}
+        run: python3 scripts/release/build_cpu.py record "$RUNNER_TEMP/cpu-build-inputs.json" "$RUNNER_TEMP/cpu-build.json"
+      - name: Release only this completed disposable builder before full-image packaging
+        env:
+          CPU_BUILDER_NAME: ${{ steps.cpu-builder.outputs.name }}
+        run: |
+          test "$GITHUB_ACTIONS" = true
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test -n "$CPU_BUILDER_NAME"
+          docker buildx rm "$CPU_BUILDER_NAME"
+      - name: Retain built image identity for exact-byte packaging
+        run: |
+          mkdir -p "$RUNNER_TEMP/sampled-runtime"
+          docker image inspect --format='{{.Id}}' "service-road-control-ci:$RELEASE_COMMIT" > "$RUNNER_TEMP/sampled-runtime/image-id"
+          git rev-parse HEAD > "$RUNNER_TEMP/sampled-runtime/commit"
+      - name: Preserve the exact built CPU image for promotion
+        # Exact built bytes are mandatory owner-dispatched build output, never rebuilt at promotion.
+        id: cpu-package
+        run: bash scripts/package-tested-cpu.sh
+      - name: Bind exact backend source and the selected frontend component artifact
+        env:
+          CPU_BUILD_RESULT: ${{ steps.cpu-build.outcome }}
+          CPU_PACKAGE_RESULT: ${{ steps.cpu-package.outcome }}
+        run: |
+          python3 - <<'PYMANIFEST'
+          import json, os
+          from pathlib import Path
+          Path(os.environ['RUNNER_TEMP'] + '/cpu-pages.json').write_text(json.dumps(json.loads(os.environ['PAGES_IDENTITY'])))
+          PYMANIFEST
+          python3 scripts/release/cpu_artifact.py pack .release/cpu "$RUNNER_TEMP/cpu-pages.json" "$RUNNER_TEMP/cpu-build.json"
+      - name: Bound the complete CPU package and manifest before upload
+        run: python3 scripts/release/upload_budget.py cpu .release/cpu
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: tested-cpu-image-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .release/cpu/
+          if-no-files-found: error
+          retention-days: 2
+          compression-level: 0

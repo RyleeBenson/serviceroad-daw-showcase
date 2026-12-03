@@ -1,0 +1,145 @@
+{
+  "schema": "serviceroad.native-six-stem-local-validation.v1",
+  "baseCommit": "f2b4937306daa25f5c78520f3c626ed31495a37a",
+  "patchSha256": "8913dd3d94c188f46e6e98d2eb74bb4a940882988079ce278958aec0e4a25faf",
+  "localCompiler": "GCC14.2.0 Debian13; not productionGCC13/bookworm",
+  "localCmake": "3.31.6 isolated build-tools venv",
+  "cpuOnly": true,
+  "build": {
+    "operation": "local CPU native compile only",
+    "command": [
+      "cmake",
+      "--build",
+      "<local-build>",
+      "--target",
+      "audiocpp_cli",
+      "--parallel",
+      "2"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 181.44080479799595,
+    "peakObservedProcessGroupRssBytes": 683986944,
+    "minimumSystemAvailableBytes": 4673228800,
+    "terminationReason": null,
+    "maxRssBytes": 4294967296,
+    "reserveBytes": 1073741824,
+    "wallSeconds": 1200,
+    "guard": "sampled process-group sum RSS; not hard cgroup isolation",
+    "inference": false
+  },
+  "binarySha256": "5bfc08ceae9ce446d0037693e6ce9fa60943932adcaaec6defaf562eaad9e7f5",
+  "binaryBytes": 7714808,
+  "modelArtifacts": [
+    {
+      "url": "https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/83c5d96c03023ff5a7712570d057ce26c8769f98/HTDemucs-GGUF/htdemucs-f16.gguf",
+      "bytes": 84059168,
+      "sha256": "f8c54ba35df95aafea7881eac214b58ec18a73cbcb6ff5a90f4b762631a286b6",
+      "seconds": 7.619727024997701,
+      "purpose": "preserved existing four-stem model identity and metadata compatibility; no inference"
+    },
+    {
+      "url": "https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/936a892d28bfbb7ccd67da8b4243b3bcf598ae28/HTDemucs-6stems-GGUF/htdemucs-6stems-f16.gguf",
+      "bytes": 54919200,
+      "sha256": "1db9bd58af6995d8caab209c99f5a284212e5bd0654fbfd7e50ce1d5ac140ba9",
+      "seconds": 8.316981829004362,
+      "purpose": "exact published same-family model artifact verification; no inference"
+    }
+  ],
+  "nativeAssetConfigCheck": {
+    "fourSources": 4,
+    "sixSources": 6,
+    "fourBottomChannels": 512,
+    "sixBottomChannels": 384,
+    "fourHasChannelSampler": true,
+    "sixHasChannelSampler": false,
+    "fourHeadDim": 64,
+    "sixHeadDim": 48,
+    "sampleRateHz": 44100,
+    "channels": 2,
+    "inference": false,
+    "passed": true
+  },
+  "loaderEnumeration": {
+    "loaders": {
+      "silero_vad": {
+        "api_endpoints": [
+          "/v1/tasks/run"
+        ],
+        "instructions_policy": "none",
+        "tasks": {
+          "vad": [
+            "offline",
+            "streaming"
+          ]
+        }
+      },
+      "marblenet_vad": {
+        "api_endpoints": [
+          "/v1/tasks/run"
+        ],
+        "instructions_policy": "none",
+        "tasks": {
+          "vad": [
+            "offline"
+          ]
+        }
+      },
+      "htdemucs_6stems": {
+        "api_endpoints": [
+          "/v1/tasks/run"
+        ],
+        "instructions_policy": "none",
+        "tasks": {
+          "sep": [
+            "offline"
+          ]
+        }
+      },
+      "htdemucs": {
+        "api_endpoints": [
+          "/v1/tasks/run"
+        ],
+        "instructions_policy": "none",
+        "tasks": {
+          "sep": [
+            "offline"
+          ]
+        }
+      }
+    },
+    "schema_version": 1
+  },
+  "inspectionsPassed": [
+    "htdemucs",
+    "htdemucs_6stems",
+    "htdemucs_6s alias"
+  ],
+  "staticPackagingTests": {
+    "passed": 2,
+    "failed": 0
+  },
+  "inferencePerformed": false,
+  "productionImageBuilt": false,
+  "deploymentPerformed": false,
+  "nativeAudioParityEstablished": false,
+  "musicalAcceptanceClaim": false,
+  "evidenceHashes": {
+    "configure.log": "64933b5391ceeeac2002f61e90a199c079f3fdc5ff6fd5889cfa36862f755a01",
+    "build.log": "fe3f42650a36b8d41420303a934fec370e5abcba4164f726a40c10644edd575b",
+    "loaders.json": "2455e55e7fe54f407d5b174dd3c6193766110d76c8172270cb4fc289f0730fb5",
+    "four-model-inspection.txt": "3e96fddfb7ba8e7859f46b2a7adb3c7e52c14fc2a6ade569ac85acb6a690e4f5",
+    "six-model-inspection.txt": "d85612964e162c71bf924be4e88f9e0b8be30c3a070170b11c94aa515cada90c",
+    "six-alias-inspection.txt": "d85612964e162c71bf924be4e88f9e0b8be30c3a070170b11c94aa515cada90c",
+    "asset-config-validation.json": "e6f984392ed3f254fe6fc6dda4e19c9044747985ba949e17e95b32f60d401dd1",
+    "packager-result.json": "bb287972d2b7474ca4c2d0476382392bbd597449389a59b8b7403f3740375e0a",
+    "installed-capability-check.json": "6ec9a2b65135a799be1ce23df9f91e1dd1808e04bef18aa9d4d63fc4cec0a2c3"
+  },
+  "installedRuntimePackaging": {
+    "passed": true,
+    "fourCapability": "provisional_audition",
+    "sixCapabilityWhenEnabled": "provisional_audition",
+    "sixCapabilityWhenDisabled": "disabled",
+    "inferenceExecuted": false,
+    "modelsAndNativePatchRehashed": true
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "serviceroad.waveform.models.v1",
+  "repository": "thepatch/YuE2-3B-GGUF",
+  "revision": "0d62af46c4945fe04ea241fa83db0c53f80f6cfc",
+  "files": {
+    "yue2-semantic-tokenizer-0.7B-v1.0-F16.gguf": {
+      "sha256": "e0005d6ea838e444c83561609624f85a0c0f6fc703bade2e477eb034a327a0cc",
+      "byteCount": 1352153056
+    },
+    "yue2-realaudio-nar-v9-v1.0-F16-LoRA.gguf": {
+      "sha256": "4b7bad23fd1e52b9a9540dde568b6226afc37229b756a4c2024f551be8a2557c",
+      "byteCount": 70291232
+    },
+    "yue2-vae-v1.0-F16.gguf": {
+      "sha256": "b6d8d30e69ce997b50f25dbbdd610e9ac7e118bbda91af336550862a6d1aab1f",
+      "byteCount": 265190208
+    },
+    "yue2-qwen.tiktoken": {
+      "sha256": "b2b1b8dfb5cc5f024bafc373121c6aba3f66f9a5a0269e243470a1de16a33186",
+      "byteCount": 2561218
+    },
+    "yue2-3.6B-v1.0-Q8_0.gguf": {
+      "sha256": "db3fa40df040288a41802f2af6df62e63a7e985b026ea60d1e0cdfc36469ad79",
+      "byteCount": 3909744064
+    }
+  }
+}

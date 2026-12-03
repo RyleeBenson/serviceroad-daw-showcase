@@ -1,0 +1,5 @@
+# Sealed contexts contain multi-gigabyte model and dependency payloads.
+sealed-context*/
+*.iid
+*.build-receipt.json
+__pycache__/

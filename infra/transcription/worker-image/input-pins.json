@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "platform": "linux/amd64",
+  "baseImage": "docker.io/pytorch/pytorch@sha256:dab81780fd94483b67b4b5679cc0024939b08e48540d39476d284cb29002ed69",
+  "node": {
+    "version": "24.19.0",
+    "archive": "node-v24.19.0-linux-x64.tar.xz",
+    "url": "https://nodejs.org/dist/v24.19.0/node-v24.19.0-linux-x64.tar.xz",
+    "sha256": "14b342e71204f811bde6153be8e04b62aef63c236fef92b55f9c83154b409647"
+  },
+  "authorRequirementsSha256": "fc3172be36722d75ae679ec9ffcf100baaa3d6ce4b6fdfefa9b24608810fc6a2",
+  "models": [
+    {
+      "repository": "m-a-p/SheetSage2",
+      "revision": "398b22834dac7dd05e09b9c4e40a39fc479ec502",
+      "sourceManifest": "author-sources.json",
+      "sourceManifestSha256": "69fbaed5ca191eb23f2d615b59c3a0b71e7e05bec184d422589c16aac9afe6b0",
+      "weightsSha256": "b235f68091a5f5b644000f2b5acb57d1e70432aca2b34ab1b9cf27236e1f4274"
+    },
+    {
+      "repository": "m-a-p/MERT-v2-FullSong",
+      "revision": "d8ba1c745e733b3908ce6ad16ebeb17ac7600a42",
+      "sourceManifest": "parent-sources.json",
+      "sourceManifestSha256": "41816d7b15b4bc4ba378c14c1e5dd4c223d057173d73661c8f459227c69e0531",
+      "weightsSha256": "e6dd2ab187d6dd62b6521cd7d8f932e237acf0c5757745a7232082e28391350d"
+    }
+  ],
+  "nodeDirectVersions": {
+    "@azure/identity": "4.13.3",
+    "@azure/storage-blob": "12.34.0",
+    "mssql": "12.7.2",
+    "undici": "8.10.2"
+  },
+  "limits": {"maxFiles": 200000, "maxBytes": 34359738368, "nodeArchiveBytes": 67108864},
+  "provenance": {
+    "baseAndNode": "Retained live-transcription-probe/author-runtime-probe pins; probe is not modified.",
+    "models": "Checked-in original-author manifests and retained probe download_models.py.",
+    "nodeDirectVersions": "pnpm-lock.yaml services/control-plane importer; whole installed dependency tree must additionally be sealed.",
+    "dependencyClosure": "Not supplied by top-level requirements alone. Required offline input; every overlay/tree byte and the full effective Python inventory are recorded before a build is permitted."
+  }
+}

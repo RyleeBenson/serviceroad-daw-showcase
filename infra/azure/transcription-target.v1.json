@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "configuration": {
+    "CONTROL_TRANSCRIPTION_TRANSPORT": "azure-containerapps-job-blob-v1",
+    "CONTROL_TRANSCRIPTION_MAX_SELECTED_SECONDS": "60",
+    "CONTROL_TRANSCRIPTION_JOB_TIMEOUT_SECONDS": "600",
+    "CONTROL_TRANSCRIPTION_ARM_TIMEOUT_MS": "30000",
+    "CONTROL_TRANSCRIPTION_PROTOCOL": "service-road-sheetsage2-author-v1",
+    "CONTROL_TRANSCRIPTION_URL": "http://127.0.0.1:8791",
+    "CONTROL_TRANSCRIPTION_MODEL_ID": "m-a-p/SheetSage2",
+    "CONTROL_TRANSCRIPTION_RUNTIME_COMMIT": "209883abeba35e06d723a7522b68377d9424ef52",
+    "CONTROL_TRANSCRIPTION_DEPLOYMENT_DIGEST": "sha256:24a5fab5527cbe2e48442e220c1ac12f5fb4b4dde09dab5c7ec8845b48049e7f",
+    "CONTROL_TRANSCRIPTION_MODEL_REPOSITORY": "m-a-p/SheetSage2",
+    "CONTROL_TRANSCRIPTION_MODEL_REVISION": "398b22834dac7dd05e09b9c4e40a39fc479ec502",
+    "CONTROL_TRANSCRIPTION_MODEL_SHA256": "b235f68091a5f5b644000f2b5acb57d1e70432aca2b34ab1b9cf27236e1f4274",
+    "CONTROL_TRANSCRIPTION_INLINE_WAV_QUALIFIED": "true",
+    "CONTROL_TRANSCRIPTION_LICENSE_STATUS": "cleared-for-intended-use",
+    "CONTROL_TRANSCRIPTION_JOB_RESOURCE_ID": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.App/jobs/sr-transcription-t4",
+    "CONTROL_TRANSCRIPTION_JOB_CONTAINER_NAME": "worker",
+    "CONTROL_TRANSCRIPTION_JOB_TEMPLATE_JSON": "{\"containers\":[{\"command\":[\"/opt/author/bin/python\",\"/opt/service-road/infra/transcription/worker-image/supervisor.py\"],\"env\":[{\"name\":\"TRANSCRIPTION_JOB_RESOURCE_ID\",\"value\":\"/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.App/jobs/sr-transcription-t4\"},{\"name\":\"TRANSCRIPTION_IMAGE_DIGEST\",\"value\":\"sha256:24a5fab5527cbe2e48442e220c1ac12f5fb4b4dde09dab5c7ec8845b48049e7f\"},{\"name\":\"TRANSCRIPTION_RUNTIME_COMMIT\",\"value\":\"209883abeba35e06d723a7522b68377d9424ef52\"},{\"name\":\"TRANSCRIPTION_STORAGE_ACCOUNT\",\"value\":\"<storage-account>\"},{\"name\":\"TRANSCRIPTION_STORAGE_CONTAINER\",\"value\":\"service-road-assets\"},{\"name\":\"TRANSCRIPTION_MANAGED_IDENTITY_CLIENT_ID\",\"value\":\"10eb8cc4-577b-49ea-a89e-823183d3122a\"},{\"name\":\"TRANSCRIPTION_HARD_TIMEOUT_SECONDS\",\"value\":\"600\"},{\"name\":\"TRANSCRIPTION_RETENTION_GRACE_SECONDS\",\"value\":\"75\"},{\"name\":\"TRANSCRIPTION_STARTUP_TIMEOUT_SECONDS\",\"value\":\"180\"},{\"name\":\"TRANSCRIPTION_MAX_SELECTED_SECONDS\",\"value\":\"60\"},{\"name\":\"TRANSCRIPTION_STORAGE_TIMEOUT_MS\",\"value\":\"10000\"}],\"image\":\"srdawcpua4211249wus3.azurecr.io/service-road-transcription@sha256:24a5fab5527cbe2e48442e220c1ac12f5fb4b4dde09dab5c7ec8845b48049e7f\",\"name\":\"worker\",\"resources\":{\"cpu\":8,\"memory\":\"56Gi\"}}]}"
+  },
+  "status": "runtime-qualified-activation-gated",
+  "note": "Reviewed dedicated ds5 target for private personal noncommercial use. Exact 12-second prepared-WAV author inference and usable derived ABC were verified; artist accuracy/full-workflow acceptance is not claimed. Binding alone never enables dispatch. Exact grants, live Stop evidence and fresh release guards remain separately required. See docs/qualification/PRIVATE_TRANSCRIPTION_DS5_2026-10-05.md. Source-dependent parts use a coherent 60-second API/job policy within the existing 300-second exact single-window adapter contract. Longer-than-12-second live acceptance remains pending; no accuracy or 60-second completion qualification is claimed. Hard timeout and token saturation guards remain unchanged.",
+  "multiwindowConfiguration": {
+    "schemaVersion": 1,
+    "protocol": "service-road-sheetsage2-author-multiwindow-v1",
+    "runtimeCommit": "570a014927bf846804617682a1f0f9f81be59542",
+    "deploymentDigest": "sha256:ea2116c92a265f2b169dbdc5d975d67b436fb5e7e5f13145dfad12fe7e1fd4e0",
+    "jobTemplate": {
+      "containers": [
+        {
+          "command": [
+            "/opt/author/bin/python",
+            "/opt/service-road/infra/transcription/worker-image/supervisor.py"
+          ],
+          "env": [
+            {
+              "name": "TRANSCRIPTION_JOB_RESOURCE_ID",
+              "value": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.App/jobs/sr-transcription-t4"
+            },
+            {
+              "name": "TRANSCRIPTION_IMAGE_DIGEST",
+              "value": "sha256:ea2116c92a265f2b169dbdc5d975d67b436fb5e7e5f13145dfad12fe7e1fd4e0"
+            },
+            {
+              "name": "TRANSCRIPTION_RUNTIME_COMMIT",
+              "value": "570a014927bf846804617682a1f0f9f81be59542"
+            },
+            {
+              "name": "TRANSCRIPTION_STORAGE_ACCOUNT",
+              "value": "<storage-account>"
+            },
+            {
+              "name": "TRANSCRIPTION_STORAGE_CONTAINER",
+              "value": "service-road-assets"
+            },
+            {
+              "name": "TRANSCRIPTION_MANAGED_IDENTITY_CLIENT_ID",
+              "value": "10eb8cc4-577b-49ea-a89e-823183d3122a"
+            },
+            {
+              "name": "TRANSCRIPTION_HARD_TIMEOUT_SECONDS",
+              "value": "1800"
+            },
+            {
+              "name": "TRANSCRIPTION_RETENTION_GRACE_SECONDS",
+              "value": "75"
+            },
+            {
+              "name": "TRANSCRIPTION_STARTUP_TIMEOUT_SECONDS",
+              "value": "180"
+            },
+            {
+              "name": "TRANSCRIPTION_MAX_SELECTED_SECONDS",
+              "value": "699"
+            },
+            {
+              "name": "TRANSCRIPTION_STORAGE_TIMEOUT_MS",
+              "value": "10000"
+            },
+            {
+              "name": "TRANSCRIPTION_PROTOCOL",
+              "value": "service-road-sheetsage2-author-multiwindow-v1"
+            }
+          ],
+          "image": "srdawcpua4211249wus3.azurecr.io/service-road-transcription@sha256:ea2116c92a265f2b169dbdc5d975d67b436fb5e7e5f13145dfad12fe7e1fd4e0",
+          "name": "worker",
+          "resources": {
+            "cpu": 8,
+            "memory": "56Gi"
+          }
+        }
+      ]
+    },
+    "maxSelectedSeconds": 699,
+    "jobTimeoutSeconds": 1800
+  },
+  "retainedProfilesConfiguration": {
+    "schemaVersion": 1,
+    "profiles": [
+      {
+        "providerConfigSha256": "d42b5e530b923a5068db632d402e8b24f64b4d39248fe41ba2db969970c8bf80",
+        "configuration": {
+          "CONTROL_TRANSCRIPTION_TRANSPORT": "azure-containerapps-job-blob-v1",
+          "CONTROL_TRANSCRIPTION_MAX_SELECTED_SECONDS": "60",
+          "CONTROL_TRANSCRIPTION_JOB_TIMEOUT_SECONDS": "600",
+          "CONTROL_TRANSCRIPTION_ARM_TIMEOUT_MS": "30000",
+          "CONTROL_TRANSCRIPTION_PROTOCOL": "service-road-sheetsage2-author-v1",
+          "CONTROL_TRANSCRIPTION_URL": "http://127.0.0.1:8791",
+          "CONTROL_TRANSCRIPTION_MODEL_ID": "m-a-p/SheetSage2",
+          "CONTROL_TRANSCRIPTION_RUNTIME_COMMIT": "209883abeba35e06d723a7522b68377d9424ef52",
+          "CONTROL_TRANSCRIPTION_DEPLOYMENT_DIGEST": "sha256:da81383d719d5f92897182579008530f4f6d3de0cbe7f15ae99b35e65ee08342",
+          "CONTROL_TRANSCRIPTION_MODEL_REPOSITORY": "m-a-p/SheetSage2",
+          "CONTROL_TRANSCRIPTION_MODEL_REVISION": "398b22834dac7dd05e09b9c4e40a39fc479ec502",
+          "CONTROL_TRANSCRIPTION_MODEL_SHA256": "b235f68091a5f5b644000f2b5acb57d1e70432aca2b34ab1b9cf27236e1f4274",
+          "CONTROL_TRANSCRIPTION_INLINE_WAV_QUALIFIED": "true",
+          "CONTROL_TRANSCRIPTION_LICENSE_STATUS": "cleared-for-intended-use",
+          "CONTROL_TRANSCRIPTION_JOB_RESOURCE_ID": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.App/jobs/sr-transcription-t4",
+          "CONTROL_TRANSCRIPTION_JOB_CONTAINER_NAME": "worker",
+          "CONTROL_TRANSCRIPTION_JOB_TEMPLATE_JSON": "{\"containers\":[{\"command\":[\"/opt/author/bin/python\",\"/opt/service-road/infra/transcription/worker-image/supervisor.py\"],\"env\":[{\"name\":\"TRANSCRIPTION_JOB_RESOURCE_ID\",\"value\":\"/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.App/jobs/sr-transcription-t4\"},{\"name\":\"TRANSCRIPTION_IMAGE_DIGEST\",\"value\":\"sha256:da81383d719d5f92897182579008530f4f6d3de0cbe7f15ae99b35e65ee08342\"},{\"name\":\"TRANSCRIPTION_RUNTIME_COMMIT\",\"value\":\"209883abeba35e06d723a7522b68377d9424ef52\"},{\"name\":\"TRANSCRIPTION_STORAGE_ACCOUNT\",\"value\":\"<storage-account>\"},{\"name\":\"TRANSCRIPTION_STORAGE_CONTAINER\",\"value\":\"service-road-assets\"},{\"name\":\"TRANSCRIPTION_MANAGED_IDENTITY_CLIENT_ID\",\"value\":\"10eb8cc4-577b-49ea-a89e-823183d3122a\"},{\"name\":\"TRANSCRIPTION_HARD_TIMEOUT_SECONDS\",\"value\":\"600\"},{\"name\":\"TRANSCRIPTION_RETENTION_GRACE_SECONDS\",\"value\":\"75\"},{\"name\":\"TRANSCRIPTION_STARTUP_TIMEOUT_SECONDS\",\"value\":\"180\"},{\"name\":\"TRANSCRIPTION_MAX_SELECTED_SECONDS\",\"value\":\"60\"},{\"name\":\"TRANSCRIPTION_STORAGE_TIMEOUT_MS\",\"value\":\"10000\"}],\"image\":\"srdawcpua4211249wus3.azurecr.io/service-road-transcription@sha256:da81383d719d5f92897182579008530f4f6d3de0cbe7f15ae99b35e65ee08342\",\"name\":\"worker\",\"resources\":{\"cpu\":8,\"memory\":\"56Gi\"}}]}"
+        }
+      }
+    ]
+  }
+}

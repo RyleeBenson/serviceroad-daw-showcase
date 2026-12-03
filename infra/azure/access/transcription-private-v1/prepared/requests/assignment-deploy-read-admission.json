@@ -1,0 +1,10 @@
+{
+  "properties": {
+    "principalId": "64bae792-6607-4cb3-846f-60b65f273f88",
+    "principalType": "ServicePrincipal",
+    "roleDefinitionId": "/subscriptions/<SUBSCRIPTION_ID>/providers/Microsoft.Authorization/roleDefinitions/0f5cd5e3-d1ea-5a2b-8c92-02a4daf797f2",
+    "description": "Approved dedicated private transcription connection; deploy-read-admission",
+    "condition": "(!(ActionMatches{'Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read'} AND SubOperationMatches{'Blob.List'}))\nAND\n(\n  !(ActionMatches{'Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read'} AND NOT SubOperationMatches{'Blob.List'})\n  OR\n  (\n    @Resource[Microsoft.Storage/storageAccounts/blobServices/containers:name] StringEquals 'service-road-assets'\n    AND\n    @Resource[Microsoft.Storage/storageAccounts/blobServices/containers/blobs:path] StringEquals 'transcription-dispatch/admission.json'\n  )\n)",
+    "conditionVersion": "2.0"
+  }
+}

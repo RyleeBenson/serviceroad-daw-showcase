@@ -1,0 +1,12 @@
+import {productionFixture,ids,operation,observedReference,confirmObservedReference} from './production-fixture.mjs';
+import {createProductionBinding} from '../../src/production-decision.mjs';
+import {stableUuid} from '../../src/domain.mjs';
+
+export async function productionStageFixture(){
+ const reference=confirmObservedReference(await observedReference('hum')),f=productionFixture([reference]),trackId=stableUuid('durable-stage-track'),clipId=stableUuid('durable-stage-clip');
+ f.source.document.arrangement={schemaVersion:1,id:stableUuid('durable-stage-arrangement'),renderSampleRateHz:reference.sampleRateHz,grid:{sourceCompositionRevisionId:null,ticksPerQuarter:960,tempoMap:[],meterMap:[],alignmentState:'planned'},tracks:[{id:trackId,name:'Recorded layer',kind:'sample',role:null,muted:false,solo:false,gainDb:0,pan:0,locks:[]}],clips:[{id:clipId,trackId,source:{assetId:reference.assetId,sha256:reference.sha256,sampleRateHz:reference.sampleRateHz,startSample:Number(reference.startSample),endSample:Number(reference.endSample)},timelineStartFrame:0,playbackRate:1,muted:false,gainDb:0,pan:0,fadeInFrames:0,fadeOutFrames:0,locks:[]}]};
+ f.decision.binding=createProductionBinding(f.source);
+ f.decision.materials=[{id:'source',sourceReferences:[{referenceId:reference.id,contentHash:reference.contentHash}],observationIds:[`${reference.id}:gesture`],roleProposal:'Keep the original as a quieter layer.',intentOrigin:'inference',preserveDimensions:['performance_identity'],changeDimensions:[],uncertainDimensions:['pitch_contour']}];
+ f.decision.operations=[operation('arrange_existing_assets',{id:'source:gain',materialIds:['source'],parameters:{operations:[{id:stableUuid('durable-stage-gain'),type:'set_clip',clipId,patch:{gainDb:-12}}]},sourceRanges:[{referenceId:reference.id,originalSha256:reference.sha256,startSample:Number(reference.startSample),endSample:Number(reference.endSample),sampleRateHz:reference.sampleRateHz}],evidenceIds:[`${reference.id}:gesture`],requiredCapabilities:['original_clip_arrangement']}),operation('edit_composition',{id:'score:pitch',dependencies:['source:gain'],compositionTargets:['verse-a:entry'],requiredCapabilities:['canonical_composition'],parameters:{schemaVersion:2,baseRevisionId:ids.base,planHash:f.decision.binding.planHash,compositionHash:f.decision.binding.compositionHash,commands:[{type:'edit_rational_composition',occurrenceId:'verse-a',partId:'guitar',allowedChanges:['pitch'],changes:[{eventId:'verse-a:entry',midi:49}]}]}})];
+ f.source.document.production=structuredClone(f.decision);return f;
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "targetId": "serviceroad-isolated-cpu-wus3-v1",
+  "observedAt": "2026-10-02T01:46:26Z",
+  "sourceReceiptSha256": "78efb1780c5e590c4ee58711e5772c94e808bd461c590fd1d4f34cc5b40d56f6",
+  "identities": {
+    "pull": {
+      "name": "id-serviceroad-daw-pull-wus3",
+      "clientId": "632bd3af-83c3-454b-8876-1fe6d29de9e6",
+      "principalId": "7af6465c-498a-4b03-bc06-207e479e9bbc",
+      "tenantId": "3a90e527-7993-406a-b98f-bd6afd16e869"
+    },
+    "runtime": {
+      "name": "id-serviceroad-daw-runtime-wus3",
+      "clientId": "c58a6559-4c79-44ae-8f28-604310c00b49",
+      "principalId": "c6d53a8b-2394-4a3c-9817-a6d9ff54f94e",
+      "tenantId": "3a90e527-7993-406a-b98f-bd6afd16e869"
+    },
+    "deploy": {
+      "name": "id-serviceroad-daw-deploy-wus3",
+      "clientId": "2ad5265b-49bf-49a0-b15a-71362c76597a",
+      "principalId": "64bae792-6607-4cb3-846f-60b65f273f88",
+      "tenantId": "3a90e527-7993-406a-b98f-bd6afd16e869"
+    }
+  },
+  "natPublicIp": "172.182.241.107",
+  "rendererResourceId": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.App/containerApps/ca-serviceroad-yue2-gpu",
+  "pendingGates": [
+    "ACR anonymousPullEnabled readback",
+    "ACR azureADAuthenticationAsArmPolicy readback",
+    "SQL administrative connection route",
+    "Actual GitHub OIDC subject",
+    "Explicit permission approval"
+  ],
+  "sqlAdminBrowser": {
+    "ip": "90.96.186.111",
+    "observedAt": "2026-10-02T01:54:00Z",
+    "temporaryRuleName": "sql-admin-browser-20261002",
+    "originalRuleNames": [
+      "muse-vm-egress",
+      "query-editor-c31f98",
+      "workstation-egress-20260924"
+    ]
+  },
+  "t4IngressObservation": {
+    "observedAt": "2026-10-02T01:54:12Z",
+    "type": "Portal UI, not full ARM readback",
+    "ownerRuleName": "owner-current-ip",
+    "ownerIpRange": "170.203.218.97/32",
+    "unobserved": [
+      "existing rule description"
+    ]
+  },
+  "storageObservation": {
+    "observedAt": "2026-10-02T02:09:15Z",
+    "sourceReceiptSha256": "0c88c5fd50d6e81e2fc287b915cefe7e4c977b9993d7765f8c1cdfeee7d8056f",
+    "hierarchicalNamespaceEnabled": false,
+    "anonymousBlobAccess": false,
+    "blobSoftDeleteEnabled": false,
+    "containerSoftDeleteEnabled": false,
+    "versioningEnabled": false
+  }
+}

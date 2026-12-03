@@ -1,0 +1,23 @@
+# Prepared only. Running this quick task incurs build charges and publishes one
+# image to the selected existing registry. Requires authorization for both.
+# Microsoft ACR Tasks docs require this build-step env to enable BuildKit.
+version: v1.1.0
+stepTimeout: 5400
+steps:
+  - id: build-private-transcription
+    build: >-
+      --platform linux/amd64
+      --build-arg ALLOW_ONLINE_ACQUISITION=true
+      -t $Registry/service-road-transcription:$ID
+      -f Dockerfile.acquire-and-build .
+    env:
+      - DOCKER_BUILDKIT=1
+    timeout: 5100
+    retries: 0
+  - id: publish-private-transcription
+    push:
+      - $Registry/service-road-transcription:$ID
+    when:
+      - build-private-transcription
+    timeout: 1200
+    retries: 0

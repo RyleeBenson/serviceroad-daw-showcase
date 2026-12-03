@@ -1,0 +1,44 @@
+{
+  "schema": "serviceroad.native-stem-backport.v1",
+  "sourceRepository": "https://github.com/0xShug0/audio.cpp",
+  "baseCommit": "f2b4937306daa25f5c78520f3c626ed31495a37a",
+  "upstreamCommit": "94bd4656399180befc141b17bd6696bf84df0a9f",
+  "upstreamParent": "ab862077c07d8d3b8d22d2ec294a65baabfa557b",
+  "upstreamPullRequest": "https://github.com/0xShug0/audio.cpp/pull/694",
+  "patchFile": "pr-694.patch",
+  "patchSha256": "8913dd3d94c188f46e6e98d2eb74bb4a940882988079ce278958aec0e4a25faf",
+  "selection": [
+    "CMakeLists.txt",
+    "include/engine/models/demucs/assets.h",
+    "include/engine/models/demucs/session.h",
+    "model_specs/htdemucs_6stems.json",
+    "src/models/demucs/assets.cpp",
+    "src/models/demucs/pipeline.cpp",
+    "src/models/demucs/session.cpp"
+  ],
+  "adaptations": [],
+  "generation": "git diff 94bd465^ 94bd465 -- <selection>; unchanged upstream selected-file diff applies cleanly to base",
+  "nativeFamilies": [
+    "htdemucs",
+    "htdemucs_6stems"
+  ],
+  "sixAlias": "htdemucs_6s",
+  "buildModelSelection": "htdemucs (resolves shared demucs module with both registered loaders)",
+  "model": {
+    "repository": "audio-cpp/audio.cpp-gguf",
+    "revision": "936a892d28bfbb7ccd67da8b4243b3bcf598ae28",
+    "file": "HTDemucs-6stems-GGUF/htdemucs-6stems-f16.gguf",
+    "bytes": 54919200,
+    "sha256": "1db9bd58af6995d8caab209c99f5a284212e5bd0654fbfd7e50ce1d5ac140ba9",
+    "originCheckpoint": "https://dl.fbaipublicfiles.com/demucs/hybrid_transformer/5c90dfd2-34c22ccb.th",
+    "originCheckpointSha256": "34c22ccb381c6f9fdbf324f04e1e2fe21aaaf293f5ded163a162697ff9a02ddd"
+  },
+  "deploymentStatus": "candidate; not deployed",
+  "qualificationClaim": "packaging and source identity only; no native inference quality asserted",
+  "licenses": "audio.cpp and official Demucs identify MIT; preserve notices; checkpoint licensing does not establish recording rights",
+  "licenseEvidence": {
+    "file": "LICENSE-Demucs",
+    "sha256": "cf9b17822d1fcd4ff32ccbe14183386fb3adf6f2ff92dc184130823f7fc28173",
+    "source": "https://github.com/facebookresearch/demucs/blob/ef66d254cd6d558e207eeff2c4b8d053db2e77dd/LICENSE"
+  }
+}

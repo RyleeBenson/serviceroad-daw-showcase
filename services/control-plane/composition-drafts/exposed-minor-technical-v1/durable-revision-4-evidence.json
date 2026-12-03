@@ -1,0 +1,86 @@
+{
+  "songId": "85BEE9CC-D5B5-4165-93DA-394C6B3849AD",
+  "planId": "C9A6A647-ED5C-4123-9C56-0FABF267FAB0",
+  "revisionId": "4FFB9C97-2903-4196-A984-3E4521F17A1D",
+  "revisionNumber": 4,
+  "parentRevisionId": "C40F52C3-2134-4594-8C47-F9E017D16800",
+  "readFrom": "GET /v1/songs/{songId}/plan currentRevision.document.composition",
+  "compositionPath": "durable-revision-4.composition.json",
+  "compositionStableSha256": "dc76992196dcd06438129bb1a5f17b07c62905c2df75173f8ed36a6121e10c94",
+  "compositionFileSha256": "adcd7d8dcdd1b555654b4e2194c4d50933b615d67347b93a647d608e042209b1",
+  "sourcePlanRevisionId": "BB41C6BC-F2FC-42C8-94B4-EFBC224D85B3",
+  "sourceCanonicalSha256": "5a926f164bfe53192fee37337fb96ee0b4f3bb8a9994847a6013bedc3dcd1782",
+  "rehearsalAbcSha256": "1bcfaba411b1d561e85752ad0cf0e7b776bba075d498595c9ee6b8831dcf75c9",
+  "rendererCandidateAbcSha256": "dfddd9229a8de658958111abe0d5b527af1cb54abcd764ac4ff6e0f3fb381978",
+  "reviewState": "review_required",
+  "rendererExportStatus": "blocked",
+  "barCount": 128,
+  "durationSeconds": {
+    "denominator": 63,
+    "numerator": 13000
+  },
+  "semanticFramesAt25Fps": {
+    "denominator": 63,
+    "numerator": 325000
+  },
+  "sectionRanges": [
+    {
+      "sectionInstanceId": "98e1f328-ebd7-4caa-bf9d-2ec587d9232b",
+      "sectionName": "Opening",
+      "barCount": 4
+    },
+    {
+      "sectionInstanceId": "bc6cc50b-ea62-497a-878b-73ec1f9a60fb",
+      "sectionName": "Main Hook",
+      "barCount": 12
+    },
+    {
+      "sectionInstanceId": "2a7f9fad-c3db-41ad-8781-6b9c78bc5e29",
+      "sectionName": "Picked Passage",
+      "barCount": 12
+    },
+    {
+      "sectionInstanceId": "795cf777-97fa-42f7-bee6-95e7687a2327",
+      "sectionName": "Instrumental Refrain",
+      "barCount": 8
+    },
+    {
+      "sectionInstanceId": "90eae44e-18d8-4e90-8d4d-99e906373395",
+      "sectionName": "Main Hook Returns",
+      "barCount": 8
+    },
+    {
+      "sectionInstanceId": "46e0b045-0375-458e-9695-058e61035815",
+      "sectionName": "Drums Alone",
+      "barCount": 2
+    },
+    {
+      "sectionInstanceId": "edd731b2-4e3f-4245-b83a-f9c24b4e593a",
+      "sectionName": "The Rhythm Catches",
+      "barCount": 6
+    },
+    {
+      "sectionInstanceId": "9d94689f-7012-4464-9272-c3e94c154c62",
+      "sectionName": "Fast Movement",
+      "barCount": 48
+    },
+    {
+      "sectionInstanceId": "56a5cbb0-d205-43a7-a752-c1dd45297e31",
+      "sectionName": "Heavy Turn",
+      "barCount": 8
+    },
+    {
+      "sectionInstanceId": "526af24c-ba0c-4a02-8a4e-818b22d49bd4",
+      "sectionName": "Final Return",
+      "barCount": 16
+    },
+    {
+      "sectionInstanceId": "2dd550fb-34fe-4927-a34d-5a3b83a7297f",
+      "sectionName": "Ending",
+      "barCount": 4
+    }
+  ],
+  "commitCreated": false,
+  "generationRequested": false,
+  "recordedAt": "2026-09-26T20:33:13.781Z"
+}

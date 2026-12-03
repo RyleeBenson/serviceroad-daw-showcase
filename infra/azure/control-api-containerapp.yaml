@@ -1,0 +1,495 @@
+{
+  "name": "${CONTROL_APP_NAME}",
+  "type": "Microsoft.App/containerApps",
+  "location": "${CONTROL_LOCATION}",
+  "identity": {
+    "type": "UserAssigned",
+    "userAssignedIdentities": {
+      "${CONTROL_PULL_IDENTITY_RESOURCE_ID}": {},
+      "${CONTROL_AZURE_IDENTITY_RESOURCE_ID}": {}
+    }
+  },
+  "properties": {
+    "managedEnvironmentId": "${CONTROL_ENVIRONMENT_RESOURCE_ID}",
+    "workloadProfileName": "Consumption",
+    "configuration": {
+      "activeRevisionsMode": "Single",
+      "ingress": {
+        "external": true,
+        "targetPort": 8787,
+        "transport": "auto",
+        "allowInsecure": false
+      },
+      "registries": [
+        {
+          "server": "${CONTROL_REGISTRY_SERVER}",
+          "identity": "${CONTROL_PULL_IDENTITY_RESOURCE_ID}"
+        }
+      ],
+      "identitySettings": [
+        {
+          "identity": "${CONTROL_PULL_IDENTITY_RESOURCE_ID}",
+          "lifecycle": "None"
+        },
+        {
+          "identity": "${CONTROL_AZURE_IDENTITY_RESOURCE_ID}",
+          "lifecycle": "Main"
+        }
+      ]
+    },
+    "template": {
+      "containers": [
+        {
+          "name": "control-api",
+          "image": "${CONTROL_IMAGE}",
+          "command": [
+            "node",
+            "src/api.mjs"
+          ],
+          "resources": {
+            "cpu": 1,
+            "memory": "2Gi"
+          },
+          "env": [
+            {
+              "name": "NODE_ENV",
+              "value": "production"
+            },
+            {
+              "name": "CONTROL_RUNTIME_MODE",
+              "value": "production"
+            },
+            {
+              "name": "CONTROL_API_HOST",
+              "value": "0.0.0.0"
+            },
+            {
+              "name": "CONTROL_API_PORT",
+              "value": "8787"
+            },
+            {
+              "name": "CONTROL_WORKER_HOST",
+              "value": "127.0.0.1"
+            },
+            {
+              "name": "CONTROL_WORKER_PORT",
+              "value": "8788"
+            },
+            {
+              "name": "CONTROL_WORKER_SHUTDOWN_MS",
+              "value": "25000"
+            },
+            {
+              "name": "CONTROL_PUBLIC_ORIGIN",
+              "value": "${CONTROL_PUBLIC_ORIGIN}"
+            },
+            {
+              "name": "CONTROL_ACCESS_ISSUER",
+              "value": "${CONTROL_ACCESS_ISSUER}"
+            },
+            {
+              "name": "CONTROL_ACCESS_AUDIENCE",
+              "value": "${CONTROL_ACCESS_AUDIENCE}"
+            },
+            {
+              "name": "CONTROL_ACCESS_ALLOWED_EMAILS",
+              "value": "${CONTROL_ACCESS_ALLOWED_EMAILS}"
+            },
+            {
+              "name": "CONTROL_AZURE_CLIENT_ID",
+              "value": "${CONTROL_AZURE_CLIENT_ID}"
+            },
+            {
+              "name": "CONTROL_SQL_SERVER",
+              "value": "${CONTROL_SQL_SERVER}"
+            },
+            {
+              "name": "CONTROL_SQL_DATABASE",
+              "value": "${CONTROL_SQL_DATABASE}"
+            },
+            {
+              "name": "CONTROL_STORAGE_ACCOUNT",
+              "value": "${CONTROL_STORAGE_ACCOUNT}"
+            },
+            {
+              "name": "CONTROL_STORAGE_CONTAINER",
+              "value": "${CONTROL_STORAGE_CONTAINER}"
+            },
+            {
+              "name": "CONTROL_RENDERER_URL",
+              "value": "${CONTROL_RENDERER_URL}"
+            },
+            {
+              "name": "CONTROL_RENDERER_MODEL_ID",
+              "value": "${CONTROL_RENDERER_MODEL_ID}"
+            },
+            {
+              "name": "CONTROL_RENDERER_REVISION",
+              "value": "${CONTROL_RENDERER_REVISION}"
+            },
+            {
+              "name": "CONTROL_RENDERER_IMAGE_DIGEST",
+              "value": "${CONTROL_RENDERER_IMAGE_DIGEST}"
+            },
+            {
+              "name": "CONTROL_COPRODUCER_ENDPOINT",
+              "value": "${CONTROL_COPRODUCER_ENDPOINT}"
+            },
+            {
+              "name": "CONTROL_COPRODUCER_DEPLOYMENT",
+              "value": "${CONTROL_COPRODUCER_DEPLOYMENT}"
+            },
+            {
+              "name": "CONTROL_COPRODUCER_MODEL_VERSION",
+              "value": "${CONTROL_COPRODUCER_MODEL_VERSION}"
+            },
+            {
+              "name": "CONTROL_COPRODUCER_DEPLOYMENT_RESOURCE_ID",
+              "value": "${CONTROL_COPRODUCER_DEPLOYMENT_RESOURCE_ID}"
+            },
+            {
+              "name": "CONTROL_REFERENCE_ANALYSIS_PYTHON",
+              "value": "/opt/reference-analysis/bin/python"
+            },
+            {
+              "name": "CONTROL_ARRANGEMENT_RENDER_ENABLED",
+              "value": "${CONTROL_ARRANGEMENT_RENDER_ENABLED}"
+            },
+            {
+              "name": "CONTROL_COMPOSER_DISPATCH_ENABLED",
+              "value": "${CONTROL_COMPOSER_DISPATCH_ENABLED}"
+            },
+            {
+              "name": "CONTROL_PROVIDER_DISPATCH_ENABLED",
+              "value": "${CONTROL_PROVIDER_DISPATCH_ENABLED}"
+            },
+            {
+              "name": "CONTROL_PERFORMANCE_DISPATCH_ENABLED",
+              "value": "${CONTROL_PERFORMANCE_DISPATCH_ENABLED}"
+            },
+            {
+              "name": "CONTROL_PERFORMANCE_WORKER_PORT",
+              "value": "8032"
+            },
+            {
+              "name": "CONTROL_PERFORMANCE_WORK_ROOT",
+              "value": "/app/.runtime/part-performance"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_DISPATCH_ENABLED",
+              "value": "${CONTROL_TRANSCRIPTION_DISPATCH_ENABLED}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_TRANSPORT",
+              "value": "${CONTROL_TRANSCRIPTION_TRANSPORT}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_MAX_SELECTED_SECONDS",
+              "value": "${CONTROL_TRANSCRIPTION_MAX_SELECTED_SECONDS}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_JOB_TIMEOUT_SECONDS",
+              "value": "${CONTROL_TRANSCRIPTION_JOB_TIMEOUT_SECONDS}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_ARM_TIMEOUT_MS",
+              "value": "${CONTROL_TRANSCRIPTION_ARM_TIMEOUT_MS}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_PROTOCOL",
+              "value": "${CONTROL_TRANSCRIPTION_PROTOCOL}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_URL",
+              "value": "${CONTROL_TRANSCRIPTION_URL}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_MODEL_ID",
+              "value": "${CONTROL_TRANSCRIPTION_MODEL_ID}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_RUNTIME_COMMIT",
+              "value": "${CONTROL_TRANSCRIPTION_RUNTIME_COMMIT}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_DEPLOYMENT_DIGEST",
+              "value": "${CONTROL_TRANSCRIPTION_DEPLOYMENT_DIGEST}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_MODEL_REPOSITORY",
+              "value": "${CONTROL_TRANSCRIPTION_MODEL_REPOSITORY}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_MODEL_REVISION",
+              "value": "${CONTROL_TRANSCRIPTION_MODEL_REVISION}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_MODEL_SHA256",
+              "value": "${CONTROL_TRANSCRIPTION_MODEL_SHA256}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_INLINE_WAV_QUALIFIED",
+              "value": "${CONTROL_TRANSCRIPTION_INLINE_WAV_QUALIFIED}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_LICENSE_STATUS",
+              "value": "${CONTROL_TRANSCRIPTION_LICENSE_STATUS}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_JOB_RESOURCE_ID",
+              "value": "${CONTROL_TRANSCRIPTION_JOB_RESOURCE_ID}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_JOB_CONTAINER_NAME",
+              "value": "${CONTROL_TRANSCRIPTION_JOB_CONTAINER_NAME}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_JOB_TEMPLATE_JSON",
+              "value": "${CONTROL_TRANSCRIPTION_JOB_TEMPLATE_JSON}"
+            }
+          ],
+          "probes": [
+            {
+              "type": "Startup",
+              "tcpSocket": {
+                "port": 8787
+              },
+              "initialDelaySeconds": 5,
+              "periodSeconds": 10
+            },
+            {
+              "type": "Liveness",
+              "tcpSocket": {
+                "port": 8787
+              },
+              "initialDelaySeconds": 15,
+              "periodSeconds": 10
+            },
+            {
+              "type": "Readiness",
+              "tcpSocket": {
+                "port": 8787
+              },
+              "initialDelaySeconds": 5,
+              "periodSeconds": 10
+            }
+          ]
+        },
+        {
+          "name": "control-worker",
+          "image": "${CONTROL_IMAGE}",
+          "command": [
+            "node",
+            "src/worker.mjs"
+          ],
+          "resources": {
+            "cpu": 1,
+            "memory": "2Gi"
+          },
+          "env": [
+            {
+              "name": "NODE_ENV",
+              "value": "production"
+            },
+            {
+              "name": "CONTROL_RUNTIME_MODE",
+              "value": "production"
+            },
+            {
+              "name": "CONTROL_API_HOST",
+              "value": "0.0.0.0"
+            },
+            {
+              "name": "CONTROL_API_PORT",
+              "value": "8787"
+            },
+            {
+              "name": "CONTROL_WORKER_HOST",
+              "value": "127.0.0.1"
+            },
+            {
+              "name": "CONTROL_WORKER_PORT",
+              "value": "8788"
+            },
+            {
+              "name": "CONTROL_WORKER_SHUTDOWN_MS",
+              "value": "25000"
+            },
+            {
+              "name": "CONTROL_PUBLIC_ORIGIN",
+              "value": "${CONTROL_PUBLIC_ORIGIN}"
+            },
+            {
+              "name": "CONTROL_ACCESS_ISSUER",
+              "value": "${CONTROL_ACCESS_ISSUER}"
+            },
+            {
+              "name": "CONTROL_ACCESS_AUDIENCE",
+              "value": "${CONTROL_ACCESS_AUDIENCE}"
+            },
+            {
+              "name": "CONTROL_ACCESS_ALLOWED_EMAILS",
+              "value": "${CONTROL_ACCESS_ALLOWED_EMAILS}"
+            },
+            {
+              "name": "CONTROL_AZURE_CLIENT_ID",
+              "value": "${CONTROL_AZURE_CLIENT_ID}"
+            },
+            {
+              "name": "CONTROL_SQL_SERVER",
+              "value": "${CONTROL_SQL_SERVER}"
+            },
+            {
+              "name": "CONTROL_SQL_DATABASE",
+              "value": "${CONTROL_SQL_DATABASE}"
+            },
+            {
+              "name": "CONTROL_STORAGE_ACCOUNT",
+              "value": "${CONTROL_STORAGE_ACCOUNT}"
+            },
+            {
+              "name": "CONTROL_STORAGE_CONTAINER",
+              "value": "${CONTROL_STORAGE_CONTAINER}"
+            },
+            {
+              "name": "CONTROL_RENDERER_URL",
+              "value": "${CONTROL_RENDERER_URL}"
+            },
+            {
+              "name": "CONTROL_RENDERER_MODEL_ID",
+              "value": "${CONTROL_RENDERER_MODEL_ID}"
+            },
+            {
+              "name": "CONTROL_RENDERER_REVISION",
+              "value": "${CONTROL_RENDERER_REVISION}"
+            },
+            {
+              "name": "CONTROL_RENDERER_IMAGE_DIGEST",
+              "value": "${CONTROL_RENDERER_IMAGE_DIGEST}"
+            },
+            {
+              "name": "CONTROL_COPRODUCER_ENDPOINT",
+              "value": "${CONTROL_COPRODUCER_ENDPOINT}"
+            },
+            {
+              "name": "CONTROL_COPRODUCER_DEPLOYMENT",
+              "value": "${CONTROL_COPRODUCER_DEPLOYMENT}"
+            },
+            {
+              "name": "CONTROL_COPRODUCER_MODEL_VERSION",
+              "value": "${CONTROL_COPRODUCER_MODEL_VERSION}"
+            },
+            {
+              "name": "CONTROL_COPRODUCER_DEPLOYMENT_RESOURCE_ID",
+              "value": "${CONTROL_COPRODUCER_DEPLOYMENT_RESOURCE_ID}"
+            },
+            {
+              "name": "CONTROL_REFERENCE_ANALYSIS_PYTHON",
+              "value": "/opt/reference-analysis/bin/python"
+            },
+            {
+              "name": "CONTROL_ARRANGEMENT_RENDER_ENABLED",
+              "value": "${CONTROL_ARRANGEMENT_RENDER_ENABLED}"
+            },
+            {
+              "name": "CONTROL_COMPOSER_DISPATCH_ENABLED",
+              "value": "${CONTROL_COMPOSER_DISPATCH_ENABLED}"
+            },
+            {
+              "name": "CONTROL_PROVIDER_DISPATCH_ENABLED",
+              "value": "${CONTROL_PROVIDER_DISPATCH_ENABLED}"
+            },
+            {
+              "name": "CONTROL_PERFORMANCE_DISPATCH_ENABLED",
+              "value": "${CONTROL_PERFORMANCE_DISPATCH_ENABLED}"
+            },
+            {
+              "name": "CONTROL_PERFORMANCE_WORKER_PORT",
+              "value": "8032"
+            },
+            {
+              "name": "CONTROL_PERFORMANCE_WORK_ROOT",
+              "value": "/app/.runtime/part-performance"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_DISPATCH_ENABLED",
+              "value": "${CONTROL_TRANSCRIPTION_DISPATCH_ENABLED}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_TRANSPORT",
+              "value": "${CONTROL_TRANSCRIPTION_TRANSPORT}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_MAX_SELECTED_SECONDS",
+              "value": "${CONTROL_TRANSCRIPTION_MAX_SELECTED_SECONDS}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_JOB_TIMEOUT_SECONDS",
+              "value": "${CONTROL_TRANSCRIPTION_JOB_TIMEOUT_SECONDS}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_ARM_TIMEOUT_MS",
+              "value": "${CONTROL_TRANSCRIPTION_ARM_TIMEOUT_MS}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_PROTOCOL",
+              "value": "${CONTROL_TRANSCRIPTION_PROTOCOL}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_URL",
+              "value": "${CONTROL_TRANSCRIPTION_URL}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_MODEL_ID",
+              "value": "${CONTROL_TRANSCRIPTION_MODEL_ID}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_RUNTIME_COMMIT",
+              "value": "${CONTROL_TRANSCRIPTION_RUNTIME_COMMIT}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_DEPLOYMENT_DIGEST",
+              "value": "${CONTROL_TRANSCRIPTION_DEPLOYMENT_DIGEST}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_MODEL_REPOSITORY",
+              "value": "${CONTROL_TRANSCRIPTION_MODEL_REPOSITORY}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_MODEL_REVISION",
+              "value": "${CONTROL_TRANSCRIPTION_MODEL_REVISION}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_MODEL_SHA256",
+              "value": "${CONTROL_TRANSCRIPTION_MODEL_SHA256}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_INLINE_WAV_QUALIFIED",
+              "value": "${CONTROL_TRANSCRIPTION_INLINE_WAV_QUALIFIED}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_LICENSE_STATUS",
+              "value": "${CONTROL_TRANSCRIPTION_LICENSE_STATUS}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_JOB_RESOURCE_ID",
+              "value": "${CONTROL_TRANSCRIPTION_JOB_RESOURCE_ID}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_JOB_CONTAINER_NAME",
+              "value": "${CONTROL_TRANSCRIPTION_JOB_CONTAINER_NAME}"
+            },
+            {
+              "name": "CONTROL_TRANSCRIPTION_JOB_TEMPLATE_JSON",
+              "value": "${CONTROL_TRANSCRIPTION_JOB_TEMPLATE_JSON}"
+            }
+          ]
+        }
+      ],
+      "scale": {
+        "minReplicas": 1,
+        "maxReplicas": 1
+      }
+    }
+  }
+}

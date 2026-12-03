@@ -1,0 +1,18 @@
+{
+  "backend": "cuda",
+  "host": "127.0.0.1",
+  "models": [
+    {
+      "family": "yue2",
+      "id": "yue2-q4",
+      "mode": "offline",
+      "path": "/models/Yue2-3B-Q4_0",
+      "session_options": {
+        "yue2.model_gguf": "yue2-3b-q4_0.gguf"
+      },
+      "task": "gen"
+    }
+  ],
+  "port": 8080,
+  "ui": false
+}

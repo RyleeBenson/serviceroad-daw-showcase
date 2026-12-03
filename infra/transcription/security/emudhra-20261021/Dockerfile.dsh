@@ -1,0 +1,32 @@
+# Proposed security-only derivative. Requires explicit native trust approval.
+FROM srdawcpua4211249wus3.azurecr.io/service-road-transcription@sha256:dfbff6e2d0bbb878fe02cf9f1d47f6e3aca19df8b8a315062dde20a4b049dc02
+USER 0:0
+ARG SECURITY_BUILD_NONCE
+COPY security-receipt.py security-requirements.txt native-tls.cjs native-tls.py verify-security.sh /opt/service-road-security/emudhra-20261021/
+RUN test -n "$SECURITY_BUILD_NONCE" \
+ && . /etc/os-release && test "$ID" = ubuntu && test "$VERSION_ID" = 22.04 \
+ && /opt/conda/bin/python -I -B /opt/service-road-security/emudhra-20261021/security-receipt.py before \
+ && apt-get update \
+ && apt-get install -y --no-install-recommends --only-upgrade ca-certificates \
+ && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' ca-certificates)" ge '20260816ubuntu0.22.04.1' \
+ && rm -rf /var/lib/apt/lists/*
+# Preserve existing Node flags and use the patched system trust store.
+ENV NODE_OPTIONS="${NODE_OPTIONS} --use-openssl-ca" \
+    SSL_CERT_FILE="/etc/ssl/certs/ca-certificates.crt" \
+    REQUESTS_CA_BUNDLE="/etc/ssl/certs/ca-certificates.crt" \
+    PIP_CERT="/etc/ssl/certs/ca-certificates.crt"
+# Explicitly enable only the pinned official PyPI wheel acquisition for this
+# security layer. No runtime resolver, model acquisition or dependency update.
+RUN PIP_NO_INDEX=0 /opt/conda/bin/python -I -m pip --isolated --cert /etc/ssl/certs/ca-certificates.crt install --index-url https://pypi.org/simple --no-cache-dir --no-deps --require-hashes --only-binary=:all: -r /opt/service-road-security/emudhra-20261021/security-requirements.txt \
+ && PIP_NO_INDEX=0 /opt/author/bin/python -I -m pip --isolated --cert /etc/ssl/certs/ca-certificates.crt install --index-url https://pypi.org/simple --no-cache-dir --no-deps --require-hashes --only-binary=:all: -r /opt/service-road-security/emudhra-20261021/security-requirements.txt \
+ && /opt/conda/bin/python -I -m pip check \
+ && /opt/author/bin/python -I -m pip check \
+ && /opt/conda/bin/python -I -B /opt/service-road-security/emudhra-20261021/security-receipt.py conda-default-bundle \
+ && /opt/conda/bin/python -I -B /opt/service-road-security/emudhra-20261021/security-receipt.py after srdawcpua4211249wus3.azurecr.io/service-road-transcription@sha256:dfbff6e2d0bbb878fe02cf9f1d47f6e3aca19df8b8a315062dde20a4b049dc02 \
+ && chmod -R a+rX /opt/service-road-security
+USER 10001:10001
+# No supervisor, model or GPU invocation. Network errors fail this gate.
+RUN timeout --signal=TERM --kill-after=5s 180s /bin/sh /opt/service-road-security/emudhra-20261021/verify-security.sh
+LABEL org.serviceroad.security.emudhra="2026-10-21" \
+      org.serviceroad.security.base="srdawcpua4211249wus3.azurecr.io/service-road-transcription@sha256:dfbff6e2d0bbb878fe02cf9f1d47f6e3aca19df8b8a315062dde20a4b049dc02"
+# Original WORKDIR, ENTRYPOINT, CMD, model bytes and runtime code are inherited.

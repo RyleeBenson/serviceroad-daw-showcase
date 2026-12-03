@@ -1,0 +1,20 @@
+{
+  "properties": {
+    "roleName": "Service Road Transcription Blob Read v1",
+    "description": "Private transcription v1: Service Road Transcription Blob Read v1; use only reviewed exact-resource conditioned assignments.",
+    "type": "CustomRole",
+    "assignableScopes": [
+      "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>"
+    ],
+    "permissions": [
+      {
+        "actions": [],
+        "notActions": [],
+        "dataActions": [
+          "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read"
+        ],
+        "notDataActions": []
+      }
+    ]
+  }
+}

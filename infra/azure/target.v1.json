@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "targetId": "serviceroad-isolated-cpu-wus3-v1",
+  "subscriptionId": "a4211249-b721-479a-be91-2df04ba5dfe8",
+  "tenantId": "3a90e527-7993-406a-b98f-bd6afd16e869",
+  "location": "westus3",
+  "resourceGroup": "<resource-group>",
+  "managedInfrastructureResourceGroup": "<resource-group>",
+  "environmentName": "<container-env>",
+  "appName": "ca-serviceroad-control-api",
+  "registryName": "srdawcpua4211249wus3",
+  "imageRepository": "service-road-control-api",
+  "identities": {
+    "pull": "id-serviceroad-daw-pull-wus3",
+    "runtime": "id-serviceroad-daw-runtime-wus3",
+    "deploy": "id-serviceroad-daw-deploy-wus3"
+  },
+  "network": {
+    "vnetName": "vnet-serviceroad-daw-wus3",
+    "vnetAddressPrefix": "10.47.0.0/23",
+    "subnetName": "snet-serviceroad-daw-cpu",
+    "subnetAddressPrefix": "10.47.0.0/24",
+    "natGatewayName": "nat-serviceroad-daw-wus3",
+    "publicIpName": "pip-serviceroad-daw-egress-wus3"
+  },
+  "preserved": {
+    "resourceGroup": "<resource-group>",
+    "sqlServer": "srserviceroadcontrol260924",
+    "sqlDatabase": "service-road-control",
+    "storageAccount": "<storage-account>",
+    "storageContainer": "service-road-assets",
+    "foundryAccount": "<ai-resource>",
+    "foundryDeployment": "serviceroad-coproducer-luna",
+    "foundryEndpoint": "https://<ai-resource>.services.ai.azure.com/openai/v1",
+    "rendererUrl": "https://ca-serviceroad-yue2-gpu.thankfulpond-6edbc38f.westus3.azurecontainerapps.io",
+    "rendererModelId": "yue2-q4",
+    "rendererRevision": "ca-serviceroad-yue2-gpu--receipt0924",
+    "rendererImageDigest": "sha256:898699c2d96c23a4120915174b81bdc25b4abcda4077151aa6a08f001406fa65"
+  },
+  "unverified": {
+    "registryNameAvailability": true,
+    "networkAddressOverlap": true,
+    "allocatedNatPublicIp": null,
+    "githubOidcSubject": null,
+    "liveInfrastructure": true,
+    "runtimeGrantsAndConnectivity": true
+  }
+}

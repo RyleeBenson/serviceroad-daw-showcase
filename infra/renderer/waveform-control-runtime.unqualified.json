@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "serviceroad.waveform.control-runtime.v1",
+  "qualified": false,
+  "qualificationStatus": "CUDA result pending; do not enable Studio dispatch",
+  "targetName": "sr-waveform-probe-t4",
+  "resourceGroup": "<resource-group>",
+  "jobResourceId": null,
+  "imageDigest": null,
+  "jobTemplate": null,
+  "engineSha256": null,
+  "runnerSha256": "2f66a1c401cdbd477e683c6a879afe2e9b62b31c92fb8d831b35d1768599b64b",
+  "runnerVersion": "waveform-v2",
+  "engineCommit": "5e37b55d69b05ea6bb6518f31f22e2f2b61d6b8f",
+  "modelRevision": "0d62af46c4945fe04ea241fa83db0c53f80f6cfc",
+  "acceptedCpuSourceSha256": "aa061cae25572dfbfcd9a6a67bd25f03d1bd584daf88e9bb14b21a845968fc9a",
+  "workRoot": "/app/work/waveform-jobs",
+  "ffmpegPath": "/usr/bin/ffmpeg",
+  "pollMs": 5000
+}

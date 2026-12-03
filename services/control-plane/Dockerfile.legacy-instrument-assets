@@ -1,0 +1,22 @@
+# Legacy opt-in stock bundle packaging only. Never used by the source-backed runner.
+FROM python:3.12.12-slim-bookworm AS instrument-assets
+WORKDIR /bundle-build
+COPY scripts/build-sampled-bundle.py scripts/build-sampled-bundle.py
+COPY tools/sfizz-render.py tools/sfizz-render.py
+RUN python3 - <<'PYASSETS'
+import pathlib,urllib.request
+pathlib.Path('archives').mkdir()
+files=[
+ ('https://github.com/sfzinstruments/karoryfer.black-and-green-guitars/releases/download/v1.000/Karoryfer_Black_And_Green_Guitars_1000.zip','Karoryfer_Black_And_Green_Guitars_1000.zip'),
+ ('https://github.com/sfzinstruments/karoryfer.black-and-blue-basses/releases/download/v1.002/Black_And_Blue_Basses_1002.zip','Black_And_Blue_Basses_1002.zip'),
+ ('https://github.com/sfzinstruments/virtuosity_drums/releases/download/v0.925/Virtuosity_Drums_v0.925.zip','Virtuosity_Drums_v0.925.zip')]
+for url,name in files:
+ with urllib.request.urlopen(url,timeout=120) as response,open('archives/'+name,'wb') as output:
+  total=0
+  while chunk:=response.read(1024*1024):
+   total+=len(chunk)
+   if total>2*1024**3:raise ValueError('Instrument download exceeds bound')
+   output.write(chunk)
+PYASSETS
+RUN python3 scripts/build-sampled-bundle.py --archives /bundle-build/archives --output /ordinary-v1
+

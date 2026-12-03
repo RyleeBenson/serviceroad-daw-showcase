@@ -1,0 +1,2 @@
+librosa==1.0.0
+PyMuPDF==1.27.2.3

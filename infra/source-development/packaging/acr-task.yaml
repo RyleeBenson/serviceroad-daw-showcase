@@ -1,0 +1,29 @@
+# Prepared only. Lead must bind the exact source context and budget before use.
+version: v1.1.0
+stepTimeout: 3600
+steps:
+  - id: build-source-development
+    build: >-
+      --platform linux/amd64 --network=none
+      -t $Registry/service-road-source-development-yue2:$ID
+      -f Dockerfile .
+    env:
+      - DOCKER_BUILDKIT=1
+    timeout: 3300
+    retries: 0
+  - id: read-package-receipt
+    cmd: >-
+      --network none
+      --entrypoint /bin/sh
+      $Registry/service-road-source-development-yue2:$ID
+      -ec 'printf "SOURCE_DEVELOPMENT_BINARIES\n"; sha256sum /opt/source-development/bin/source-developed-sections /opt/source-development/bin/srd-new-audio-stages; printf "SOURCE_DEVELOPMENT_HOST_MANIFEST_BEGIN\n"; cat /opt/source-development/host-manifest.json; printf "\nSOURCE_DEVELOPMENT_HOST_MANIFEST_END\nSOURCE_DEVELOPMENT_PACKAGE_RECEIPT_BEGIN\n"; cat /opt/source-development/package-receipt.json; printf "\nSOURCE_DEVELOPMENT_PACKAGE_RECEIPT_END\n"'
+    when:
+      - build-source-development
+    timeout: 30
+    retries: 0
+  - id: publish-source-development
+    push:
+      - $Registry/service-road-source-development-yue2:$ID
+    when:
+      - read-package-receipt
+    timeout: 600

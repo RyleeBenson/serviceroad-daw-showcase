@@ -1,0 +1,8 @@
+{
+  "properties": {
+    "principalId": "c6d53a8b-2394-4a3c-9817-a6d9ff54f94e",
+    "principalType": "ServicePrincipal",
+    "roleDefinitionId": "/subscriptions/<SUBSCRIPTION_ID>/providers/Microsoft.Authorization/roleDefinitions/f1738a44-8f22-56dc-a0c7-4e37b3e4078c",
+    "description": "Approved dedicated private transcription connection; runtime-operate-job"
+  }
+}

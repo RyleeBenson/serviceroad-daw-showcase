@@ -1,0 +1,54 @@
+# Source-only packaging recipe. Assemble with assemble_context.py; no mutable FROM.
+# No package/model downloads, inference, image push, or job deployment is included.
+FROM @WAVEFORM_RUNTIME_IMAGE@ AS tooling
+USER 0:0
+COPY cmake.whl /tmp/continuation-cmake.whl
+RUN --network=none /opt/waveform/venv/bin/python -c "import hashlib,zipfile; p='/tmp/continuation-cmake.whl'; assert hashlib.sha256(open(p,'rb').read()).hexdigest()=='3c17bb24dba15f8ecc3fd706afe04264410ef88796f4115c119327c961d5dc57'; z=zipfile.ZipFile(p); assert all(not n.startswith('/') and '..' not in n.split('/') for n in z.namelist()); z.extractall('/opt/continuation-cmake');" \
+ && chmod 0755 /opt/continuation-cmake/cmake/data/bin/cmake
+
+FROM docker.io/nvidia/cuda@sha256:6617a625f4090c76c545a0e7d63f2e441718ef9af7f4efe7dd1242a29e289fd7 AS build
+USER 0:0
+COPY --from=tooling /opt/continuation-cmake/cmake/data/ /opt/cmake/
+ENV PATH="/opt/cmake/bin:${PATH}"
+WORKDIR /build-source
+COPY . /build-source/
+# Required tools must already exist in this exact devel image. Fail rather than
+# silently apt-install mutable packages. Missing tools require a later reviewed,
+# hash-locked package input; assembling this context does not create that grant.
+RUN --network=none command -v gcc && command -v g++ && command -v make && command -v nvcc \
+ && sha256sum --strict --quiet -c BUILD-SHA256SUMS \
+ && cmake -S . -B /build -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release \
+      -DYUE2_SOURCE_DIR=/build-source/src/yuey.cpp -DCONTINUATION_CUDA=ON \
+      -DCMAKE_CUDA_ARCHITECTURES=75-real -DBUILD_SHARED_LIBS=OFF -DBUILD_TESTING=OFF \
+      -DGGML_BUILD_TESTS=OFF -DGGML_BUILD_EXAMPLES=OFF -DGGML_NATIVE=OFF \
+      -DGGML_BLAS=OFF -DGGML_MUSA=OFF -DGGML_CANN=OFF -DGGML_ET=OFF \
+      -DGGML_VIRTGPU=OFF -DGGML_SYCL=OFF -DGGML_WEBGPU=OFF -DGGML_ZDNN=OFF \
+      -DGGML_OPENCL=OFF -DGGML_HEXAGON=OFF -DGGML_ZENDNN=OFF -DGGML_OPENVINO=OFF \
+      -DGGML_CPU_KLEIDIAI=OFF -DGGML_CPU_HBM=OFF -DGGML_CPU_ALL_VARIANTS=OFF \
+      -DGGML_BACKEND_DL=OFF -DGGML_CCACHE=OFF \
+      -DFETCHCONTENT_FULLY_DISCONNECTED=ON -DFETCHCONTENT_UPDATES_DISCONNECTED=ON \
+ && cmake --build /build --target yue2-continue --parallel 2 \
+ && mkdir /artifact && cp /build/yue2-continue /artifact/ \
+ && cp /build/CMakeCache.txt /artifact/ \
+ && cmake --version > /artifact/cmake-version.txt \
+ && nvcc --version > /artifact/nvcc-version.txt \
+ && gcc --version > /artifact/gcc-version.txt \
+ && g++ --version > /artifact/gxx-version.txt \
+ && make --version > /artifact/make-version.txt
+
+FROM @WAVEFORM_RUNTIME_IMAGE@
+COPY --from=build /artifact/ /opt/continuation/bin/
+COPY runner.py blob_worker.py package_check.py models-manifest.json runtime-provenance.json source-pins.json retained-source-archive.json continuation-prefix-budget.patch.json build-context.json /opt/continuation/
+# Inherited models/dependencies and reconstruction bytes are verified, never
+# downloaded or replaced. USER is explicit even if the inherited config changes.
+USER 0:0
+RUN --network=none /opt/waveform/venv/bin/python /opt/continuation/package_check.py --root /opt/continuation --check-only > /opt/continuation/package-receipt.json
+USER 10001:10001
+ENV CONTINUATION_ENGINE="/opt/continuation/bin/yue2-continue" \
+    CONTINUATION_MODELS="/opt/waveform/models" \
+    CONTINUATION_WORK_ROOT="/work" \
+    PYTHONUNBUFFERED="1" PYTHONDONTWRITEBYTECODE="1" PIP_NO_INDEX="1"
+WORKDIR /work
+ENTRYPOINT ["/opt/waveform/venv/bin/python", "/opt/continuation/blob_worker.py"]
+STOPSIGNAL SIGTERM
+HEALTHCHECK NONE

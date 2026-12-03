@@ -1,0 +1,30 @@
+# One explicitly authorized ACR quick task; no persistent task or GPU execution.
+# Uses the existing registry and retained immutable model/runtime layers.
+version: v1.1.0
+stepTimeout: 3600
+steps:
+  - id: build-continuation
+    build: >-
+      --platform linux/amd64 --network=none
+      -t $Registry/service-road-continuation-yue2:$ID
+      -f Dockerfile .
+    env:
+      - DOCKER_BUILDKIT=1
+    timeout: 3300
+    retries: 0
+  - id: read-package-receipt
+    cmd: >-
+      --network none
+      --entrypoint /bin/sh
+      $Registry/service-road-continuation-yue2:$ID
+      -ec 'printf "CONTINUATION_NATIVE_SHA256\n"; sha256sum /opt/continuation/bin/yue2-continue; printf "CONTINUATION_PACKAGE_RECEIPT_BEGIN\n"; cat /opt/continuation/package-receipt.json; printf "\nCONTINUATION_PACKAGE_RECEIPT_END\n"'
+    when:
+      - build-continuation
+    timeout: 30
+    retries: 0
+  - id: publish-continuation
+    push:
+      - $Registry/service-road-continuation-yue2:$ID
+    when:
+      - read-package-receipt
+    timeout: 600

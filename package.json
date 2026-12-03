@@ -1,0 +1,24 @@
+{
+  "name": "service-road-daw-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "node scripts/run-service.mjs web",
+    "dev:api": "node scripts/run-service.mjs api",
+    "dev:worker": "node scripts/run-service.mjs worker",
+    "build": "pnpm --filter @serviceroad/web build",
+    "test": "pnpm test:dev && pnpm test:control && pnpm test:web",
+    "test:control": "pnpm --filter service-road-control-plane test",
+    "test:web": "pnpm --filter @serviceroad/web test",
+    "test:parity": "pnpm --filter @serviceroad/web test:parity",
+    "check": "pnpm --filter @serviceroad/web check",
+    "test:dev": "node --test scripts/test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.19.0",
+    "pnpm": ">=11.19.0"
+  },
+  "packageManager": "pnpm@11.19.0"
+}

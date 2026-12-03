@@ -1,0 +1,203 @@
+{
+  "job": {
+    "schemaVersion": 1,
+    "adapterSha256": "a4a1e21cc432d701c0ca1292d12ed08b84fc437964177572b9859734e146c764",
+    "compilerSha256": "d2e2ecbb21bfcc5a582e516ce268b7ce151ee727862a91cad960bad8e3720c54",
+    "libraryPath": "/trusted/libsfizz.so",
+    "librarySha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "instrumentPath": "/trusted/guitar.sfz",
+    "instrumentSha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "sampleRoot": "/trusted/samples",
+    "sampleManifestPath": "/trusted/manifest.json",
+    "sampleManifestSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sourceRoot": {
+      "songId": "11111111-1111-4111-8111-111111111111",
+      "revisionId": "22222222-2222-4222-8222-222222222222",
+      "documentSha256": "bdc7a3c3580755e9922c1d6ca17f444fba003eacf50ed830f91ead672463ecc7",
+      "compositionSha256": "bbde7140e3bc665763d798a8df80d13d233354e2b5fd773f3a83b18ba17a63dc",
+      "songEndSeconds": {
+        "n": "4",
+        "d": "1"
+      },
+      "songEndFrame": 192000
+    },
+    "schedule": {
+      "schemaVersion": 1,
+      "sampleRateHz": 48000,
+      "outputFrames": 192000,
+      "partId": "guitar",
+      "profileId": "guitar",
+      "lanes": [
+        {
+          "id": "lane-1",
+          "voiceId": "shared-instrument",
+          "events": [
+            {
+              "frame": 0,
+              "type": "note_on",
+              "key": 48,
+              "canonicalMidi": 48,
+              "velocity": 96,
+              "eventId": "verse-a:entry",
+              "sourceEventIds": [
+                "verse-a:entry"
+              ],
+              "sourceVoiceIds": [
+                "verse-a:voice:guitar"
+              ]
+            },
+            {
+              "frame": 10667,
+              "type": "note_off",
+              "key": 48,
+              "eventId": "verse-a:entry",
+              "sourceEventIds": [
+                "verse-a:entry"
+              ],
+              "sourceVoiceIds": [
+                "verse-a:voice:guitar"
+              ]
+            },
+            {
+              "frame": 10667,
+              "type": "note_on",
+              "key": 50,
+              "canonicalMidi": 50,
+              "velocity": 96,
+              "eventId": "verse-a:triplet-2",
+              "sourceEventIds": [
+                "verse-a:triplet-2"
+              ],
+              "sourceVoiceIds": [
+                "verse-a:voice:guitar"
+              ]
+            },
+            {
+              "frame": 18667,
+              "type": "note_off",
+              "key": 50,
+              "eventId": "verse-a:triplet-2",
+              "sourceEventIds": [
+                "verse-a:triplet-2"
+              ],
+              "sourceVoiceIds": [
+                "verse-a:voice:guitar"
+              ]
+            },
+            {
+              "frame": 18667,
+              "type": "note_on",
+              "key": 52,
+              "canonicalMidi": 52,
+              "velocity": 96,
+              "eventId": "verse-a:triplet-3",
+              "sourceEventIds": [
+                "verse-a:triplet-3"
+              ],
+              "sourceVoiceIds": [
+                "verse-a:voice:guitar"
+              ]
+            },
+            {
+              "frame": 24000,
+              "type": "note_off",
+              "key": 52,
+              "eventId": "verse-a:triplet-3",
+              "sourceEventIds": [
+                "verse-a:triplet-3"
+              ],
+              "sourceVoiceIds": [
+                "verse-a:voice:guitar"
+              ]
+            },
+            {
+              "frame": 96000,
+              "type": "note_on",
+              "key": 48,
+              "canonicalMidi": 48,
+              "velocity": 82,
+              "eventId": "refrain-b:entry",
+              "sourceEventIds": [
+                "refrain-b:entry"
+              ],
+              "sourceVoiceIds": [
+                "refrain-b:voice:guitar"
+              ]
+            },
+            {
+              "frame": 96000,
+              "type": "note_on",
+              "key": 55,
+              "canonicalMidi": 55,
+              "velocity": 82,
+              "eventId": "refrain-b:entry",
+              "sourceEventIds": [
+                "refrain-b:entry"
+              ],
+              "sourceVoiceIds": [
+                "refrain-b:voice:guitar"
+              ]
+            },
+            {
+              "frame": 128000,
+              "type": "note_off",
+              "key": 48,
+              "eventId": "refrain-b:entry",
+              "sourceEventIds": [
+                "refrain-b:entry"
+              ],
+              "sourceVoiceIds": [
+                "refrain-b:voice:guitar"
+              ]
+            },
+            {
+              "frame": 128000,
+              "type": "note_off",
+              "key": 55,
+              "eventId": "refrain-b:entry",
+              "sourceEventIds": [
+                "refrain-b:entry"
+              ],
+              "sourceVoiceIds": [
+                "refrain-b:voice:guitar"
+              ]
+            }
+          ]
+        }
+      ],
+      "commandsSha256": "08bf183630ed0b50b0c2d4abc78b76e5e199698750bc7f20448c88832d80d8da"
+    }
+  },
+  "manifest": {
+    "schemaVersion": 1,
+    "resourceAdmission": {
+      "maxIsolatedLanes": 2,
+      "usedIsolatedLanes": 1
+    },
+    "sourceRoot": {
+      "songId": "11111111-1111-4111-8111-111111111111",
+      "revisionId": "22222222-2222-4222-8222-222222222222",
+      "documentSha256": "bdc7a3c3580755e9922c1d6ca17f444fba003eacf50ed830f91ead672463ecc7",
+      "compositionSha256": "bbde7140e3bc665763d798a8df80d13d233354e2b5fd773f3a83b18ba17a63dc",
+      "songEndSeconds": {
+        "n": "4",
+        "d": "1"
+      },
+      "songEndFrame": 192000
+    },
+    "partId": "guitar",
+    "profileId": "guitar",
+    "profileSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "drySourceKey": "cdc5bd8c9a41802764849c1be8616b1174f99c3caf38beac8a5c50c9080002da",
+    "artifactKey": "54592dfbf022c50d197726869972122adcf492e03b99fb7ed8c39ddd09864165",
+    "commandsSha256": "08bf183630ed0b50b0c2d4abc78b76e5e199698750bc7f20448c88832d80d8da",
+    "runtimeIdentity": {
+      "librarySha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "instrumentSha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "adapterSha256": "a4a1e21cc432d701c0ca1292d12ed08b84fc437964177572b9859734e146c764",
+      "compilerSha256": "d2e2ecbb21bfcc5a582e516ce268b7ce151ee727862a91cad960bad8e3720c54"
+    },
+    "endingPolicy": "exact_length_truncate_v1",
+    "jobSha256": "82921964067a95086649ee00c575c946a9c69ac434e45aeefce694a52cf4b6ff"
+  }
+}

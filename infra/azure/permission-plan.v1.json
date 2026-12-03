@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "status": "proposal-only-no-grants-applied",
+  "targetId": "serviceroad-isolated-cpu-wus3-v1",
+  "principals": {
+    "pull": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-serviceroad-daw-pull-wus3",
+    "runtime": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-serviceroad-daw-runtime-wus3",
+    "deploy": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-serviceroad-daw-deploy-wus3"
+  },
+  "grants": [
+    {
+      "principal": "pull",
+      "scope": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.ContainerRegistry/registries/srdawcpua4211249wus3",
+      "actions": [
+        "Microsoft.ContainerRegistry/registries/pull/read"
+      ],
+      "dataActions": [],
+      "purpose": "AcrPull on dedicated CPU registry only; never GPU registry"
+    },
+    {
+      "principal": "deploy",
+      "scope": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.ContainerRegistry/registries/srdawcpua4211249wus3",
+      "actions": [
+        "Microsoft.ContainerRegistry/registries/read",
+        "Microsoft.ContainerRegistry/registries/pull/read",
+        "Microsoft.ContainerRegistry/registries/push/write"
+      ],
+      "dataActions": [],
+      "purpose": "Read registry metadata and promote immutable CI image; no delete, admin keys, builds or GPU registry access"
+    },
+    {
+      "principal": "deploy",
+      "scope": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.App/containerApps/ca-serviceroad-control-api",
+      "actions": [
+        "Microsoft.App/containerApps/read",
+        "Microsoft.App/containerApps/write",
+        "Microsoft.App/containerApps/revisions/read",
+        "Microsoft.App/containerApps/revisions/replicas/read"
+      ],
+      "dataActions": [],
+      "purpose": "Ordinary release at the exact existing CPU app scope. No stop/start/delete, exec, secret list or revision action permissions."
+    },
+    {
+      "principal": "deploy",
+      "scope": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.App/managedEnvironments/<container-env>",
+      "actions": [
+        "Microsoft.App/managedEnvironments/read",
+        "Microsoft.App/managedEnvironments/join/action"
+      ],
+      "dataActions": [],
+      "purpose": "Read and use the new CPU environment; no environment write"
+    },
+    {
+      "principal": "deploy",
+      "scope": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-serviceroad-daw-pull-wus3",
+      "actions": [
+        "Microsoft.ManagedIdentity/userAssignedIdentities/read",
+        "Microsoft.ManagedIdentity/userAssignedIdentities/assign/action"
+      ],
+      "dataActions": [],
+      "purpose": "Verify exact client/resource identity and attach only pull/runtime to the CPU app"
+    },
+    {
+      "principal": "deploy",
+      "scope": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-serviceroad-daw-runtime-wus3",
+      "actions": [
+        "Microsoft.ManagedIdentity/userAssignedIdentities/read",
+        "Microsoft.ManagedIdentity/userAssignedIdentities/assign/action"
+      ],
+      "dataActions": [],
+      "purpose": "Verify exact client/resource identity and attach only pull/runtime to the CPU app"
+    },
+    {
+      "principal": "deploy",
+      "scope": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-serviceroad-daw-deploy-wus3",
+      "actions": [
+        "Microsoft.ManagedIdentity/userAssignedIdentities/read"
+      ],
+      "dataActions": [],
+      "purpose": "Verify exact client/resource identity and attach only pull/runtime to the CPU app"
+    },
+    {
+      "principal": "runtime",
+      "scope": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.Storage/storageAccounts/<storage-account>/blobServices/default/containers/service-road-assets",
+      "actions": [],
+      "dataActions": [
+        "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read",
+        "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+      ],
+      "purpose": "Blob download/exists and conditional block-blob uploadData/uploadFile, including block commits and provider receipts; no container creation or account keys"
+    },
+    {
+      "principal": "runtime",
+      "scope": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.Storage/storageAccounts/<storage-account>/blobServices/default/containers/service-road-assets",
+      "actions": [],
+      "dataActions": [
+        "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/delete"
+      ],
+      "conditionVersion": "2.0",
+      "condition": "((!(ActionMatches{'Microsoft.Storage/storageAccounts/blobServices/containers/blobs/delete'})) OR (@Resource[Microsoft.Storage/storageAccounts/blobServices/containers/blobs:path] StringLike 'assets/*'))",
+      "purpose": "Only rollback/dedup orphan cleanup in asset-store.mjs; includes deleteSnapshots=include. No deletion of composition-provider-evidence or planning-provider-evidence. Validate condition support and absence of inherited delete grants before approval; if unavailable, pause rather than broaden"
+    },
+    {
+      "principal": "runtime",
+      "scope": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.CognitiveServices/accounts/<ai-resource>/deployments/serviceroad-coproducer-luna",
+      "actions": [
+        "Microsoft.CognitiveServices/accounts/deployments/read"
+      ],
+      "dataActions": [],
+      "purpose": "Exact model/deployment ARM verification"
+    },
+    {
+      "principal": "runtime",
+      "scope": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.CognitiveServices/accounts/<ai-resource>",
+      "actions": [],
+      "dataActions": [
+        "Microsoft.CognitiveServices/accounts/OpenAI/responses/write"
+      ],
+      "purpose": "Responses inference on existing Foundry account after separate provider approval; application pins deployment. Account-level action can authorize other models if principal is compromised; disclose this scope, do not claim Azure model-level enforcement"
+    }
+  ],
+  "sql": {
+    "server": "srserviceroadcontrol260924.database.windows.net",
+    "database": "service-road-control",
+    "principal": "runtime",
+    "connect": true,
+    "objectPermissions": {
+      "dbo.AssetDerivations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "dbo.Assets": [
+        "SELECT",
+        "INSERT"
+      ],
+      "dbo.AudioRegions": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "dbo.CommitManifests": [
+        "SELECT",
+        "INSERT"
+      ],
+      "dbo.CompositionRunProviderAttemptEvents": [
+        "SELECT",
+        "INSERT"
+      ],
+      "dbo.CompositionRuns": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "dbo.CoproducerMessages": [
+        "SELECT",
+        "INSERT"
+      ],
+      "dbo.CoproducerProposals": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "dbo.CoproducerThreads": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "dbo.Evaluations": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "dbo.FlipCandidates": [
+        "SELECT",
+        "INSERT"
+      ],
+      "dbo.FlipSets": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "dbo.GenerationAttempts": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "dbo.Generations": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "dbo.Jobs": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "dbo.MusicReferenceSnapshots": [
+        "SELECT",
+        "INSERT"
+      ],
+      "dbo.MusicalPlanReviews": [
+        "SELECT",
+        "INSERT"
+      ],
+      "dbo.PhaseAEngineeringSongs": [
+        "SELECT",
+        "INSERT"
+      ],
+      "dbo.PlanRevisions": [
+        "SELECT",
+        "INSERT"
+      ],
+      "dbo.PreviewCandidates": [
+        "SELECT",
+        "INSERT"
+      ],
+      "dbo.PreviewSets": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "dbo.Projects": [
+        "SELECT",
+        "INSERT"
+      ],
+      "dbo.PromptVersions": [
+        "SELECT",
+        "INSERT"
+      ],
+      "dbo.RendererConfigurations": [
+        "SELECT",
+        "INSERT"
+      ],
+      "dbo.Scores": [
+        "SELECT",
+        "INSERT"
+      ],
+      "dbo.SongArrangementRenders": [
+        "SELECT",
+        "INSERT"
+      ],
+      "dbo.SongAssets": [
+        "SELECT",
+        "INSERT"
+      ],
+      "dbo.SongAudioAssets": [
+        "SELECT",
+        "INSERT"
+      ],
+      "dbo.SongPartPerformanceAttempts": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "dbo.SongPartPerformances": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "dbo.SongPlanPublications": [
+        "SELECT",
+        "INSERT"
+      ],
+      "dbo.SongPlans": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "dbo.SongRecordingCaptures": [
+        "SELECT",
+        "INSERT"
+      ],
+      "dbo.Songs": [
+        "SELECT",
+        "INSERT"
+      ],
+      "dbo.Takes": [
+        "SELECT",
+        "INSERT"
+      ],
+      "dbo.WorkerLeases": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ]
+    },
+    "noPermissions": [
+      "DELETE",
+      "ALTER",
+      "CREATE TABLE",
+      "CONTROL",
+      "db_owner",
+      "db_ddladmin",
+      "db_datawriter",
+      "SchemaMigrations"
+    ],
+    "notes": "Create Entra database principal only after actual principalId is verified. No Graph directory-role expansion is included. No migration or schema writes at app startup."
+  },
+  "forbiddenReleasePermissions": [
+    "Microsoft.Network/*/write",
+    "Microsoft.Authorization/roleAssignments/write",
+    "Microsoft.Authorization/roleDefinitions/write",
+    "Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials/write",
+    "Microsoft.App/managedEnvironments/write",
+    "Microsoft.App/containerApps/stop/action",
+    "Microsoft.App/containerApps/start/action",
+    "Microsoft.App/containerApps/exec/action",
+    "Microsoft.App/containerApps/listsecrets/action"
+  ],
+  "oidc": {
+    "configured": false,
+    "subject": null,
+    "issuer": "https://token.actions.githubusercontent.com",
+    "audience": "api://AzureADTokenExchange",
+    "repository": "SelfMadeSE/ServiceRoadDAW",
+    "environment": "cpu-production",
+    "requirement": "Read actual repository subject customization and immutable IDs; review exact issuer/audience/subject and obtain action-time approval before creating federation. No legacy subject inference."
+  },
+  "bootstrapOnlyReleaseGrant": {
+    "principal": "deploy",
+    "scope": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>",
+    "actions": [
+      "Microsoft.App/containerApps/read",
+      "Microsoft.App/containerApps/write",
+      "Microsoft.App/containerApps/revisions/read",
+      "Microsoft.App/containerApps/revisions/replicas/read"
+    ],
+    "dataActions": [],
+    "purpose": "If Azure cannot grant the absent app scope, separately approve this temporary custom app-only role on the new dedicated CPU RG for first app creation. It can create other apps only inside that new RG; no network, environment, registry, IAM or existing resource writes. Immediately replace with exact app-scoped release grant and remove this assignment after first bootstrap. It is not created by infrastructure bootstrap."
+  }
+}

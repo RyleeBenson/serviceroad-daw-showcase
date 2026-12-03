@@ -1,0 +1,23 @@
+# Explicit six-stem variant (local reviewed implementation)
+
+The normal separation API accepts optional `modelName: "htdemucs_6s"` with the existing original `sourceAssetId` and optional exact `sourceRegion`. Omission, or explicit `htdemucs`, remains the legacy four-stem request; old no-model request identities are unchanged. Model changes with the same idempotency key conflict. A new source/range/model selection uses a distinct key, not a per-source runtime change.
+
+The app model name is `htdemucs_6s`; native CLI family and receipt family are `htdemucs_6stems`. Targets are server-owned exact sets: four `drums,bass,other,vocals`; six adds `guitar,piano`. `other` is not guitar-only. Six receipts and visible jobs include `modelName`; four retains its prior absence. Every output must be finite float32 stereo 44.1 kHz, with the exact normalized selected frame count. Recombination sums all model-declared outputs with no normalization. Residual measurement and installed readiness are not musical acceptance.
+
+## Installed identity and activation
+
+`stem-models.mjs` pins unchanged four weights and six GGUF revision `936a892d28bfbb7ccd67da8b4243b3bcf598ae28`, SHA-256 `1db9bd58af6995d8caab209c99f5a284212e5bd0654fbfd7e50ce1d5ac140ba9`, 54,919,200 bytes. Native base remains `f2b4937306daa25f5c78520f3c626ed31495a37a` plus exact reviewed backport SHA-256 `8913dd3d94c188f46e6e98d2eb74bb4a940882988079ce278958aec0e4a25faf`. The native patch, notices and separate validation record live under `native-patches/htdemucs-six-stems/`.
+
+`node scripts/build-stem-runtime.mjs --root /opt/service-road-stems` verifies actual CLI/model/source/patch/tool bytes and dynamic-library availability without inference. A patched installation produces `runtime.json` and `runtime-six.json` with `serviceroad-stem-variants-provisional-v2`; an unpatched legacy installation keeps its v1 four-only config. Actual capability checks rehash CLI, selected model and audio tools. Six additionally requires the exact variant/source/patch contract and `CONTROL_STEM_SIX_ENABLED=true`; flags alone never imply readiness. Capability preserves top-level four fields and adds `variants` entries for explicit four/six selection.
+
+The reviewed CPU manifest renderer wires the six gate and `/opt/service-road-stems/runtime-six.json` to both existing API and worker. Normal update rendering defaults the gate true for this dual-runtime release; bootstrap is false. Explicit renderer environment `CONTROL_STEM_SIX_ENABLED=false` disables new six admissions for rollback. No extra container, resource allocation, provider-dispatch bypass, automatic download or per-source policy is introduced. Local installations default six disabled.
+
+## Saved provenance and recovery
+
+Registration still links estimated outputs to the same-Song original parent. Six transactionally checks exact target names, pinned model revision, saved output hashes, stereo/rate and equal selected duration. The same-Song `htdemucs_separation_manifest` derivation adds `modelName` and exact six `outputRoles: [{name,assetId,sha256}]` plus existing source hash, model revision, receipt hash, output IDs and optional parent sourceRegion. This is the evidence the selected-stem resolver requires before admitting guitar/piano; labels or global first-writer Asset provenance are insufficient. No schema migration is required.
+
+Exact source-region cropping, original-byte verification and original-parent→output-zero mapping remain as described in `STEM_SOURCE_REGION_2026-10-29.md`. Durable and local identities bind source, region and selected model. Shared CAS/single capacity, no automatic retry, bounded work and retained results are unchanged. Completion/recovery validates the chosen model's exact output set, frame extent, receipt, runtime and named-role mapping; retained four results remain readable without an enabled six runtime. Conflicting same-Song deduplicated provenance remains a fail-closed ambiguity, not permission to infer a role or range.
+
+## Local evidence
+
+Mocked-native and actual synthetic-FFmpeg tests cover six/legacy identities, selected family, exact output set, finite/frame rejection, all-six recombination, immutable model/range replay, disabled/wrong readiness, worker forwarding, recovery corruption and registration→selected guitar/piano snapshot integration. These tests run no model inference and make no SQL/Blob/cloud calls. A separate native-agent installed-like test used the actual compiled CLI and both verified weights to run the packager/readiness checks without inference. Deployment and normal-app musical trial remain separate downstream actions.

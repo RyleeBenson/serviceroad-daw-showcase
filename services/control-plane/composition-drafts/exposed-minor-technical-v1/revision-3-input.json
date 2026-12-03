@@ -1,0 +1,3987 @@
+{
+  "baseRevisionId": "BB41C6BC-F2FC-42C8-94B4-EFBC224D85B3",
+  "document": {
+    "notes": "Instrumental nasty groove metal with thrash propulsion and a tense, exposed acoustic passage, Drop C electric guitars, 77-144-BPM main groove, 66-168-BPM fast movement, one short 108-BPM heavy section; 4/4, A hook you can hum: low punches, a rising chord shove, a falling slide and one rude bent note, Repeat complete riffs, not random endings, Drums have their own two-bar kick/snare/tom phrase; it grows into sustained double-kick drive while the guitar keeps its clipped accents, Real gaps early, connected aggression later, Steel-string acoustic picks whole minor-chord voicings across the strings, then gets out of the way, Bridge humbuckers through a driven Marshall JCM800 and closed 4x12: bright pick crack, coarse mids, chewy low distortion and sour singing sustain, A thin feedback squeal belongs only to held bends, Bass has pitch and grit, not a sub drone, Physical snare, changing ride/hat articulation, cymbals choked at real stops, No vocals; the band carries the foreground, -vocals, -spoken narration, -choir, -EDM risers, -sidechain pumping, -industrial drum loops, -ambient synth pads, -blast beats, -sweep-picked solos, -continuous lead shredding, -smeared guitar transients, -mournful ballad treatment",
+    "schemaVersion": 2,
+    "sectionDefinitions": [
+      {
+        "abc": {
+          "state": "none"
+        },
+        "id": "4aa4fd34-9ebc-4297-8a90-f30cb995fd59",
+        "kind": "instrumental",
+        "lyricsState": "approved",
+        "musicalNotes": "",
+        "name": "Opening",
+        "preserveState": "open",
+        "status": "approved",
+        "tempoBpm": 144
+      },
+      {
+        "abc": {
+          "state": "none"
+        },
+        "id": "2665ef8b-cc33-4e47-8790-e30daef0c3ce",
+        "kind": "instrumental",
+        "lyricsState": "approved",
+        "musicalNotes": "",
+        "name": "Main Hook",
+        "preserveState": "hard_lock",
+        "status": "approved",
+        "tempoBpm": 144
+      },
+      {
+        "abc": {
+          "state": "none"
+        },
+        "id": "ecffd0da-8081-4c57-b61f-c69d330838d6",
+        "kind": "instrumental",
+        "lyricsState": "approved",
+        "musicalNotes": "",
+        "name": "Picked Passage",
+        "preserveState": "open",
+        "status": "approved",
+        "tempoBpm": 144
+      },
+      {
+        "abc": {
+          "state": "none"
+        },
+        "id": "45d194c2-51f6-421c-928f-623ceab5b1f2",
+        "kind": "instrumental",
+        "lyricsState": "approved",
+        "musicalNotes": "",
+        "name": "Instrumental Refrain",
+        "preserveState": "hard_lock",
+        "status": "approved",
+        "tempoBpm": 144
+      },
+      {
+        "abc": {
+          "state": "none"
+        },
+        "id": "20b278b2-f0d7-4eca-b273-0534117f45d9",
+        "kind": "instrumental",
+        "lyricsState": "approved",
+        "musicalNotes": "",
+        "name": "Drums Alone",
+        "preserveState": "open",
+        "status": "approved",
+        "tempoBpm": 144
+      },
+      {
+        "abc": {
+          "state": "none"
+        },
+        "id": "477020a7-0531-4d51-b945-a71c6c89c95f",
+        "kind": "instrumental",
+        "lyricsState": "approved",
+        "musicalNotes": "",
+        "name": "The Rhythm Catches",
+        "preserveState": "open",
+        "status": "approved",
+        "tempoBpm": 144
+      },
+      {
+        "abc": {
+          "state": "none"
+        },
+        "id": "843ebf17-79d1-4a0f-b0ce-cdf913a44d06",
+        "kind": "instrumental",
+        "lyricsState": "approved",
+        "musicalNotes": "",
+        "name": "Fast Movement",
+        "preserveState": "open",
+        "status": "approved",
+        "tempoBpm": 168
+      },
+      {
+        "abc": {
+          "state": "none"
+        },
+        "id": "706017fe-158d-48a8-bd5f-c4b6dab87013",
+        "kind": "instrumental",
+        "lyricsState": "approved",
+        "musicalNotes": "",
+        "name": "Heavy Turn",
+        "preserveState": "open",
+        "status": "approved",
+        "tempoBpm": 108
+      },
+      {
+        "abc": {
+          "state": "none"
+        },
+        "id": "ff852fc9-666e-41c8-a2f9-d16beb3de530",
+        "kind": "instrumental",
+        "lyricsState": "approved",
+        "musicalNotes": "",
+        "name": "Final Return",
+        "preserveState": "open",
+        "status": "approved",
+        "tempoBpm": 144
+      },
+      {
+        "abc": {
+          "state": "none"
+        },
+        "id": "41fbc383-371a-4b17-aaa3-ebadc5d5fa9e",
+        "kind": "instrumental",
+        "lyricsState": "approved",
+        "musicalNotes": "",
+        "name": "Ending",
+        "preserveState": "open",
+        "status": "approved",
+        "tempoBpm": 144
+      }
+    ],
+    "sectionInstances": [
+      {
+        "id": "98e1f328-ebd7-4caa-bf9d-2ec587d9232b",
+        "lyricsText": "[Instrumental throughout. Drop C electrics C G C F A D; bass C G C F. Acoustic in E standard, playing the concert chords below. 4/4. Main pulse 144 BPM; fast movement 168; short heavy passage 108. No voices. Silence, ringing strings and drums alone are distinct sounds.]\n\n[Opening - 4 bars, 144 BPM]\n[One dirty electric states a two-bar hook: two low-C punches with a hole between, a clipped F5-Eb5 slide, then a bent G that snarls upward before dropping back to low C. Short chug pickups pull the phrase around. First statement guitar alone; second adds bass and two hard drum accents. No ambient introduction.]",
+        "occurrence": 1,
+        "order": 1,
+        "sectionDefinitionId": "4aa4fd34-9ebc-4297-8a90-f30cb995fd59",
+        "treatment": ""
+      },
+      {
+        "id": "bc6cc50b-ea62-497a-878b-73ec1f9a60fb",
+        "lyricsText": "[Main Hook - 12 bars, 144 BPM]\n[Play that complete riff six times. Let its pitch movement, bend and endings become familiar. One beat after the sliding answer is genuinely empty in every part; the answering bar pushes into the next repeat. Drums have a recurring two-bar phrase: two quick kicks set up the first snare; a quiet snare drag falls into a low-tom answer before the second bar closes. Keep the main snare on 2 and 4 outside the written hole. Bass locks the chugs and slides; no drone across the stop. Coarse open-note sustain, hard dry mutes.]",
+        "occurrence": 1,
+        "order": 2,
+        "sectionDefinitionId": "2665ef8b-cc33-4e47-8790-e30daef0c3ce",
+        "treatment": ""
+      },
+      {
+        "id": "2a7f9fad-c3db-41ad-8781-6b9c78bc5e29",
+        "lyricsText": "[Picked Passage - 12 bars, 144 BPM]\n[All electrics, bass and drums withdraw. Eight bars of steel-string acoustic alone: Cm, Cm(maj7), Fm/C, G7/B, two bars each. Pick one string per quarter note, moving low-middle-high-inner rather than sweeping upward. Let the chord overlap naturally; hear B rubbing against C in Cm(maj7). This is tense curiosity, not a grieving ballad. Last four bars repeat Fm/C and G7/B; bass joins the roots and the drummer answers the picking with short tom/snare phrases. No pad or distorted bed.]",
+        "occurrence": 1,
+        "order": 3,
+        "sectionDefinitionId": "ecffd0da-8081-4c57-b61f-c69d330838d6",
+        "treatment": ""
+      },
+      {
+        "id": "795cf777-97fa-42f7-bee6-95e7687a2327",
+        "lyricsText": "[Instrumental Refrain - 8 bars, 144 BPM]\n[Acoustic stops. A broad electric four-bar hook repeats twice over C5, Bb5, F5, then Ab5-G5. Its upper answer rises G-Bb-C, then falls Eb-D-C: short enough to remember, with a held peak that sings through the distortion. Rhythm guitar alternates open chord attacks with low chug pickups. Drums open onto the ride and drive; bass moves between the roots. No continuous solo.]",
+        "occurrence": 1,
+        "order": 4,
+        "sectionDefinitionId": "45d194c2-51f6-421c-928f-623ceab5b1f2",
+        "treatment": ""
+      },
+      {
+        "id": "90eae44e-18d8-4e90-8d4d-99e906373395",
+        "lyricsText": "[Main Hook Returns - 8 bars, 144 BPM]\n[The opening riff returns exactly, with its original bend, stop and drum phrase. Do not rewrite its ending on every pass. The last held guitar note chokes off with bass and cymbals.]",
+        "occurrence": 2,
+        "order": 5,
+        "preserveMelody": true,
+        "sectionDefinitionId": "2665ef8b-cc33-4e47-8790-e30daef0c3ce",
+        "treatment": ""
+      },
+      {
+        "id": "46e0b045-0375-458e-9695-058e61035815",
+        "lyricsText": "[Drums Alone - 2 bars, 144 BPM]\n[Only the drummer remains. Play the familiar two-bar phrase clearly, not a random solo. No guitar tail, bass or acoustic behind it.]",
+        "occurrence": 1,
+        "order": 6,
+        "sectionDefinitionId": "20b278b2-f0d7-4eca-b273-0534117f45d9",
+        "treatment": ""
+      },
+      {
+        "id": "edd731b2-4e3f-4245-b83a-f9c24b4e593a",
+        "lyricsText": "[The Rhythm Catches - 6 bars, 144 BPM]\n[The drummer starts linking kick doubles into four-note sixteenth bursts; keep the snare anchors clear. Guitar answers with the main hook's held bend, then starts picking the same short bursts. Bass joins their entrances. The phrase becomes connected before the tempo increases. No snare roll or electronic riser.]",
+        "occurrence": 1,
+        "order": 7,
+        "sectionDefinitionId": "477020a7-0531-4d51-b945-a71c6c89c95f",
+        "treatment": ""
+      },
+      {
+        "id": "9d94689f-7012-4464-9272-c3e94c154c62",
+        "lyricsText": "[Fast Movement - 48 bars, 168 BPM]\n[Step into the faster pulse and STAY THERE. First sixteen bars: a new four-bar riff drives on low-C downstrokes, jumps to G, then hooks back through Bb-Ab-G. Chugs are tight, phrase endings are easy to recognize, short rests snap shut. Drums launch sustained double-kick motion beneath a broad snare; let the feet keep driving through selected guitar gaps. Bass follows the main accents without doubling every kick. Repeat the whole riff four times.]\n[Next sixteen: another four-bar riff climbs F-G-Ab, falls through Eb-D-C, and alternates open power chords with low chugs. A second guitar answers with a short harmonized phrase during the middle eight bars, then leaves. The rhythm section never drops away.]\n[Last sixteen: the first fast riff returns intact. The band rides it for four complete cycles. No acoustic reset, whole-bar pauses, lead shredding or new harmony. Keep the forward rage alive; one tom run delivers the slowdown.]",
+        "occurrence": 1,
+        "order": 8,
+        "sectionDefinitionId": "843ebf17-79d1-4a0f-b0ce-cdf913a44d06",
+        "treatment": ""
+      },
+      {
+        "id": "56a5cbb0-d205-43a7-a752-c1dd45297e31",
+        "lyricsText": "[Heavy Turn - 8 bars, 108 BPM]\n[The beat slows, but the hands keep biting: paired sixteenth chugs kick open long, ugly C5 and Ab5 chords; G5 slides back into C5. Play a complete four-bar riff twice, not one isolated hit per bar. Snare stays on 2 and 4, kick answers the chug groups. Let the distortion grind through the chord holds. This is heavier and more hostile, not sadder.]",
+        "occurrence": 1,
+        "order": 9,
+        "sectionDefinitionId": "706017fe-158d-48a8-bd5f-c4b6dab87013",
+        "treatment": ""
+      },
+      {
+        "id": "526af24c-ba0c-4a02-8a4e-818b22d49bd4",
+        "lyricsText": "[Final Return - 16 bars, 144 BPM]\n[Eight bars of the original main hook, exact and immediately recognizable, including its holes and signature drum phrase. Then eight bars of the original instrumental refrain. Its melody rides over firmer chugging; the drummer keeps the momentum. No additional solo layer.]",
+        "occurrence": 1,
+        "order": 10,
+        "sectionDefinitionId": "ff852fc9-666e-41c8-a2f9-d16beb3de530",
+        "treatment": ""
+      },
+      {
+        "id": "2dd550fb-34fe-4927-a34d-5a3b83a7297f",
+        "lyricsText": "[Ending - 4 bars, 144 BPM]\n[The main hook makes two final statements. Cut every source for one beat before the last low-C answer, then strike it together. Let the guitar and bass growl for the remaining two beats; choke the cymbal. Mute together. No acoustic epilogue or fade.]",
+        "occurrence": 1,
+        "order": 11,
+        "sectionDefinitionId": "41fbc383-371a-4b17-aaa3-ebadc5d5fa9e",
+        "treatment": ""
+      }
+    ],
+    "composition": {
+      "schemaVersion": 1,
+      "reviewState": "review_required",
+      "sourcePlanRevisionId": "BB41C6BC-F2FC-42C8-94B4-EFBC224D85B3",
+      "sourceIntegrity": {
+        "planRevisionId": "BB41C6BC-F2FC-42C8-94B4-EFBC224D85B3",
+        "canonicalDocumentSha256": "5a926f164bfe53192fee37337fb96ee0b4f3bb8a9994847a6013bedc3dcd1782"
+      },
+      "key": "C minor · technical sketch",
+      "meter": {
+        "numerator": 4,
+        "denominator": 4,
+        "unit": "quarter-note"
+      },
+      "barCount": 128,
+      "durationSeconds": {
+        "numerator": 13000,
+        "denominator": 63
+      },
+      "semanticFramesAt25Fps": {
+        "numerator": 325000,
+        "denominator": 63
+      },
+      "tempoMap": [
+        {
+          "bar": 1,
+          "bpm": 144,
+          "unit": "quarter-note",
+          "feltPulse": "steady quarter-note drive; do not infer a half-time interpretation",
+          "source": "Saved Plan: 144 BPM sections; source note also says 77-144-BPM, unresolved."
+        },
+        {
+          "bar": 53,
+          "bpm": 168,
+          "unit": "quarter-note",
+          "feltPulse": "sustained faster quarter-note drive; no acoustic reset",
+          "source": "Saved Plan: Fast Movement 168 BPM; source note also says 66-168-BPM, unresolved."
+        },
+        {
+          "bar": 101,
+          "bpm": 108,
+          "unit": "quarter-note",
+          "feltPulse": "slower quarter-note pulse with paired sixteenth-note guitar chugs",
+          "source": "Saved Plan: Heavy Turn 108 BPM; felt pulse is a separate technical interpretation."
+        },
+        {
+          "bar": 109,
+          "bpm": 144,
+          "unit": "quarter-note",
+          "feltPulse": "return to the opening quarter-note pulse",
+          "source": "Saved Plan: Final Return 144 BPM."
+        }
+      ],
+      "sections": [
+        {
+          "sectionInstanceId": "98e1f328-ebd7-4caa-bf9d-2ec587d9232b",
+          "name": "Opening",
+          "firstBar": 1,
+          "barCount": 4,
+          "purpose": "State the complete two-bar low-C hook twice; first guitar alone, then bass and two drum accents.",
+          "roles": [
+            "Drop C electric guitar",
+            "bass",
+            "drums"
+          ],
+          "motifIds": [
+            "main_hook"
+          ]
+        },
+        {
+          "sectionInstanceId": "bc6cc50b-ea62-497a-878b-73ec1f9a60fb",
+          "name": "Main Hook",
+          "firstBar": 5,
+          "barCount": 12,
+          "purpose": "Repeat the complete two-bar hook six times with the two-bar kick/snare/drag/tom identity and the one-beat full-band hole.",
+          "roles": [
+            "Drop C electric guitar",
+            "bass",
+            "drums"
+          ],
+          "motifIds": [
+            "main_hook"
+          ]
+        },
+        {
+          "sectionInstanceId": "2a7f9fad-c3db-41ad-8781-6b9c78bc5e29",
+          "name": "Picked Passage",
+          "firstBar": 17,
+          "barCount": 12,
+          "purpose": "Eight bars of exposed steel-string Cm, Cm(maj7), Fm/C, G7/B, followed by four bars of Fm/C and G7/B with bass and short drum answers.",
+          "roles": [
+            "steel-string acoustic",
+            "bass (final four bars)",
+            "drums (final four bars)"
+          ],
+          "motifIds": [
+            "acoustic_progression"
+          ]
+        },
+        {
+          "sectionInstanceId": "795cf777-97fa-42f7-bee6-95e7687a2327",
+          "name": "Instrumental Refrain",
+          "firstBar": 29,
+          "barCount": 8,
+          "purpose": "Four-bar C5, Bb5, F5, Ab5-to-G5 phrase twice; upper answer rises G-Bb-C then falls Eb-D-C.",
+          "roles": [
+            "Drop C electric guitar",
+            "bass",
+            "drums",
+            "upper electric answer"
+          ],
+          "motifIds": [
+            "refrain_answer"
+          ]
+        },
+        {
+          "sectionInstanceId": "90eae44e-18d8-4e90-8d4d-99e906373395",
+          "name": "Main Hook Returns",
+          "firstBar": 37,
+          "barCount": 8,
+          "purpose": "Return the exact two-bar main hook four times with its original hole and drum phrase.",
+          "roles": [
+            "Drop C electric guitar",
+            "bass",
+            "drums"
+          ],
+          "motifIds": [
+            "main_hook"
+          ]
+        },
+        {
+          "sectionInstanceId": "46e0b045-0375-458e-9695-058e61035815",
+          "name": "Drums Alone",
+          "firstBar": 45,
+          "barCount": 2,
+          "purpose": "The existing two-bar kick/snare drag/tom phrase stands by itself.",
+          "roles": [
+            "drums"
+          ],
+          "motifIds": [
+            "drum_identity"
+          ]
+        },
+        {
+          "sectionInstanceId": "edd731b2-4e3f-4245-b83a-f9c24b4e593a",
+          "name": "The Rhythm Catches",
+          "firstBar": 47,
+          "barCount": 6,
+          "purpose": "A drummer-led subdivision links into four-note sixteenth bursts; bass and guitar join before the faster pulse.",
+          "roles": [
+            "Drop C electric guitar",
+            "bass",
+            "drums"
+          ],
+          "motifIds": [
+            "rhythm_catches"
+          ]
+        },
+        {
+          "sectionInstanceId": "9d94689f-7012-4464-9272-c3e94c154c62",
+          "name": "Fast Movement",
+          "firstBar": 53,
+          "barCount": 48,
+          "purpose": "At 168 BPM: four-bar riff A x4, riff B x4 with a harmonized answer only in its middle eight bars, then riff A x4; the band stays in motion.",
+          "roles": [
+            "Drop C electric guitar",
+            "bass",
+            "drums",
+            "upper electric answer"
+          ],
+          "motifIds": [
+            "fast_riff_a",
+            "fast_riff_b"
+          ]
+        },
+        {
+          "sectionInstanceId": "56a5cbb0-d205-43a7-a752-c1dd45297e31",
+          "name": "Heavy Turn",
+          "firstBar": 101,
+          "barCount": 8,
+          "purpose": "At 108 BPM, a complete four-bar C5/Ab5/G5/C5 riff repeats twice with paired chugs and a heavier, hostile weight.",
+          "roles": [
+            "Drop C electric guitar",
+            "bass",
+            "drums"
+          ],
+          "motifIds": [
+            "heavy_turn"
+          ]
+        },
+        {
+          "sectionInstanceId": "526af24c-ba0c-4a02-8a4e-818b22d49bd4",
+          "name": "Final Return",
+          "firstBar": 109,
+          "barCount": 16,
+          "purpose": "Eight bars of the exact main hook, followed by eight bars of the instrumental refrain.",
+          "roles": [
+            "Drop C electric guitar",
+            "bass",
+            "drums"
+          ],
+          "motifIds": [
+            "main_hook",
+            "refrain_answer"
+          ]
+        },
+        {
+          "sectionInstanceId": "2dd550fb-34fe-4927-a34d-5a3b83a7297f",
+          "name": "Ending",
+          "firstBar": 125,
+          "barCount": 4,
+          "purpose": "Two final hook statements; one full-band beat of silence before the low-C answer, then a two-beat sustain and choke.",
+          "roles": [
+            "Drop C electric guitar",
+            "bass",
+            "drums"
+          ],
+          "motifIds": [
+            "main_hook"
+          ]
+        }
+      ],
+      "motifs": [
+        {
+          "id": "main_hook",
+          "name": "Main hook · two bars",
+          "lengthBars": 2,
+          "role": "Electric guitar/bass identity; repeated complete phrase",
+          "sourceStatus": "source_detail",
+          "events": [
+            {
+              "barOffset": 0,
+              "start16th": 0,
+              "duration16ths": 2,
+              "kind": "note",
+              "midi": 36,
+              "role": "electric guitar and bass",
+              "articulation": "low-C punch",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 0,
+              "start16th": 2,
+              "duration16ths": 2,
+              "kind": "rest",
+              "role": "full band",
+              "articulation": "short hole between low-C punches",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 0,
+              "start16th": 4,
+              "duration16ths": 2,
+              "kind": "note",
+              "midi": 36,
+              "role": "electric guitar and bass",
+              "articulation": "second low-C punch",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 0,
+              "start16th": 8,
+              "duration16ths": 2,
+              "kind": "note",
+              "midi": 77,
+              "role": "electric lead",
+              "articulation": "clipped F5 slide start",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 0,
+              "start16th": 10,
+              "duration16ths": 2,
+              "kind": "note",
+              "midi": 75,
+              "role": "electric lead",
+              "articulation": "falling Eb5 slide answer",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 0,
+              "start16th": 12,
+              "duration16ths": 2,
+              "kind": "note",
+              "midi": 36,
+              "role": "electric guitar",
+              "articulation": "short low-C pickup",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 0,
+              "start16th": 14,
+              "duration16ths": 2,
+              "kind": "note",
+              "midi": 36,
+              "role": "electric guitar",
+              "articulation": "short low-C pickup",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 1,
+              "start16th": 0,
+              "duration16ths": 4,
+              "kind": "note",
+              "midi": 67,
+              "role": "electric lead",
+              "articulation": "upward bend on G4; target unresolved",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 1,
+              "start16th": 4,
+              "duration16ths": 4,
+              "kind": "note",
+              "midi": 68,
+              "role": "symbolic audition approximation",
+              "articulation": "semitone pitch step stands in for a bend; not user-approved",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 1,
+              "start16th": 8,
+              "duration16ths": 4,
+              "kind": "note",
+              "midi": 36,
+              "role": "electric guitar and bass",
+              "articulation": "drop to low C",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 1,
+              "start16th": 12,
+              "duration16ths": 4,
+              "kind": "rest",
+              "role": "all parts",
+              "articulation": "one beat of genuine full-band silence",
+              "phraseEnd": true,
+              "sourceStatus": "draft_choice"
+            }
+          ],
+          "ending": "The recognizable identity is rhythm + contour + low-C answer + one-beat hole. The bend target is unresolved; its semitone sketch is an explicit technical choice."
+        },
+        {
+          "id": "acoustic_progression",
+          "name": "Picked acoustic progression · eight bars",
+          "lengthBars": 8,
+          "role": "Steel-string picked chords with overlapping string voices",
+          "sourceStatus": "source_detail",
+          "events": [
+            {
+              "barOffset": 0,
+              "start16th": 0,
+              "duration16ths": 8,
+              "kind": "note",
+              "midi": 48,
+              "role": "low string",
+              "articulation": "Cm root; exact octave and voicing are draft choices",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 0,
+              "duration16ths": 8,
+              "kind": "note",
+              "midi": 48,
+              "role": "low string",
+              "articulation": "Cm(maj7), source B rubs against C; octave and voicing are draft choices",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 4,
+              "start16th": 0,
+              "duration16ths": 8,
+              "kind": "note",
+              "midi": 48,
+              "role": "low string",
+              "articulation": "Fm/C pedal; exact octave and voicing are draft choices",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 6,
+              "start16th": 0,
+              "duration16ths": 8,
+              "kind": "note",
+              "midi": 47,
+              "role": "low string",
+              "articulation": "G7/B pedal; exact octave and voicing are draft choices",
+              "sourceStatus": "draft_choice"
+            }
+          ],
+          "ending": "The written chord order and two-bar harmonic rhythm are source details; exact six-string voicings and overlap pattern are technical sketch choices."
+        },
+        {
+          "id": "refrain_answer",
+          "name": "Instrumental refrain · four bars",
+          "lengthBars": 4,
+          "role": "Upper answer over four-bar electric progression",
+          "sourceStatus": "source_detail",
+          "events": [
+            {
+              "barOffset": 0,
+              "start16th": 0,
+              "duration16ths": 4,
+              "kind": "note",
+              "midi": 67,
+              "role": "upper electric answer",
+              "articulation": "G4, rising contour",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 0,
+              "start16th": 4,
+              "duration16ths": 4,
+              "kind": "note",
+              "midi": 70,
+              "role": "upper electric answer",
+              "articulation": "Bb4, rising contour",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 0,
+              "start16th": 8,
+              "duration16ths": 8,
+              "kind": "note",
+              "midi": 72,
+              "role": "upper electric answer",
+              "articulation": "C5 held peak; duration is a draft choice",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 0,
+              "duration16ths": 4,
+              "kind": "note",
+              "midi": 75,
+              "role": "upper electric answer",
+              "articulation": "Eb5, falling answer",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 4,
+              "duration16ths": 4,
+              "kind": "note",
+              "midi": 74,
+              "role": "upper electric answer",
+              "articulation": "D5",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 8,
+              "duration16ths": 8,
+              "kind": "note",
+              "midi": 72,
+              "role": "upper electric answer",
+              "articulation": "C5 resolves",
+              "sourceStatus": "draft_choice"
+            }
+          ],
+          "ending": "G–Bb–C rises; Eb–D–C falls. The top C continuations and rhythm are technical choices."
+        },
+        {
+          "id": "drum_identity",
+          "name": "Kick/snare/drag/tom identity · two bars",
+          "lengthBars": 2,
+          "role": "Recurring drum phrase",
+          "sourceStatus": "source_detail",
+          "events": [
+            {
+              "barOffset": 0,
+              "start16th": 0,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "two quick kicks set up the snare",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 0,
+              "start16th": 4,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 38,
+              "role": "snare",
+              "articulation": "main snare on beat 2",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 0,
+              "start16th": 12,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 38,
+              "role": "snare",
+              "articulation": "main snare on beat 4 outside the written hole",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 1,
+              "start16th": 4,
+              "duration16ths": 2,
+              "kind": "note",
+              "midi": 38,
+              "role": "snare",
+              "articulation": "quiet two-hit drag",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 1,
+              "start16th": 8,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 45,
+              "role": "low tom",
+              "articulation": "low-tom answer",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 1,
+              "start16th": 12,
+              "duration16ths": 4,
+              "kind": "rest",
+              "role": "all parts",
+              "articulation": "the one-beat hook hole also clears the drum kit",
+              "sourceStatus": "draft_choice"
+            }
+          ],
+          "ending": "A repeatable phrase sketch, not a claim about the unmeasured Suno recording."
+        },
+        {
+          "id": "fast_riff_a",
+          "name": "Fast riff A · four bars",
+          "lengthBars": 4,
+          "role": "Fast Movement opening and return",
+          "sourceStatus": "source_detail",
+          "events": [
+            {
+              "barOffset": 0,
+              "start16th": 0,
+              "duration16ths": 4,
+              "kind": "note",
+              "midi": 36,
+              "role": "electric rhythm",
+              "articulation": "low-C downstroke",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 1,
+              "start16th": 0,
+              "duration16ths": 4,
+              "kind": "note",
+              "midi": 43,
+              "role": "electric rhythm",
+              "articulation": "jump to G2",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 0,
+              "duration16ths": 4,
+              "kind": "note",
+              "midi": 46,
+              "role": "electric rhythm",
+              "articulation": "Bb2 then Ab2 then G2",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 3,
+              "start16th": 0,
+              "duration16ths": 4,
+              "kind": "note",
+              "midi": 36,
+              "role": "electric rhythm",
+              "articulation": "clear return to low C",
+              "sourceStatus": "draft_choice"
+            }
+          ],
+          "ending": "A four-bar motif repeats intact; short rests are placed as a draft choice inside bar 2."
+        },
+        {
+          "id": "fast_riff_b",
+          "name": "Fast riff B · four bars",
+          "lengthBars": 4,
+          "role": "Fast Movement contrasting destination",
+          "sourceStatus": "source_detail",
+          "events": [
+            {
+              "barOffset": 0,
+              "start16th": 0,
+              "duration16ths": 4,
+              "kind": "note",
+              "midi": 41,
+              "role": "electric rhythm",
+              "articulation": "F2 rise",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 1,
+              "start16th": 0,
+              "duration16ths": 4,
+              "kind": "note",
+              "midi": 43,
+              "role": "electric rhythm",
+              "articulation": "G2 rise",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 0,
+              "duration16ths": 4,
+              "kind": "note",
+              "midi": 44,
+              "role": "electric rhythm",
+              "articulation": "Ab2 peak",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 3,
+              "start16th": 0,
+              "duration16ths": 4,
+              "kind": "note",
+              "midi": 39,
+              "role": "electric rhythm",
+              "articulation": "fall through Eb-D-C",
+              "sourceStatus": "draft_choice"
+            }
+          ],
+          "ending": "A separate rising/falling destination; a second-guitar harmony is confined to the middle eight bars."
+        },
+        {
+          "id": "rhythm_catches",
+          "name": "Drum burst into band · six bars",
+          "lengthBars": 6,
+          "role": "Drummer-led sixteenth burst; guitar and bass join in the same grid",
+          "sourceStatus": "draft_choice",
+          "events": [
+            {
+              "barOffset": 0,
+              "start16th": 0,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 0,
+              "start16th": 1,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 0,
+              "start16th": 2,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 0,
+              "start16th": 3,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 0,
+              "start16th": 4,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 38,
+              "role": "snare",
+              "articulation": "snare anchor on beat 2",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 0,
+              "start16th": 8,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 0,
+              "start16th": 9,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 0,
+              "start16th": 10,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 0,
+              "start16th": 11,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 0,
+              "start16th": 12,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 38,
+              "role": "snare",
+              "articulation": "snare anchor on beat 4",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 1,
+              "start16th": 0,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 1,
+              "start16th": 0,
+              "duration16ths": 8,
+              "kind": "note",
+              "midi": 67,
+              "role": "upper electric bend",
+              "articulation": "held G bend answer from hook; G4 is a draft register",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 1,
+              "start16th": 1,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 1,
+              "start16th": 2,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 1,
+              "start16th": 3,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 1,
+              "start16th": 4,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 38,
+              "role": "snare",
+              "articulation": "snare anchor on beat 2",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 1,
+              "start16th": 8,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 1,
+              "start16th": 8,
+              "duration16ths": 8,
+              "kind": "note",
+              "midi": 68,
+              "role": "upper electric bend",
+              "articulation": "semitone approximation of the bend; target unresolved",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 1,
+              "start16th": 9,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 1,
+              "start16th": 10,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 1,
+              "start16th": 11,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 1,
+              "start16th": 12,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 38,
+              "role": "snare",
+              "articulation": "snare anchor on beat 4",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 0,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "bass burst",
+              "articulation": "bass joins the matching guitar/drum burst entrance",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 0,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "electric burst root",
+              "articulation": "electric guitar joins the same four-note sixteenth burst",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 0,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 1,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "bass burst",
+              "articulation": "bass joins the matching guitar/drum burst entrance",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 1,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "electric burst root",
+              "articulation": "electric guitar joins the same four-note sixteenth burst",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 1,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 2,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "bass burst",
+              "articulation": "bass joins the matching guitar/drum burst entrance",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 2,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "electric burst root",
+              "articulation": "electric guitar joins the same four-note sixteenth burst",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 2,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 3,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "bass burst",
+              "articulation": "bass joins the matching guitar/drum burst entrance",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 3,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "electric burst root",
+              "articulation": "electric guitar joins the same four-note sixteenth burst",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 3,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 4,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 38,
+              "role": "snare",
+              "articulation": "snare anchor on beat 2",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 8,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "bass burst",
+              "articulation": "bass joins the matching guitar/drum burst entrance",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 8,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "electric burst root",
+              "articulation": "electric guitar joins the same four-note sixteenth burst",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 8,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 9,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "bass burst",
+              "articulation": "bass joins the matching guitar/drum burst entrance",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 9,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "electric burst root",
+              "articulation": "electric guitar joins the same four-note sixteenth burst",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 9,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 10,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "bass burst",
+              "articulation": "bass joins the matching guitar/drum burst entrance",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 10,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "electric burst root",
+              "articulation": "electric guitar joins the same four-note sixteenth burst",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 10,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 11,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "bass burst",
+              "articulation": "bass joins the matching guitar/drum burst entrance",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 11,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "electric burst root",
+              "articulation": "electric guitar joins the same four-note sixteenth burst",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 11,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 12,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 38,
+              "role": "snare",
+              "articulation": "snare anchor on beat 4",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 3,
+              "start16th": 0,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "bass burst",
+              "articulation": "bass joins the matching guitar/drum burst entrance",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 3,
+              "start16th": 0,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "electric burst root",
+              "articulation": "electric guitar joins the same four-note sixteenth burst",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 3,
+              "start16th": 0,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 3,
+              "start16th": 1,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "bass burst",
+              "articulation": "bass joins the matching guitar/drum burst entrance",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 3,
+              "start16th": 1,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "electric burst root",
+              "articulation": "electric guitar joins the same four-note sixteenth burst",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 3,
+              "start16th": 1,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 3,
+              "start16th": 2,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "bass burst",
+              "articulation": "bass joins the matching guitar/drum burst entrance",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 3,
+              "start16th": 2,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "electric burst root",
+              "articulation": "electric guitar joins the same four-note sixteenth burst",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 3,
+              "start16th": 2,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 3,
+              "start16th": 3,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "bass burst",
+              "articulation": "bass joins the matching guitar/drum burst entrance",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 3,
+              "start16th": 3,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "electric burst root",
+              "articulation": "electric guitar joins the same four-note sixteenth burst",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 3,
+              "start16th": 3,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 3,
+              "start16th": 4,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 38,
+              "role": "snare",
+              "articulation": "snare anchor on beat 2",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 3,
+              "start16th": 8,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "bass burst",
+              "articulation": "bass joins the matching guitar/drum burst entrance",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 3,
+              "start16th": 8,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "electric burst root",
+              "articulation": "electric guitar joins the same four-note sixteenth burst",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 3,
+              "start16th": 8,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 3,
+              "start16th": 9,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "bass burst",
+              "articulation": "bass joins the matching guitar/drum burst entrance",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 3,
+              "start16th": 9,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "electric burst root",
+              "articulation": "electric guitar joins the same four-note sixteenth burst",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 3,
+              "start16th": 9,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 3,
+              "start16th": 10,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "bass burst",
+              "articulation": "bass joins the matching guitar/drum burst entrance",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 3,
+              "start16th": 10,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "electric burst root",
+              "articulation": "electric guitar joins the same four-note sixteenth burst",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 3,
+              "start16th": 10,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 3,
+              "start16th": 11,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "bass burst",
+              "articulation": "bass joins the matching guitar/drum burst entrance",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 3,
+              "start16th": 11,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "electric burst root",
+              "articulation": "electric guitar joins the same four-note sixteenth burst",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 3,
+              "start16th": 11,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 3,
+              "start16th": 12,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 38,
+              "role": "snare",
+              "articulation": "snare anchor on beat 4",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 4,
+              "start16th": 0,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "bass burst",
+              "articulation": "bass joins the matching guitar/drum burst entrance",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 4,
+              "start16th": 0,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "electric burst root",
+              "articulation": "electric guitar joins the same four-note sixteenth burst",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 4,
+              "start16th": 0,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 4,
+              "start16th": 1,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "bass burst",
+              "articulation": "bass joins the matching guitar/drum burst entrance",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 4,
+              "start16th": 1,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "electric burst root",
+              "articulation": "electric guitar joins the same four-note sixteenth burst",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 4,
+              "start16th": 1,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 4,
+              "start16th": 2,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "bass burst",
+              "articulation": "bass joins the matching guitar/drum burst entrance",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 4,
+              "start16th": 2,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "electric burst root",
+              "articulation": "electric guitar joins the same four-note sixteenth burst",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 4,
+              "start16th": 2,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 4,
+              "start16th": 3,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "bass burst",
+              "articulation": "bass joins the matching guitar/drum burst entrance",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 4,
+              "start16th": 3,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "electric burst root",
+              "articulation": "electric guitar joins the same four-note sixteenth burst",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 4,
+              "start16th": 3,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 4,
+              "start16th": 4,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 38,
+              "role": "snare",
+              "articulation": "snare anchor on beat 2",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 4,
+              "start16th": 8,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "bass burst",
+              "articulation": "bass joins the matching guitar/drum burst entrance",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 4,
+              "start16th": 8,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "electric burst root",
+              "articulation": "electric guitar joins the same four-note sixteenth burst",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 4,
+              "start16th": 8,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 4,
+              "start16th": 9,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "bass burst",
+              "articulation": "bass joins the matching guitar/drum burst entrance",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 4,
+              "start16th": 9,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "electric burst root",
+              "articulation": "electric guitar joins the same four-note sixteenth burst",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 4,
+              "start16th": 9,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 4,
+              "start16th": 10,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "bass burst",
+              "articulation": "bass joins the matching guitar/drum burst entrance",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 4,
+              "start16th": 10,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "electric burst root",
+              "articulation": "electric guitar joins the same four-note sixteenth burst",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 4,
+              "start16th": 10,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 4,
+              "start16th": 11,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "bass burst",
+              "articulation": "bass joins the matching guitar/drum burst entrance",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 4,
+              "start16th": 11,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "electric burst root",
+              "articulation": "electric guitar joins the same four-note sixteenth burst",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 4,
+              "start16th": 11,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 4,
+              "start16th": 12,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 38,
+              "role": "snare",
+              "articulation": "snare anchor on beat 4",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 5,
+              "start16th": 0,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "bass burst",
+              "articulation": "bass joins the matching guitar/drum burst entrance",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 5,
+              "start16th": 0,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "electric burst root",
+              "articulation": "electric guitar joins the same four-note sixteenth burst",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 5,
+              "start16th": 0,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 5,
+              "start16th": 1,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "bass burst",
+              "articulation": "bass joins the matching guitar/drum burst entrance",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 5,
+              "start16th": 1,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "electric burst root",
+              "articulation": "electric guitar joins the same four-note sixteenth burst",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 5,
+              "start16th": 1,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 5,
+              "start16th": 2,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "bass burst",
+              "articulation": "bass joins the matching guitar/drum burst entrance",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 5,
+              "start16th": 2,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "electric burst root",
+              "articulation": "electric guitar joins the same four-note sixteenth burst",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 5,
+              "start16th": 2,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 5,
+              "start16th": 3,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "bass burst",
+              "articulation": "bass joins the matching guitar/drum burst entrance",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 5,
+              "start16th": 3,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "electric burst root",
+              "articulation": "electric guitar joins the same four-note sixteenth burst",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 5,
+              "start16th": 3,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 5,
+              "start16th": 4,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 38,
+              "role": "snare",
+              "articulation": "snare anchor on beat 2",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 5,
+              "start16th": 8,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "bass burst",
+              "articulation": "bass joins the matching guitar/drum burst entrance",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 5,
+              "start16th": 8,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "electric burst root",
+              "articulation": "electric guitar joins the same four-note sixteenth burst",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 5,
+              "start16th": 8,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 5,
+              "start16th": 9,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "bass burst",
+              "articulation": "bass joins the matching guitar/drum burst entrance",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 5,
+              "start16th": 9,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "electric burst root",
+              "articulation": "electric guitar joins the same four-note sixteenth burst",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 5,
+              "start16th": 9,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 5,
+              "start16th": 10,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "bass burst",
+              "articulation": "bass joins the matching guitar/drum burst entrance",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 5,
+              "start16th": 10,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "electric burst root",
+              "articulation": "electric guitar joins the same four-note sixteenth burst",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 5,
+              "start16th": 10,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 5,
+              "start16th": 11,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "bass burst",
+              "articulation": "bass joins the matching guitar/drum burst entrance",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 5,
+              "start16th": 11,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "electric burst root",
+              "articulation": "electric guitar joins the same four-note sixteenth burst",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 5,
+              "start16th": 11,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "kick",
+              "articulation": "four consecutive sixteenth-note kick burst; even ticks carry closed hat",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 5,
+              "start16th": 12,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 38,
+              "role": "snare",
+              "articulation": "snare anchor on beat 4",
+              "sourceStatus": "draft_choice"
+            }
+          ],
+          "ending": "Bars 47–48 establish the kick bursts with a held G bend answer; bars 49–52 add matching guitar and bass bursts. The exact subdivision is a technical draft choice."
+        },
+        {
+          "id": "heavy_turn",
+          "name": "Heavy Turn · four bars",
+          "lengthBars": 4,
+          "role": "Lower-pulse heavy riff",
+          "sourceStatus": "draft_choice",
+          "events": [
+            {
+              "barOffset": 0,
+              "start16th": 0,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "electric rhythm",
+              "articulation": "first sixteenth chug on source C pitch class",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 0,
+              "start16th": 1,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "electric rhythm",
+              "articulation": "paired second chug before sustained C power chord",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 0,
+              "start16th": 2,
+              "duration16ths": 14,
+              "kind": "note",
+              "midi": 36,
+              "role": "electric rhythm",
+              "articulation": "C5 root sustains; exact register and duration are draft choices",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 1,
+              "start16th": 0,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 44,
+              "role": "electric rhythm",
+              "articulation": "first sixteenth chug on source Ab pitch class",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 1,
+              "start16th": 1,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 44,
+              "role": "electric rhythm",
+              "articulation": "paired second chug before sustained Ab power chord",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 1,
+              "start16th": 2,
+              "duration16ths": 14,
+              "kind": "note",
+              "midi": 44,
+              "role": "electric rhythm",
+              "articulation": "Ab5 root sustains; exact register and duration are draft choices",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 0,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "electric rhythm",
+              "articulation": "first sixteenth chug on source G pitch class",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 1,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 43,
+              "role": "electric rhythm",
+              "articulation": "paired second chug before sustained G power chord",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 2,
+              "start16th": 2,
+              "duration16ths": 14,
+              "kind": "note",
+              "midi": 43,
+              "role": "electric rhythm",
+              "articulation": "G5 holds; slide to C at next barline is a performance cue",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 3,
+              "start16th": 0,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "electric rhythm",
+              "articulation": "first sixteenth chug on source C pitch class",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 3,
+              "start16th": 1,
+              "duration16ths": 1,
+              "kind": "note",
+              "midi": 36,
+              "role": "electric rhythm",
+              "articulation": "paired second chug before sustained C power chord",
+              "sourceStatus": "draft_choice"
+            },
+            {
+              "barOffset": 3,
+              "start16th": 2,
+              "duration16ths": 14,
+              "kind": "note",
+              "midi": 36,
+              "role": "electric rhythm",
+              "articulation": "C5 resolution; exact register and duration are draft choices",
+              "sourceStatus": "draft_choice"
+            }
+          ],
+          "ending": "The complete riff repeats twice at 108 BPM; it is heavier rather than a new sadder harmony."
+        }
+      ],
+      "placements": [
+        {
+          "motifId": "main_hook",
+          "sectionInstanceId": "98e1f328-ebd7-4caa-bf9d-2ec587d9232b",
+          "firstBar": 1,
+          "repetitions": 1,
+          "exactReturn": false
+        },
+        {
+          "motifId": "main_hook",
+          "sectionInstanceId": "98e1f328-ebd7-4caa-bf9d-2ec587d9232b",
+          "firstBar": 3,
+          "repetitions": 1,
+          "exactReturn": true
+        },
+        {
+          "motifId": "main_hook",
+          "sectionInstanceId": "bc6cc50b-ea62-497a-878b-73ec1f9a60fb",
+          "firstBar": 5,
+          "repetitions": 6,
+          "exactReturn": true
+        },
+        {
+          "motifId": "acoustic_progression",
+          "sectionInstanceId": "2a7f9fad-c3db-41ad-8781-6b9c78bc5e29",
+          "firstBar": 17,
+          "repetitions": 1,
+          "exactReturn": false,
+          "variation": "Bars 25–28 repeat Fm/C and G7/B while bass and drums enter."
+        },
+        {
+          "motifId": "refrain_answer",
+          "sectionInstanceId": "795cf777-97fa-42f7-bee6-95e7687a2327",
+          "firstBar": 29,
+          "repetitions": 2,
+          "exactReturn": true
+        },
+        {
+          "motifId": "main_hook",
+          "sectionInstanceId": "90eae44e-18d8-4e90-8d4d-99e906373395",
+          "firstBar": 37,
+          "repetitions": 4,
+          "exactReturn": true
+        },
+        {
+          "motifId": "drum_identity",
+          "sectionInstanceId": "46e0b045-0375-458e-9695-058e61035815",
+          "firstBar": 45,
+          "repetitions": 1,
+          "exactReturn": true
+        },
+        {
+          "motifId": "rhythm_catches",
+          "sectionInstanceId": "edd731b2-4e3f-4245-b83a-f9c24b4e593a",
+          "firstBar": 47,
+          "repetitions": 1,
+          "exactReturn": false,
+          "variation": "Drums establish the burst in bar 47; the hook bend answers in bar 48; electric guitar and bass join the same grid for bars 49–52."
+        },
+        {
+          "motifId": "fast_riff_a",
+          "sectionInstanceId": "9d94689f-7012-4464-9272-c3e94c154c62",
+          "firstBar": 53,
+          "repetitions": 4,
+          "exactReturn": true
+        },
+        {
+          "motifId": "fast_riff_b",
+          "sectionInstanceId": "9d94689f-7012-4464-9272-c3e94c154c62",
+          "firstBar": 69,
+          "repetitions": 4,
+          "exactReturn": true,
+          "variation": "Second guitar answers only at bars 73–80."
+        },
+        {
+          "motifId": "fast_riff_a",
+          "sectionInstanceId": "9d94689f-7012-4464-9272-c3e94c154c62",
+          "firstBar": 85,
+          "repetitions": 4,
+          "exactReturn": true
+        },
+        {
+          "motifId": "heavy_turn",
+          "sectionInstanceId": "56a5cbb0-d205-43a7-a752-c1dd45297e31",
+          "firstBar": 101,
+          "repetitions": 2,
+          "exactReturn": true
+        },
+        {
+          "motifId": "main_hook",
+          "sectionInstanceId": "526af24c-ba0c-4a02-8a4e-818b22d49bd4",
+          "firstBar": 109,
+          "repetitions": 4,
+          "exactReturn": true
+        },
+        {
+          "motifId": "refrain_answer",
+          "sectionInstanceId": "526af24c-ba0c-4a02-8a4e-818b22d49bd4",
+          "firstBar": 117,
+          "repetitions": 2,
+          "exactReturn": true
+        },
+        {
+          "motifId": "main_hook",
+          "sectionInstanceId": "2dd550fb-34fe-4927-a34d-5a3b83a7297f",
+          "firstBar": 125,
+          "repetitions": 1,
+          "exactReturn": true
+        },
+        {
+          "motifId": "main_hook",
+          "sectionInstanceId": "2dd550fb-34fe-4927-a34d-5a3b83a7297f",
+          "firstBar": 127,
+          "repetitions": 1,
+          "exactReturn": false,
+          "variation": "Final low-C answer after one beat of full-band silence, held and choked."
+        }
+      ],
+      "harmony": [
+        {
+          "firstBar": 1,
+          "barCount": 16,
+          "symbol": "C5",
+          "voicingMidi": [
+            36,
+            43,
+            48
+          ],
+          "bassMidi": 36,
+          "role": "main hook C pedal; exact power-chord balance remains advisory",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 37,
+          "barCount": 8,
+          "symbol": "C5",
+          "voicingMidi": [
+            36,
+            43,
+            48
+          ],
+          "bassMidi": 36,
+          "role": "exact main-hook return is symbolically preserved",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 47,
+          "barCount": 6,
+          "symbol": "C5",
+          "voicingMidi": [
+            36,
+            43,
+            48
+          ],
+          "bassMidi": 36,
+          "role": "C pedal beneath a separate, explicitly scored burst transition",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 17,
+          "barCount": 2,
+          "symbol": "Cm",
+          "voicingMidi": [
+            48,
+            55,
+            60,
+            63,
+            67,
+            72
+          ],
+          "bassMidi": 48,
+          "role": "source chord and two-bar duration; voicing is a technical choice",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 19,
+          "barCount": 2,
+          "symbol": "Cm(maj7)",
+          "voicingMidi": [
+            48,
+            55,
+            59,
+            63,
+            67,
+            71
+          ],
+          "bassMidi": 48,
+          "role": "source chord and two-bar duration; voicing is a technical choice",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 21,
+          "barCount": 2,
+          "symbol": "Fm/C",
+          "voicingMidi": [
+            48,
+            53,
+            60,
+            65,
+            68,
+            72
+          ],
+          "bassMidi": 48,
+          "role": "source chord and two-bar duration; voicing is a technical choice",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 23,
+          "barCount": 2,
+          "symbol": "G7/B",
+          "voicingMidi": [
+            47,
+            50,
+            55,
+            59,
+            62,
+            65
+          ],
+          "bassMidi": 47,
+          "role": "source chord and two-bar duration; voicing is a technical choice",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 25,
+          "barCount": 2,
+          "symbol": "Fm/C",
+          "voicingMidi": [
+            48,
+            53,
+            60,
+            65,
+            68,
+            72
+          ],
+          "bassMidi": 48,
+          "role": "source chord and two-bar duration; voicing is a technical choice",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 27,
+          "barCount": 2,
+          "symbol": "G7/B",
+          "voicingMidi": [
+            47,
+            50,
+            55,
+            59,
+            62,
+            65
+          ],
+          "bassMidi": 47,
+          "role": "source chord and two-bar duration; voicing is a technical choice",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 29,
+          "barCount": 1,
+          "symbol": "C5",
+          "voicingMidi": [
+            36,
+            43,
+            48
+          ],
+          "bassMidi": 36,
+          "role": "source refrain power-chord root; export cannot guarantee fifth-only quality",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 30,
+          "barCount": 1,
+          "symbol": "Bb5",
+          "voicingMidi": [
+            34,
+            41,
+            46
+          ],
+          "bassMidi": 34,
+          "role": "source refrain power-chord root; export cannot guarantee fifth-only quality",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 31,
+          "barCount": 1,
+          "symbol": "F5",
+          "voicingMidi": [
+            41,
+            48,
+            53
+          ],
+          "bassMidi": 41,
+          "role": "source refrain power-chord root; export cannot guarantee fifth-only quality",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 32,
+          "barCount": 1,
+          "symbol": "Ab5",
+          "voicingMidi": [
+            44,
+            51,
+            56
+          ],
+          "bassMidi": 44,
+          "role": "beats 1–2; source says Ab5–G5 within this bar",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 32,
+          "barCount": 1,
+          "start16th": 8,
+          "duration16ths": 8,
+          "symbol": "G5",
+          "voicingMidi": [
+            43,
+            50,
+            55
+          ],
+          "bassMidi": 43,
+          "role": "beats 3–4; source says Ab5–G5 within this bar",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 33,
+          "barCount": 1,
+          "symbol": "C5",
+          "voicingMidi": [
+            36,
+            43,
+            48
+          ],
+          "bassMidi": 36,
+          "role": "source refrain power-chord root; export cannot guarantee fifth-only quality",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 34,
+          "barCount": 1,
+          "symbol": "Bb5",
+          "voicingMidi": [
+            34,
+            41,
+            46
+          ],
+          "bassMidi": 34,
+          "role": "source refrain power-chord root; export cannot guarantee fifth-only quality",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 35,
+          "barCount": 1,
+          "symbol": "F5",
+          "voicingMidi": [
+            41,
+            48,
+            53
+          ],
+          "bassMidi": 41,
+          "role": "source refrain power-chord root; export cannot guarantee fifth-only quality",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 36,
+          "barCount": 1,
+          "symbol": "Ab5",
+          "voicingMidi": [
+            44,
+            51,
+            56
+          ],
+          "bassMidi": 44,
+          "role": "beats 1–2; source says Ab5–G5 within this bar",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 36,
+          "barCount": 1,
+          "start16th": 8,
+          "duration16ths": 8,
+          "symbol": "G5",
+          "voicingMidi": [
+            43,
+            50,
+            55
+          ],
+          "bassMidi": 43,
+          "role": "beats 3–4; source says Ab5–G5 within this bar",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 117,
+          "barCount": 1,
+          "symbol": "C5",
+          "voicingMidi": [
+            36,
+            43,
+            48
+          ],
+          "bassMidi": 36,
+          "role": "source refrain power-chord root; export cannot guarantee fifth-only quality",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 118,
+          "barCount": 1,
+          "symbol": "Bb5",
+          "voicingMidi": [
+            34,
+            41,
+            46
+          ],
+          "bassMidi": 34,
+          "role": "source refrain power-chord root; export cannot guarantee fifth-only quality",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 119,
+          "barCount": 1,
+          "symbol": "F5",
+          "voicingMidi": [
+            41,
+            48,
+            53
+          ],
+          "bassMidi": 41,
+          "role": "source refrain power-chord root; export cannot guarantee fifth-only quality",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 120,
+          "barCount": 1,
+          "symbol": "Ab5",
+          "voicingMidi": [
+            44,
+            51,
+            56
+          ],
+          "bassMidi": 44,
+          "role": "beats 1–2; source says Ab5–G5 within this bar",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 120,
+          "barCount": 1,
+          "start16th": 8,
+          "duration16ths": 8,
+          "symbol": "G5",
+          "voicingMidi": [
+            43,
+            50,
+            55
+          ],
+          "bassMidi": 43,
+          "role": "beats 3–4; source says Ab5–G5 within this bar",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 121,
+          "barCount": 1,
+          "symbol": "C5",
+          "voicingMidi": [
+            36,
+            43,
+            48
+          ],
+          "bassMidi": 36,
+          "role": "source refrain power-chord root; export cannot guarantee fifth-only quality",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 122,
+          "barCount": 1,
+          "symbol": "Bb5",
+          "voicingMidi": [
+            34,
+            41,
+            46
+          ],
+          "bassMidi": 34,
+          "role": "source refrain power-chord root; export cannot guarantee fifth-only quality",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 123,
+          "barCount": 1,
+          "symbol": "F5",
+          "voicingMidi": [
+            41,
+            48,
+            53
+          ],
+          "bassMidi": 41,
+          "role": "source refrain power-chord root; export cannot guarantee fifth-only quality",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 124,
+          "barCount": 1,
+          "symbol": "Ab5",
+          "voicingMidi": [
+            44,
+            51,
+            56
+          ],
+          "bassMidi": 44,
+          "role": "beats 1–2; source says Ab5–G5 within this bar",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 124,
+          "barCount": 1,
+          "start16th": 8,
+          "duration16ths": 8,
+          "symbol": "G5",
+          "voicingMidi": [
+            43,
+            50,
+            55
+          ],
+          "bassMidi": 43,
+          "role": "beats 3–4; source says Ab5–G5 within this bar",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 53,
+          "barCount": 1,
+          "symbol": "C5",
+          "voicingMidi": [
+            36,
+            43,
+            48
+          ],
+          "bassMidi": 36,
+          "role": "fast riff A low-C drive",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 54,
+          "barCount": 1,
+          "symbol": "G5",
+          "voicingMidi": [
+            43,
+            50,
+            55
+          ],
+          "bassMidi": 43,
+          "role": "riff A jump to G",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 55,
+          "barCount": 1,
+          "symbol": "Bb5",
+          "voicingMidi": [
+            34,
+            41,
+            46
+          ],
+          "bassMidi": 34,
+          "role": "riff A closing movement, beat 1",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 55,
+          "barCount": 1,
+          "start16th": 4,
+          "duration16ths": 4,
+          "symbol": "Ab5",
+          "voicingMidi": [
+            32,
+            39,
+            44
+          ],
+          "bassMidi": 32,
+          "role": "riff A closing movement, beat 2",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 55,
+          "barCount": 1,
+          "start16th": 8,
+          "duration16ths": 4,
+          "symbol": "G5",
+          "voicingMidi": [
+            31,
+            38,
+            43
+          ],
+          "bassMidi": 31,
+          "role": "riff A closing movement, beat 3",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 56,
+          "barCount": 1,
+          "symbol": "C5",
+          "voicingMidi": [
+            36,
+            43,
+            48
+          ],
+          "bassMidi": 36,
+          "role": "riff A returns to C",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 57,
+          "barCount": 1,
+          "symbol": "C5",
+          "voicingMidi": [
+            36,
+            43,
+            48
+          ],
+          "bassMidi": 36,
+          "role": "fast riff A low-C drive",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 58,
+          "barCount": 1,
+          "symbol": "G5",
+          "voicingMidi": [
+            43,
+            50,
+            55
+          ],
+          "bassMidi": 43,
+          "role": "riff A jump to G",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 59,
+          "barCount": 1,
+          "symbol": "Bb5",
+          "voicingMidi": [
+            34,
+            41,
+            46
+          ],
+          "bassMidi": 34,
+          "role": "riff A closing movement, beat 1",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 59,
+          "barCount": 1,
+          "start16th": 4,
+          "duration16ths": 4,
+          "symbol": "Ab5",
+          "voicingMidi": [
+            32,
+            39,
+            44
+          ],
+          "bassMidi": 32,
+          "role": "riff A closing movement, beat 2",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 59,
+          "barCount": 1,
+          "start16th": 8,
+          "duration16ths": 4,
+          "symbol": "G5",
+          "voicingMidi": [
+            31,
+            38,
+            43
+          ],
+          "bassMidi": 31,
+          "role": "riff A closing movement, beat 3",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 60,
+          "barCount": 1,
+          "symbol": "C5",
+          "voicingMidi": [
+            36,
+            43,
+            48
+          ],
+          "bassMidi": 36,
+          "role": "riff A returns to C",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 61,
+          "barCount": 1,
+          "symbol": "C5",
+          "voicingMidi": [
+            36,
+            43,
+            48
+          ],
+          "bassMidi": 36,
+          "role": "fast riff A low-C drive",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 62,
+          "barCount": 1,
+          "symbol": "G5",
+          "voicingMidi": [
+            43,
+            50,
+            55
+          ],
+          "bassMidi": 43,
+          "role": "riff A jump to G",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 63,
+          "barCount": 1,
+          "symbol": "Bb5",
+          "voicingMidi": [
+            34,
+            41,
+            46
+          ],
+          "bassMidi": 34,
+          "role": "riff A closing movement, beat 1",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 63,
+          "barCount": 1,
+          "start16th": 4,
+          "duration16ths": 4,
+          "symbol": "Ab5",
+          "voicingMidi": [
+            32,
+            39,
+            44
+          ],
+          "bassMidi": 32,
+          "role": "riff A closing movement, beat 2",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 63,
+          "barCount": 1,
+          "start16th": 8,
+          "duration16ths": 4,
+          "symbol": "G5",
+          "voicingMidi": [
+            31,
+            38,
+            43
+          ],
+          "bassMidi": 31,
+          "role": "riff A closing movement, beat 3",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 64,
+          "barCount": 1,
+          "symbol": "C5",
+          "voicingMidi": [
+            36,
+            43,
+            48
+          ],
+          "bassMidi": 36,
+          "role": "riff A returns to C",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 65,
+          "barCount": 1,
+          "symbol": "C5",
+          "voicingMidi": [
+            36,
+            43,
+            48
+          ],
+          "bassMidi": 36,
+          "role": "fast riff A low-C drive",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 66,
+          "barCount": 1,
+          "symbol": "G5",
+          "voicingMidi": [
+            43,
+            50,
+            55
+          ],
+          "bassMidi": 43,
+          "role": "riff A jump to G",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 67,
+          "barCount": 1,
+          "symbol": "Bb5",
+          "voicingMidi": [
+            34,
+            41,
+            46
+          ],
+          "bassMidi": 34,
+          "role": "riff A closing movement, beat 1",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 67,
+          "barCount": 1,
+          "start16th": 4,
+          "duration16ths": 4,
+          "symbol": "Ab5",
+          "voicingMidi": [
+            32,
+            39,
+            44
+          ],
+          "bassMidi": 32,
+          "role": "riff A closing movement, beat 2",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 67,
+          "barCount": 1,
+          "start16th": 8,
+          "duration16ths": 4,
+          "symbol": "G5",
+          "voicingMidi": [
+            31,
+            38,
+            43
+          ],
+          "bassMidi": 31,
+          "role": "riff A closing movement, beat 3",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 68,
+          "barCount": 1,
+          "symbol": "C5",
+          "voicingMidi": [
+            36,
+            43,
+            48
+          ],
+          "bassMidi": 36,
+          "role": "riff A returns to C",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 85,
+          "barCount": 1,
+          "symbol": "C5",
+          "voicingMidi": [
+            36,
+            43,
+            48
+          ],
+          "bassMidi": 36,
+          "role": "fast riff A low-C drive",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 86,
+          "barCount": 1,
+          "symbol": "G5",
+          "voicingMidi": [
+            43,
+            50,
+            55
+          ],
+          "bassMidi": 43,
+          "role": "riff A jump to G",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 87,
+          "barCount": 1,
+          "symbol": "Bb5",
+          "voicingMidi": [
+            34,
+            41,
+            46
+          ],
+          "bassMidi": 34,
+          "role": "riff A closing movement, beat 1",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 87,
+          "barCount": 1,
+          "start16th": 4,
+          "duration16ths": 4,
+          "symbol": "Ab5",
+          "voicingMidi": [
+            32,
+            39,
+            44
+          ],
+          "bassMidi": 32,
+          "role": "riff A closing movement, beat 2",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 87,
+          "barCount": 1,
+          "start16th": 8,
+          "duration16ths": 4,
+          "symbol": "G5",
+          "voicingMidi": [
+            31,
+            38,
+            43
+          ],
+          "bassMidi": 31,
+          "role": "riff A closing movement, beat 3",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 88,
+          "barCount": 1,
+          "symbol": "C5",
+          "voicingMidi": [
+            36,
+            43,
+            48
+          ],
+          "bassMidi": 36,
+          "role": "riff A returns to C",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 89,
+          "barCount": 1,
+          "symbol": "C5",
+          "voicingMidi": [
+            36,
+            43,
+            48
+          ],
+          "bassMidi": 36,
+          "role": "fast riff A low-C drive",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 90,
+          "barCount": 1,
+          "symbol": "G5",
+          "voicingMidi": [
+            43,
+            50,
+            55
+          ],
+          "bassMidi": 43,
+          "role": "riff A jump to G",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 91,
+          "barCount": 1,
+          "symbol": "Bb5",
+          "voicingMidi": [
+            34,
+            41,
+            46
+          ],
+          "bassMidi": 34,
+          "role": "riff A closing movement, beat 1",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 91,
+          "barCount": 1,
+          "start16th": 4,
+          "duration16ths": 4,
+          "symbol": "Ab5",
+          "voicingMidi": [
+            32,
+            39,
+            44
+          ],
+          "bassMidi": 32,
+          "role": "riff A closing movement, beat 2",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 91,
+          "barCount": 1,
+          "start16th": 8,
+          "duration16ths": 4,
+          "symbol": "G5",
+          "voicingMidi": [
+            31,
+            38,
+            43
+          ],
+          "bassMidi": 31,
+          "role": "riff A closing movement, beat 3",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 92,
+          "barCount": 1,
+          "symbol": "C5",
+          "voicingMidi": [
+            36,
+            43,
+            48
+          ],
+          "bassMidi": 36,
+          "role": "riff A returns to C",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 93,
+          "barCount": 1,
+          "symbol": "C5",
+          "voicingMidi": [
+            36,
+            43,
+            48
+          ],
+          "bassMidi": 36,
+          "role": "fast riff A low-C drive",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 94,
+          "barCount": 1,
+          "symbol": "G5",
+          "voicingMidi": [
+            43,
+            50,
+            55
+          ],
+          "bassMidi": 43,
+          "role": "riff A jump to G",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 95,
+          "barCount": 1,
+          "symbol": "Bb5",
+          "voicingMidi": [
+            34,
+            41,
+            46
+          ],
+          "bassMidi": 34,
+          "role": "riff A closing movement, beat 1",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 95,
+          "barCount": 1,
+          "start16th": 4,
+          "duration16ths": 4,
+          "symbol": "Ab5",
+          "voicingMidi": [
+            32,
+            39,
+            44
+          ],
+          "bassMidi": 32,
+          "role": "riff A closing movement, beat 2",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 95,
+          "barCount": 1,
+          "start16th": 8,
+          "duration16ths": 4,
+          "symbol": "G5",
+          "voicingMidi": [
+            31,
+            38,
+            43
+          ],
+          "bassMidi": 31,
+          "role": "riff A closing movement, beat 3",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 96,
+          "barCount": 1,
+          "symbol": "C5",
+          "voicingMidi": [
+            36,
+            43,
+            48
+          ],
+          "bassMidi": 36,
+          "role": "riff A returns to C",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 97,
+          "barCount": 1,
+          "symbol": "C5",
+          "voicingMidi": [
+            36,
+            43,
+            48
+          ],
+          "bassMidi": 36,
+          "role": "fast riff A low-C drive",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 98,
+          "barCount": 1,
+          "symbol": "G5",
+          "voicingMidi": [
+            43,
+            50,
+            55
+          ],
+          "bassMidi": 43,
+          "role": "riff A jump to G",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 99,
+          "barCount": 1,
+          "symbol": "Bb5",
+          "voicingMidi": [
+            34,
+            41,
+            46
+          ],
+          "bassMidi": 34,
+          "role": "riff A closing movement, beat 1",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 99,
+          "barCount": 1,
+          "start16th": 4,
+          "duration16ths": 4,
+          "symbol": "Ab5",
+          "voicingMidi": [
+            32,
+            39,
+            44
+          ],
+          "bassMidi": 32,
+          "role": "riff A closing movement, beat 2",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 99,
+          "barCount": 1,
+          "start16th": 8,
+          "duration16ths": 4,
+          "symbol": "G5",
+          "voicingMidi": [
+            31,
+            38,
+            43
+          ],
+          "bassMidi": 31,
+          "role": "riff A closing movement, beat 3",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 100,
+          "barCount": 1,
+          "symbol": "C5",
+          "voicingMidi": [
+            36,
+            43,
+            48
+          ],
+          "bassMidi": 36,
+          "role": "riff A returns to C",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 69,
+          "barCount": 1,
+          "symbol": "F5",
+          "voicingMidi": [
+            41,
+            48,
+            53
+          ],
+          "bassMidi": 41,
+          "role": "riff B rising start",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 70,
+          "barCount": 1,
+          "symbol": "G5",
+          "voicingMidi": [
+            43,
+            50,
+            55
+          ],
+          "bassMidi": 43,
+          "role": "riff B rising second bar",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 71,
+          "barCount": 1,
+          "symbol": "Ab5",
+          "voicingMidi": [
+            44,
+            51,
+            56
+          ],
+          "bassMidi": 44,
+          "role": "riff B rise",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 72,
+          "barCount": 1,
+          "symbol": "Eb5–D5–C5",
+          "voicingMidi": [
+            39,
+            46,
+            51
+          ],
+          "bassMidi": 39,
+          "role": "riff B falling answer",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 73,
+          "barCount": 1,
+          "symbol": "F5",
+          "voicingMidi": [
+            41,
+            48,
+            53
+          ],
+          "bassMidi": 41,
+          "role": "riff B repeat",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 74,
+          "barCount": 1,
+          "symbol": "G5",
+          "voicingMidi": [
+            43,
+            50,
+            55
+          ],
+          "bassMidi": 43,
+          "role": "riff B repeat",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 75,
+          "barCount": 1,
+          "symbol": "Ab5",
+          "voicingMidi": [
+            44,
+            51,
+            56
+          ],
+          "bassMidi": 44,
+          "role": "riff B repeat",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 76,
+          "barCount": 1,
+          "symbol": "Eb5–D5–C5",
+          "voicingMidi": [
+            39,
+            46,
+            51
+          ],
+          "bassMidi": 39,
+          "role": "riff B repeat",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 77,
+          "barCount": 1,
+          "symbol": "F5",
+          "voicingMidi": [
+            41,
+            48,
+            53
+          ],
+          "bassMidi": 41,
+          "role": "riff B repeat",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 78,
+          "barCount": 1,
+          "symbol": "G5",
+          "voicingMidi": [
+            43,
+            50,
+            55
+          ],
+          "bassMidi": 43,
+          "role": "riff B repeat",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 79,
+          "barCount": 1,
+          "symbol": "Ab5",
+          "voicingMidi": [
+            44,
+            51,
+            56
+          ],
+          "bassMidi": 44,
+          "role": "riff B repeat",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 80,
+          "barCount": 1,
+          "symbol": "Eb5–D5–C5",
+          "voicingMidi": [
+            39,
+            46,
+            51
+          ],
+          "bassMidi": 39,
+          "role": "riff B repeat",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 81,
+          "barCount": 1,
+          "symbol": "F5",
+          "voicingMidi": [
+            41,
+            48,
+            53
+          ],
+          "bassMidi": 41,
+          "role": "riff B repeat",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 82,
+          "barCount": 1,
+          "symbol": "G5",
+          "voicingMidi": [
+            43,
+            50,
+            55
+          ],
+          "bassMidi": 43,
+          "role": "riff B repeat",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 83,
+          "barCount": 1,
+          "symbol": "Ab5",
+          "voicingMidi": [
+            44,
+            51,
+            56
+          ],
+          "bassMidi": 44,
+          "role": "riff B repeat",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 84,
+          "barCount": 1,
+          "symbol": "Eb5–D5–C5",
+          "voicingMidi": [
+            39,
+            46,
+            51
+          ],
+          "bassMidi": 39,
+          "role": "riff B repeat",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 109,
+          "barCount": 8,
+          "symbol": "C5",
+          "voicingMidi": [
+            36,
+            43,
+            48
+          ],
+          "bassMidi": 36,
+          "role": "exact main-hook return inside Final Return",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 101,
+          "barCount": 1,
+          "start16th": 2,
+          "duration16ths": 14,
+          "symbol": "C5",
+          "voicingMidi": [
+            36,
+            43,
+            48
+          ],
+          "bassMidi": 36,
+          "role": "sustained power chord after two scored sixteenth chugs; G5-to-C5 slide remains a performance cue",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 102,
+          "barCount": 1,
+          "start16th": 2,
+          "duration16ths": 14,
+          "symbol": "Ab5",
+          "voicingMidi": [
+            44,
+            51,
+            56
+          ],
+          "bassMidi": 44,
+          "role": "sustained power chord after two scored sixteenth chugs; G5-to-C5 slide remains a performance cue",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 103,
+          "barCount": 1,
+          "start16th": 2,
+          "duration16ths": 14,
+          "symbol": "G5",
+          "voicingMidi": [
+            43,
+            50,
+            55
+          ],
+          "bassMidi": 43,
+          "role": "sustained power chord after two scored sixteenth chugs; G5-to-C5 slide remains a performance cue",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 104,
+          "barCount": 1,
+          "start16th": 2,
+          "duration16ths": 14,
+          "symbol": "C5",
+          "voicingMidi": [
+            36,
+            43,
+            48
+          ],
+          "bassMidi": 36,
+          "role": "sustained power chord after two scored sixteenth chugs; G5-to-C5 slide remains a performance cue",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 105,
+          "barCount": 1,
+          "start16th": 2,
+          "duration16ths": 14,
+          "symbol": "C5",
+          "voicingMidi": [
+            36,
+            43,
+            48
+          ],
+          "bassMidi": 36,
+          "role": "sustained power chord after two scored sixteenth chugs; G5-to-C5 slide remains a performance cue",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 106,
+          "barCount": 1,
+          "start16th": 2,
+          "duration16ths": 14,
+          "symbol": "Ab5",
+          "voicingMidi": [
+            44,
+            51,
+            56
+          ],
+          "bassMidi": 44,
+          "role": "sustained power chord after two scored sixteenth chugs; G5-to-C5 slide remains a performance cue",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 107,
+          "barCount": 1,
+          "start16th": 2,
+          "duration16ths": 14,
+          "symbol": "G5",
+          "voicingMidi": [
+            43,
+            50,
+            55
+          ],
+          "bassMidi": 43,
+          "role": "sustained power chord after two scored sixteenth chugs; G5-to-C5 slide remains a performance cue",
+          "sourceStatus": "draft_choice"
+        },
+        {
+          "firstBar": 108,
+          "barCount": 1,
+          "start16th": 2,
+          "duration16ths": 14,
+          "symbol": "C5",
+          "voicingMidi": [
+            36,
+            43,
+            48
+          ],
+          "bassMidi": 36,
+          "role": "sustained power chord after two scored sixteenth chugs; G5-to-C5 slide remains a performance cue",
+          "sourceStatus": "draft_choice"
+        }
+      ],
+      "roles": [
+        {
+          "name": "Drop C electric rhythm guitar",
+          "behavior": "Low-C punches; clipped F5–Eb5 hook slide; fast riff A/B; paired sixteenth chugs into long C5/Ab5/G5 chords; final low-C hold.",
+          "state": "composed"
+        },
+        {
+          "name": "Upper electric answer",
+          "behavior": "Main-hook bend approximation and G–Bb–C / Eb–D–C refrain answer; exact bend pitch target stays unresolved.",
+          "state": "composed"
+        },
+        {
+          "name": "Steel-string acoustic",
+          "behavior": "Four staggered string voices sound overlapping Cm, Cm(maj7), Fm/C and G7/B voicings for eight bars, then repeat the last two chords while the rhythm section enters.",
+          "state": "composed"
+        },
+        {
+          "name": "Bass",
+          "behavior": "Moves with hook roots, supports acoustic final four bars, and follows phrase accents rather than every fast kick.",
+          "state": "composed"
+        },
+        {
+          "name": "Drums",
+          "behavior": "Recurring two-bar kick/snare/drag/tom identity; alone for two bars; opens the two four-note sixteenth kick bursts with beat-2/4 snare anchors before guitar and bass join.",
+          "state": "composed"
+        },
+        {
+          "name": "Performance tone and recorded texture",
+          "behavior": "Marshall/JCM800 direction, pick crack, coarse mids, bass grit, room/cymbal character and exact guitar tone remain for YuE2/audio performance and human review.",
+          "state": "advisory"
+        },
+        {
+          "name": "Bends, slides, choke and expressive microtiming",
+          "behavior": "Pitch bends, continuous slides, cymbal choke, note decay, swing/human timing and precise articulation are not fully encoded by the native two-voice candidate.",
+          "state": "advisory"
+        },
+        {
+          "name": "Final arrangement mix and balances",
+          "behavior": "Instrument levels, panning, stereo width, automation and sample placement remain outside the symbolic score.",
+          "state": "deferred"
+        }
+      ],
+      "rehearsal": {
+        "format": "abcjs-composition-sketch",
+        "abc": "X:1\nT:Exposed Minor · full composition sketch\nM:4/4\nL:1/16\nQ:1/4=144\nK:C\nV:electric name=\"electric\"\nV:lead name=\"lead\"\nV:el_harmony name=\"el harmony\"\nV:bass name=\"bass\"\nV:ac_low name=\"ac low\"\nV:ac_mid name=\"ac mid\"\nV:ac_high name=\"ac high\"\nV:ac_inner name=\"ac inner\"\nV:drums name=\"drums\"\n[V:electric] [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4| [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4| [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4| [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4| [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4| [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4| [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4| [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| [C,,G,,C,]8 z8| [_B,,,F,,_B,,]8 z8| [F,,C,F,]8 z8| [_A,,_E,_A,]8 [G,,D,G,]8| [C,,G,,C,]8 z8| [_B,,,F,,_B,,]8 z8| [F,,C,F,]8 z8| [_A,,_E,_A,]8 [G,,D,G,]8| [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4| [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4| [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4| [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4| z16| z16| z16| z16| [C,,G,,C,] [C,,G,,C,] [C,,G,,C,] [C,,G,,C,] z4 [G,,D,G,] [G,,D,G,] [G,,D,G,] [G,,D,G,] z4| [C,,G,,C,] [C,,G,,C,] [C,,G,,C,] [C,,G,,C,] z4 [G,,D,G,] [G,,D,G,] [G,,D,G,] [G,,D,G,] z4| [C,,G,,C,] [C,,G,,C,] [C,,G,,C,] [C,,G,,C,] z4 [G,,D,G,] [G,,D,G,] [G,,D,G,] [G,,D,G,] z4| [C,,G,,C,] [C,,G,,C,] [C,,G,,C,] [C,,G,,C,] z4 [G,,D,G,] [G,,D,G,] [G,,D,G,] [G,,D,G,] z4| [Q:1/4=168] [C,,G,,C,]8 z8| [G,,D,G,]8 .[C,,G,,C,]4 z4| [_B,,,F,,_B,,]4 [_A,,,_E,,_A,,]4 [G,,,D,,G,,]4 z4| [C,,G,,C,]8 z8| [C,,G,,C,]8 z8| [G,,D,G,]8 .[C,,G,,C,]4 z4| [_B,,,F,,_B,,]4 [_A,,,_E,,_A,,]4 [G,,,D,,G,,]4 z4| [C,,G,,C,]8 z8| [C,,G,,C,]8 z8| [G,,D,G,]8 .[C,,G,,C,]4 z4| [_B,,,F,,_B,,]4 [_A,,,_E,,_A,,]4 [G,,,D,,G,,]4 z4| [C,,G,,C,]8 z8| [C,,G,,C,]8 z8| [G,,D,G,]8 .[C,,G,,C,]4 z4| [_B,,,F,,_B,,]4 [_A,,,_E,,_A,,]4 [G,,,D,,G,,]4 z4| [C,,G,,C,]8 z8| [F,,C,F,]8 [F,,C,F,]8| [G,,D,G,]8 [G,,D,G,]8| [_A,,_E,_A,]8 [_A,,_E,_A,]8| [_E,,_B,,_E,]8 [C,,G,,C,]8| [F,,C,F,]8 [F,,C,F,]8| [G,,D,G,]8 [G,,D,G,]8| [_A,,_E,_A,]8 [_A,,_E,_A,]8| [_E,,_B,,_E,]8 [C,,G,,C,]8| [F,,C,F,]8 [F,,C,F,]8| [G,,D,G,]8 [G,,D,G,]8| [_A,,_E,_A,]8 [_A,,_E,_A,]8| [_E,,_B,,_E,]8 [C,,G,,C,]8| [F,,C,F,]8 [F,,C,F,]8| [G,,D,G,]8 [G,,D,G,]8| [_A,,_E,_A,]8 [_A,,_E,_A,]8| [_E,,_B,,_E,]8 [C,,G,,C,]8| [C,,G,,C,]8 z8| [G,,D,G,]8 .[C,,G,,C,]4 z4| [_B,,,F,,_B,,]4 [_A,,,_E,,_A,,]4 [G,,,D,,G,,]4 z4| [C,,G,,C,]8 z8| [C,,G,,C,]8 z8| [G,,D,G,]8 .[C,,G,,C,]4 z4| [_B,,,F,,_B,,]4 [_A,,,_E,,_A,,]4 [G,,,D,,G,,]4 z4| [C,,G,,C,]8 z8| [C,,G,,C,]8 z8| [G,,D,G,]8 .[C,,G,,C,]4 z4| [_B,,,F,,_B,,]4 [_A,,,_E,,_A,,]4 [G,,,D,,G,,]4 z4| [C,,G,,C,]8 z8| [C,,G,,C,]8 z8| [G,,D,G,]8 .[C,,G,,C,]4 z4| [_B,,,F,,_B,,]4 [_A,,,_E,,_A,,]4 [G,,,D,,G,,]4 z4| [C,,G,,C,]8 z8| [Q:1/4=108] C,, C,, [C,,G,,C,]14| _A,, _A,, [_A,,_E,_A,]14| G,, G,, [G,,D,G,]14| C,, C,, [C,,G,,C,]14| C,, C,, [C,,G,,C,]14| _A,, _A,, [_A,,_E,_A,]14| G,, G,, [G,,D,G,]14| C,, C,, [C,,G,,C,]14| [Q:1/4=144] [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4| [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4| [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4| [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4| [C,,G,,C,]8 z8| [_B,,,F,,_B,,]8 z8| [F,,C,F,]8 z8| [_A,,_E,_A,]8 [G,,D,G,]8| [C,,G,,C,]8 z8| [_B,,,F,,_B,,]8 z8| [F,,C,F,]8 z8| [_A,,_E,_A,]8 [G,,D,G,]8| [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4| [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z4 [C,,G,,C,]4- .[C,,G,,C,]8|]\n[V:lead] z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| G4 _B4 c8| c16| _e4 d4 c8| c16| G4 _B4 c8| c16| _e4 d4 c8| c16| z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| z16| z16| z16| G8 _A8| z16| z16| z16| z16| [Q:1/4=168] C,,2 z4 z2 G,,2 z4 z2| G,2 z8 z4 z2| _B,2 z4 z2 _A,2 z2 G,2 z2| C,,2 z8 z4 z2| C,,2 z4 z2 G,,2 z4 z2| G,2 z8 z4 z2| _B,2 z4 z2 _A,2 z2 G,2 z2| C,,2 z8 z4 z2| C,,2 z4 z2 G,,2 z4 z2| G,2 z8 z4 z2| _B,2 z4 z2 _A,2 z2 G,2 z2| C,,2 z8 z4 z2| C,,2 z4 z2 G,,2 z4 z2| G,2 z8 z4 z2| _B,2 z4 z2 _A,2 z2 G,2 z2| C,,2 z8 z4 z2| F,2 z8 z4 z2| G,2 z8 z4 z2| _A,2 z4 z2 _E2 z4 z2| _E2 z2 D2 z2 C2 z4 z2| F,2 z8 z4 z2| G,2 z8 z4 z2| _A,2 z4 z2 _E2 z4 z2| _E2 z2 D2 z2 C2 z4 z2| F,2 z8 z4 z2| G,2 z8 z4 z2| _A,2 z4 z2 _E2 z4 z2| _E2 z2 D2 z2 C2 z4 z2| F,2 z8 z4 z2| G,2 z8 z4 z2| _A,2 z4 z2 _E2 z4 z2| _E2 z2 D2 z2 C2 z4 z2| C,,2 z4 z2 G,,2 z4 z2| G,2 z8 z4 z2| _B,2 z4 z2 _A,2 z2 G,2 z2| C,,2 z8 z4 z2| C,,2 z4 z2 G,,2 z4 z2| G,2 z8 z4 z2| _B,2 z4 z2 _A,2 z2 G,2 z2| C,,2 z8 z4 z2| C,,2 z4 z2 G,,2 z4 z2| G,2 z8 z4 z2| _B,2 z4 z2 _A,2 z2 G,2 z2| C,,2 z8 z4 z2| C,,2 z4 z2 G,,2 z4 z2| G,2 z8 z4 z2| _B,2 z4 z2 _A,2 z2 G,2 z2| C,,2 z8 z4 z2| [Q:1/4=108] z2 C,4 z8 z2| z2 _A,4 z8 z2| z2 G,4 z8 z2| z2 C,4 z8 z2| z2 C,4 z8 z2| z2 _A,4 z8 z2| z2 G,4 z8 z2| z2 C,4 z8 z2| [Q:1/4=144] z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| G4 _B4 c8| c16| _e4 d4 c8| c16| G4 _B4 c8| c16| _e4 d4 c8| c16| z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| z16|]\n[V:el_harmony] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| [Q:1/4=168] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| C8 z8| D8 z8| _E8 z8| G8 z8| _B8 z8| G8 z8| _E8 z8| C8 z8| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| [Q:1/4=108] z16| z16| z16| z16| z16| z16| z16| z16| [Q:1/4=144] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:bass] C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,4 C,,2 z2 F,,4 ._E,,4| [C,,G,,]4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| z16| z16| z16| z16| z16| z16| z16| z16| C,8 z8| C,8 z8| B,,8 z8| B,,8 z8| C,,8 C,,8| _B,,,8 _B,,,8| F,,8 F,,8| _A,,8 G,,8| C,,8 C,,8| _B,,,8 _B,,,8| F,,8 F,,8| _A,,8 G,,8| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| z16| z16| z16| z16| C,, C,, C,, C,, z4 G,, G,, G,, G,, z4| C,, C,, C,, C,, z4 G,, G,, G,, G,, z4| C,, C,, C,, C,, z4 G,, G,, G,, G,, z4| C,, C,, C,, C,, z4 G,, G,, G,, G,, z4| [Q:1/4=168] C,,4 z4 C,,4 z4| G,,4 z4 G,,4 z4| _B,,,4 _A,,,4 G,,,4 z4| C,,4 z4 C,,4 z4| C,,4 z4 C,,4 z4| G,,4 z4 G,,4 z4| _B,,,4 _A,,,4 G,,,4 z4| C,,4 z4 C,,4 z4| C,,4 z4 C,,4 z4| G,,4 z4 G,,4 z4| _B,,,4 _A,,,4 G,,,4 z4| C,,4 z4 C,,4 z4| C,,4 z4 C,,4 z4| G,,4 z4 G,,4 z4| _B,,,4 _A,,,4 G,,,4 z4| C,,4 z4 C,,4 z4| F,,8 F,,8| G,,8 G,,8| _A,,8 _A,,8| _E,,8 C,,8| F,,8 F,,8| G,,8 G,,8| _A,,8 _A,,8| _E,,8 C,,8| F,,8 F,,8| G,,8 G,,8| _A,,8 _A,,8| _E,,8 C,,8| F,,8 F,,8| G,,8 G,,8| _A,,8 _A,,8| _E,,8 C,,8| C,,4 z4 C,,4 z4| G,,4 z4 G,,4 z4| _B,,,4 _A,,,4 G,,,4 z4| C,,4 z4 C,,4 z4| C,,4 z4 C,,4 z4| G,,4 z4 G,,4 z4| _B,,,4 _A,,,4 G,,,4 z4| C,,4 z4 C,,4 z4| C,,4 z4 C,,4 z4| G,,4 z4 G,,4 z4| _B,,,4 _A,,,4 G,,,4 z4| C,,4 z4 C,,4 z4| C,,4 z4 C,,4 z4| G,,4 z4 G,,4 z4| _B,,,4 _A,,,4 G,,,4 z4| C,,4 z4 C,,4 z4| [Q:1/4=108] C,, C,, C,,14| _A,, _A,, _A,,14| G,, G,, G,,14| C,, C,, C,,14| C,, C,, C,,14| _A,, _A,, _A,,14| G,, G,, G,,14| C,, C,, C,,14| [Q:1/4=144] C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,8 C,,8| _B,,,8 _B,,,8| F,,8 F,,8| _A,,8 G,,8| C,,8 C,,8| _B,,,8 _B,,,8| F,,8 F,,8| _A,,8 G,,8| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| z4 C,,4- .C,,8|]\n[V:ac_low] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| C,8 z8| C,8 z8| C,8 z8| C,8 z8| C,8 z8| C,8 z8| B,,8 z8| B,,8 z8| C,8 z8| C,8 z8| B,,8 z8| B,,8 z8| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| [Q:1/4=168] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| [Q:1/4=108] z16| z16| z16| z16| z16| z16| z16| z16| [Q:1/4=144] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:ac_mid] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z4 G,8 z4| z4 G,8 z4| z4 G,8 z4| z4 G,8 z4| z4 F,8 z4| z4 F,8 z4| z4 D,8 z4| z4 D,8 z4| z4 F,8 z4| z4 F,8 z4| z4 D,8 z4| z4 D,8 z4| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| [Q:1/4=168] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| [Q:1/4=108] z16| z16| z16| z16| z16| z16| z16| z16| [Q:1/4=144] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:ac_high] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z8 C8| z8 G8| z8 B,8| z8 G8| z8 C8| z8 _A8| z8 G,8| z8 D8| z8 C8| z8 _A8| z8 G,8| z8 D8| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| [Q:1/4=168] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| [Q:1/4=108] z16| z16| z16| z16| z16| z16| z16| z16| [Q:1/4=144] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:ac_inner] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z8 z4 _E4| z8 z4 c4| z8 z4 _E4| z8 z4 B4| z8 z4 F4| z8 z4 c4| z8 z4 B,4| z8 z4 F4| z8 z4 F4| z8 z4 c4| z8 z4 B,4| z8 z4 F4| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| [Q:1/4=168] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| [Q:1/4=108] z16| z16| z16| z16| z16| z16| z16| z16| [Q:1/4=144] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:drums] z16| z16| C,, z8 z4 z2 z| z8 z4 D,, z2 z| [C,,^F,,] z [C,,^F,,] z [D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z D,, D,, z2 [A,,C,,] z ^F,, z4 z| [C,,^F,,] z [C,,^F,,] z [D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z D,, D,, z2 [A,,C,,] z ^F,, z4 z| [C,,^F,,] z [C,,^F,,] z [D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z D,, D,, z2 [A,,C,,] z ^F,, z4 z| [C,,^F,,] z [C,,^F,,] z [D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z D,, D,, z2 [A,,C,,] z ^F,, z4 z| [C,,^F,,] z [C,,^F,,] z [D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z D,, D,, z2 [A,,C,,] z ^F,, z4 z| [C,,^F,,] z [C,,^F,,] z [D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z D,, D,, z2 [A,,C,,] z ^F,, z4 z| z16| z16| z16| z16| z16| z16| z16| z16| z4 A,, z4 z2 z D,, z2 z| z4 A,, z4 z2 z D,, z2 z| z4 A,, z4 z2 z D,, z2 z| z4 A,, z4 z2 z D,, z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,^F,,] z [C,,^F,,] z [D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z D,, D,, z2 [A,,C,,] z ^F,, z4 z| [C,,^F,,] z [C,,^F,,] z [D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z D,, D,, z2 [A,,C,,] z ^F,, z4 z| [C,,^F,,] z [C,,^F,,] z [D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z D,, D,, z2 [A,,C,,] z ^F,, z4 z| [C,,^F,,] z [C,,^F,,] z [D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z D,, D,, z2 [A,,C,,] z ^F,, z4 z| [C,,^F,,] z [C,,^F,,] z [D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z D,, D,, z2 [A,,C,,] z ^F,, z4 z| [C,,^F,,] C,, [C,,^F,,] C,, D,, z ^F,, z [C,,^F,,] C,, [C,,^F,,] C,, D,, z ^F,, z| [C,,^F,,] C,, [C,,^F,,] C,, D,, z ^F,, z [C,,^F,,] C,, [C,,^F,,] C,, D,, z ^F,, z| [C,,^F,,] C,, [C,,^F,,] C,, D,, z ^F,, z [C,,^F,,] C,, [C,,^F,,] C,, D,, z ^F,, z| [C,,^F,,] C,, [C,,^F,,] C,, D,, z ^F,, z [C,,^F,,] C,, [C,,^F,,] C,, D,, z ^F,, z| [C,,^F,,] C,, [C,,^F,,] C,, D,, z ^F,, z [C,,^F,,] C,, [C,,^F,,] C,, D,, z ^F,, z| [C,,^F,,] C,, [C,,^F,,] C,, D,, z ^F,, z [C,,^F,,] C,, [C,,^F,,] C,, D,, z ^F,, z| [Q:1/4=168] [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [Q:1/4=108] [C,,^F,,] C,, ^F,, z D,, z ^F,, z [C,,^F,,] C,, ^F,, z D,, z ^F,, z| [C,,^F,,] C,, ^F,, z D,, z ^F,, z [C,,^F,,] C,, ^F,, z D,, z ^F,, z| [C,,^F,,] C,, ^F,, z D,, z ^F,, z [C,,^F,,] C,, ^F,, z D,, z ^F,, z| [C,,^F,,] C,, ^F,, z D,, z ^F,, z [C,,^F,,] C,, ^F,, z D,, z ^F,, z| [C,,^F,,] C,, ^F,, z D,, z ^F,, z [C,,^F,,] C,, ^F,, z D,, z ^F,, z| [C,,^F,,] C,, ^F,, z D,, z ^F,, z [C,,^F,,] C,, ^F,, z D,, z ^F,, z| [C,,^F,,] C,, ^F,, z D,, z ^F,, z [C,,^F,,] C,, ^F,, z D,, z ^F,, z| [C,,^F,,] C,, ^F,, z D,, z ^F,, z [C,,^F,,] C,, ^F,, z D,, z ^F,, z| [Q:1/4=144] [C,,^F,,] z [C,,^F,,] z [D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z D,, D,, z2 [A,,C,,] z ^F,, z4 z| [C,,^F,,] z [C,,^F,,] z [D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z D,, D,, z2 [A,,C,,] z ^F,, z4 z| [C,,^F,,] z [C,,^F,,] z [D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z D,, D,, z2 [A,,C,,] z ^F,, z4 z| [C,,^F,,] z [C,,^F,,] z [D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z D,, D,, z2 [A,,C,,] z ^F,, z4 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| z16| z16| z16| z4 .^C,12|]\n",
+        "sha256": "1bcfaba411b1d561e85752ad0cf0e7b776bba075d498595c9ee6b8831dcf75c9",
+        "sectionTunes": [
+          {
+            "sectionInstanceId": "98e1f328-ebd7-4caa-bf9d-2ec587d9232b",
+            "abc": "X:1\nT:Exposed Minor · Opening\nM:4/4\nL:1/16\nQ:1/4=144\nK:C\nV:electric name=\"electric\"\nV:lead name=\"lead\"\nV:el_harmony name=\"el harmony\"\nV:bass name=\"bass\"\nV:ac_low name=\"ac low\"\nV:ac_mid name=\"ac mid\"\nV:ac_high name=\"ac high\"\nV:ac_inner name=\"ac inner\"\nV:drums name=\"drums\"\n[V:electric] [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4| [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4|]\n[V:lead] z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8|]\n[V:el_harmony] z16| z16| z16| z16|]\n[V:bass] C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,4 C,,2 z2 F,,4 ._E,,4| [C,,G,,]4 G,,4 C,,4 z4|]\n[V:ac_low] z16| z16| z16| z16|]\n[V:ac_mid] z16| z16| z16| z16|]\n[V:ac_high] z16| z16| z16| z16|]\n[V:ac_inner] z16| z16| z16| z16|]\n[V:drums] z16| z16| C,, z8 z4 z2 z| z8 z4 D,, z2 z|]\n",
+            "sha256": "1fa8da36f47e00970c5caf84f941587f76ab239a06a396e62a56ffd55b9a0f1d"
+          },
+          {
+            "sectionInstanceId": "bc6cc50b-ea62-497a-878b-73ec1f9a60fb",
+            "abc": "X:1\nT:Exposed Minor · Main Hook\nM:4/4\nL:1/16\nQ:1/4=144\nK:C\nV:electric name=\"electric\"\nV:lead name=\"lead\"\nV:el_harmony name=\"el harmony\"\nV:bass name=\"bass\"\nV:ac_low name=\"ac low\"\nV:ac_mid name=\"ac mid\"\nV:ac_high name=\"ac high\"\nV:ac_inner name=\"ac inner\"\nV:drums name=\"drums\"\n[V:electric] [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4| [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4| [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4| [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4| [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4| [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4|]\n[V:lead] z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8|]\n[V:el_harmony] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:bass] C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4|]\n[V:ac_low] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:ac_mid] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:ac_high] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:ac_inner] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:drums] [C,,^F,,] z [C,,^F,,] z [D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z D,, D,, z2 [A,,C,,] z ^F,, z4 z| [C,,^F,,] z [C,,^F,,] z [D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z D,, D,, z2 [A,,C,,] z ^F,, z4 z| [C,,^F,,] z [C,,^F,,] z [D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z D,, D,, z2 [A,,C,,] z ^F,, z4 z| [C,,^F,,] z [C,,^F,,] z [D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z D,, D,, z2 [A,,C,,] z ^F,, z4 z| [C,,^F,,] z [C,,^F,,] z [D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z D,, D,, z2 [A,,C,,] z ^F,, z4 z| [C,,^F,,] z [C,,^F,,] z [D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z D,, D,, z2 [A,,C,,] z ^F,, z4 z|]\n",
+            "sha256": "ab60dfb41f188df86bd1d8718ce7a062d359701c1de25b098b420d9cf07c3826"
+          },
+          {
+            "sectionInstanceId": "2a7f9fad-c3db-41ad-8781-6b9c78bc5e29",
+            "abc": "X:1\nT:Exposed Minor · Picked Passage\nM:4/4\nL:1/16\nQ:1/4=144\nK:C\nV:electric name=\"electric\"\nV:lead name=\"lead\"\nV:el_harmony name=\"el harmony\"\nV:bass name=\"bass\"\nV:ac_low name=\"ac low\"\nV:ac_mid name=\"ac mid\"\nV:ac_high name=\"ac high\"\nV:ac_inner name=\"ac inner\"\nV:drums name=\"drums\"\n[V:electric] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:lead] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:el_harmony] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:bass] z16| z16| z16| z16| z16| z16| z16| z16| C,8 z8| C,8 z8| B,,8 z8| B,,8 z8|]\n[V:ac_low] C,8 z8| C,8 z8| C,8 z8| C,8 z8| C,8 z8| C,8 z8| B,,8 z8| B,,8 z8| C,8 z8| C,8 z8| B,,8 z8| B,,8 z8|]\n[V:ac_mid] z4 G,8 z4| z4 G,8 z4| z4 G,8 z4| z4 G,8 z4| z4 F,8 z4| z4 F,8 z4| z4 D,8 z4| z4 D,8 z4| z4 F,8 z4| z4 F,8 z4| z4 D,8 z4| z4 D,8 z4|]\n[V:ac_high] z8 C8| z8 G8| z8 B,8| z8 G8| z8 C8| z8 _A8| z8 G,8| z8 D8| z8 C8| z8 _A8| z8 G,8| z8 D8|]\n[V:ac_inner] z8 z4 _E4| z8 z4 c4| z8 z4 _E4| z8 z4 B4| z8 z4 F4| z8 z4 c4| z8 z4 B,4| z8 z4 F4| z8 z4 F4| z8 z4 c4| z8 z4 B,4| z8 z4 F4|]\n[V:drums] z16| z16| z16| z16| z16| z16| z16| z16| z4 A,, z4 z2 z D,, z2 z| z4 A,, z4 z2 z D,, z2 z| z4 A,, z4 z2 z D,, z2 z| z4 A,, z4 z2 z D,, z2 z|]\n",
+            "sha256": "71be735c84e4c8d06a6a7ed7e7fd1e122402d1e4dda1467b19bfec403b86f0ac"
+          },
+          {
+            "sectionInstanceId": "795cf777-97fa-42f7-bee6-95e7687a2327",
+            "abc": "X:1\nT:Exposed Minor · Instrumental Refrain\nM:4/4\nL:1/16\nQ:1/4=144\nK:C\nV:electric name=\"electric\"\nV:lead name=\"lead\"\nV:el_harmony name=\"el harmony\"\nV:bass name=\"bass\"\nV:ac_low name=\"ac low\"\nV:ac_mid name=\"ac mid\"\nV:ac_high name=\"ac high\"\nV:ac_inner name=\"ac inner\"\nV:drums name=\"drums\"\n[V:electric] [C,,G,,C,]8 z8| [_B,,,F,,_B,,]8 z8| [F,,C,F,]8 z8| [_A,,_E,_A,]8 [G,,D,G,]8| [C,,G,,C,]8 z8| [_B,,,F,,_B,,]8 z8| [F,,C,F,]8 z8| [_A,,_E,_A,]8 [G,,D,G,]8|]\n[V:lead] G4 _B4 c8| c16| _e4 d4 c8| c16| G4 _B4 c8| c16| _e4 d4 c8| c16|]\n[V:el_harmony] z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:bass] C,,8 C,,8| _B,,,8 _B,,,8| F,,8 F,,8| _A,,8 G,,8| C,,8 C,,8| _B,,,8 _B,,,8| F,,8 F,,8| _A,,8 G,,8|]\n[V:ac_low] z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:ac_mid] z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:ac_high] z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:ac_inner] z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:drums] [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z|]\n",
+            "sha256": "92e359e9a6319d3df8195c776459629dc1d138320da36cb4440d59aa74652dfc"
+          },
+          {
+            "sectionInstanceId": "90eae44e-18d8-4e90-8d4d-99e906373395",
+            "abc": "X:1\nT:Exposed Minor · Main Hook Returns\nM:4/4\nL:1/16\nQ:1/4=144\nK:C\nV:electric name=\"electric\"\nV:lead name=\"lead\"\nV:el_harmony name=\"el harmony\"\nV:bass name=\"bass\"\nV:ac_low name=\"ac low\"\nV:ac_mid name=\"ac mid\"\nV:ac_high name=\"ac high\"\nV:ac_inner name=\"ac inner\"\nV:drums name=\"drums\"\n[V:electric] [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4| [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4| [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4| [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4|]\n[V:lead] z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8|]\n[V:el_harmony] z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:bass] C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4|]\n[V:ac_low] z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:ac_mid] z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:ac_high] z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:ac_inner] z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:drums] [C,,^F,,] z [C,,^F,,] z [D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z D,, D,, z2 [A,,C,,] z ^F,, z4 z| [C,,^F,,] z [C,,^F,,] z [D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z D,, D,, z2 [A,,C,,] z ^F,, z4 z| [C,,^F,,] z [C,,^F,,] z [D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z D,, D,, z2 [A,,C,,] z ^F,, z4 z| [C,,^F,,] z [C,,^F,,] z [D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z D,, D,, z2 [A,,C,,] z ^F,, z4 z|]\n",
+            "sha256": "ddeaa2947819c5f290bd1ff65c021f3e13edb2ce8d34cf3a53f5f5a80b96291c"
+          },
+          {
+            "sectionInstanceId": "46e0b045-0375-458e-9695-058e61035815",
+            "abc": "X:1\nT:Exposed Minor · Drums Alone\nM:4/4\nL:1/16\nQ:1/4=144\nK:C\nV:electric name=\"electric\"\nV:lead name=\"lead\"\nV:el_harmony name=\"el harmony\"\nV:bass name=\"bass\"\nV:ac_low name=\"ac low\"\nV:ac_mid name=\"ac mid\"\nV:ac_high name=\"ac high\"\nV:ac_inner name=\"ac inner\"\nV:drums name=\"drums\"\n[V:electric] z16| z16|]\n[V:lead] z16| z16|]\n[V:el_harmony] z16| z16|]\n[V:bass] z16| z16|]\n[V:ac_low] z16| z16|]\n[V:ac_mid] z16| z16|]\n[V:ac_high] z16| z16|]\n[V:ac_inner] z16| z16|]\n[V:drums] [C,,^F,,] z [C,,^F,,] z [D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z D,, D,, z2 [A,,C,,] z ^F,, z4 z|]\n",
+            "sha256": "b0f0a72a6b02d144c34c08ff8a23a5ddb110e0dc4adcb935f38b46e1adfdd332"
+          },
+          {
+            "sectionInstanceId": "edd731b2-4e3f-4245-b83a-f9c24b4e593a",
+            "abc": "X:1\nT:Exposed Minor · The Rhythm Catches\nM:4/4\nL:1/16\nQ:1/4=144\nK:C\nV:electric name=\"electric\"\nV:lead name=\"lead\"\nV:el_harmony name=\"el harmony\"\nV:bass name=\"bass\"\nV:ac_low name=\"ac low\"\nV:ac_mid name=\"ac mid\"\nV:ac_high name=\"ac high\"\nV:ac_inner name=\"ac inner\"\nV:drums name=\"drums\"\n[V:electric] z16| z16| [C,,G,,C,] [C,,G,,C,] [C,,G,,C,] [C,,G,,C,] z4 [G,,D,G,] [G,,D,G,] [G,,D,G,] [G,,D,G,] z4| [C,,G,,C,] [C,,G,,C,] [C,,G,,C,] [C,,G,,C,] z4 [G,,D,G,] [G,,D,G,] [G,,D,G,] [G,,D,G,] z4| [C,,G,,C,] [C,,G,,C,] [C,,G,,C,] [C,,G,,C,] z4 [G,,D,G,] [G,,D,G,] [G,,D,G,] [G,,D,G,] z4| [C,,G,,C,] [C,,G,,C,] [C,,G,,C,] [C,,G,,C,] z4 [G,,D,G,] [G,,D,G,] [G,,D,G,] [G,,D,G,] z4|]\n[V:lead] z16| G8 _A8| z16| z16| z16| z16|]\n[V:el_harmony] z16| z16| z16| z16| z16| z16|]\n[V:bass] z16| z16| C,, C,, C,, C,, z4 G,, G,, G,, G,, z4| C,, C,, C,, C,, z4 G,, G,, G,, G,, z4| C,, C,, C,, C,, z4 G,, G,, G,, G,, z4| C,, C,, C,, C,, z4 G,, G,, G,, G,, z4|]\n[V:ac_low] z16| z16| z16| z16| z16| z16|]\n[V:ac_mid] z16| z16| z16| z16| z16| z16|]\n[V:ac_high] z16| z16| z16| z16| z16| z16|]\n[V:ac_inner] z16| z16| z16| z16| z16| z16|]\n[V:drums] [C,,^F,,] C,, [C,,^F,,] C,, D,, z ^F,, z [C,,^F,,] C,, [C,,^F,,] C,, D,, z ^F,, z| [C,,^F,,] C,, [C,,^F,,] C,, D,, z ^F,, z [C,,^F,,] C,, [C,,^F,,] C,, D,, z ^F,, z| [C,,^F,,] C,, [C,,^F,,] C,, D,, z ^F,, z [C,,^F,,] C,, [C,,^F,,] C,, D,, z ^F,, z| [C,,^F,,] C,, [C,,^F,,] C,, D,, z ^F,, z [C,,^F,,] C,, [C,,^F,,] C,, D,, z ^F,, z| [C,,^F,,] C,, [C,,^F,,] C,, D,, z ^F,, z [C,,^F,,] C,, [C,,^F,,] C,, D,, z ^F,, z| [C,,^F,,] C,, [C,,^F,,] C,, D,, z ^F,, z [C,,^F,,] C,, [C,,^F,,] C,, D,, z ^F,, z|]\n",
+            "sha256": "76571d78b7f205d53ff2d7ba6c00a21e51bdd4b750c8a79c1b00b5ab9ad30311"
+          },
+          {
+            "sectionInstanceId": "9d94689f-7012-4464-9272-c3e94c154c62",
+            "abc": "X:1\nT:Exposed Minor · Fast Movement\nM:4/4\nL:1/16\nQ:1/4=168\nK:C\nV:electric name=\"electric\"\nV:lead name=\"lead\"\nV:el_harmony name=\"el harmony\"\nV:bass name=\"bass\"\nV:ac_low name=\"ac low\"\nV:ac_mid name=\"ac mid\"\nV:ac_high name=\"ac high\"\nV:ac_inner name=\"ac inner\"\nV:drums name=\"drums\"\n[V:electric] [Q:1/4=168] [C,,G,,C,]8 z8| [G,,D,G,]8 .[C,,G,,C,]4 z4| [_B,,,F,,_B,,]4 [_A,,,_E,,_A,,]4 [G,,,D,,G,,]4 z4| [C,,G,,C,]8 z8| [C,,G,,C,]8 z8| [G,,D,G,]8 .[C,,G,,C,]4 z4| [_B,,,F,,_B,,]4 [_A,,,_E,,_A,,]4 [G,,,D,,G,,]4 z4| [C,,G,,C,]8 z8| [C,,G,,C,]8 z8| [G,,D,G,]8 .[C,,G,,C,]4 z4| [_B,,,F,,_B,,]4 [_A,,,_E,,_A,,]4 [G,,,D,,G,,]4 z4| [C,,G,,C,]8 z8| [C,,G,,C,]8 z8| [G,,D,G,]8 .[C,,G,,C,]4 z4| [_B,,,F,,_B,,]4 [_A,,,_E,,_A,,]4 [G,,,D,,G,,]4 z4| [C,,G,,C,]8 z8| [F,,C,F,]8 [F,,C,F,]8| [G,,D,G,]8 [G,,D,G,]8| [_A,,_E,_A,]8 [_A,,_E,_A,]8| [_E,,_B,,_E,]8 [C,,G,,C,]8| [F,,C,F,]8 [F,,C,F,]8| [G,,D,G,]8 [G,,D,G,]8| [_A,,_E,_A,]8 [_A,,_E,_A,]8| [_E,,_B,,_E,]8 [C,,G,,C,]8| [F,,C,F,]8 [F,,C,F,]8| [G,,D,G,]8 [G,,D,G,]8| [_A,,_E,_A,]8 [_A,,_E,_A,]8| [_E,,_B,,_E,]8 [C,,G,,C,]8| [F,,C,F,]8 [F,,C,F,]8| [G,,D,G,]8 [G,,D,G,]8| [_A,,_E,_A,]8 [_A,,_E,_A,]8| [_E,,_B,,_E,]8 [C,,G,,C,]8| [C,,G,,C,]8 z8| [G,,D,G,]8 .[C,,G,,C,]4 z4| [_B,,,F,,_B,,]4 [_A,,,_E,,_A,,]4 [G,,,D,,G,,]4 z4| [C,,G,,C,]8 z8| [C,,G,,C,]8 z8| [G,,D,G,]8 .[C,,G,,C,]4 z4| [_B,,,F,,_B,,]4 [_A,,,_E,,_A,,]4 [G,,,D,,G,,]4 z4| [C,,G,,C,]8 z8| [C,,G,,C,]8 z8| [G,,D,G,]8 .[C,,G,,C,]4 z4| [_B,,,F,,_B,,]4 [_A,,,_E,,_A,,]4 [G,,,D,,G,,]4 z4| [C,,G,,C,]8 z8| [C,,G,,C,]8 z8| [G,,D,G,]8 .[C,,G,,C,]4 z4| [_B,,,F,,_B,,]4 [_A,,,_E,,_A,,]4 [G,,,D,,G,,]4 z4| [C,,G,,C,]8 z8|]\n[V:lead] [Q:1/4=168] C,,2 z4 z2 G,,2 z4 z2| G,2 z8 z4 z2| _B,2 z4 z2 _A,2 z2 G,2 z2| C,,2 z8 z4 z2| C,,2 z4 z2 G,,2 z4 z2| G,2 z8 z4 z2| _B,2 z4 z2 _A,2 z2 G,2 z2| C,,2 z8 z4 z2| C,,2 z4 z2 G,,2 z4 z2| G,2 z8 z4 z2| _B,2 z4 z2 _A,2 z2 G,2 z2| C,,2 z8 z4 z2| C,,2 z4 z2 G,,2 z4 z2| G,2 z8 z4 z2| _B,2 z4 z2 _A,2 z2 G,2 z2| C,,2 z8 z4 z2| F,2 z8 z4 z2| G,2 z8 z4 z2| _A,2 z4 z2 _E2 z4 z2| _E2 z2 D2 z2 C2 z4 z2| F,2 z8 z4 z2| G,2 z8 z4 z2| _A,2 z4 z2 _E2 z4 z2| _E2 z2 D2 z2 C2 z4 z2| F,2 z8 z4 z2| G,2 z8 z4 z2| _A,2 z4 z2 _E2 z4 z2| _E2 z2 D2 z2 C2 z4 z2| F,2 z8 z4 z2| G,2 z8 z4 z2| _A,2 z4 z2 _E2 z4 z2| _E2 z2 D2 z2 C2 z4 z2| C,,2 z4 z2 G,,2 z4 z2| G,2 z8 z4 z2| _B,2 z4 z2 _A,2 z2 G,2 z2| C,,2 z8 z4 z2| C,,2 z4 z2 G,,2 z4 z2| G,2 z8 z4 z2| _B,2 z4 z2 _A,2 z2 G,2 z2| C,,2 z8 z4 z2| C,,2 z4 z2 G,,2 z4 z2| G,2 z8 z4 z2| _B,2 z4 z2 _A,2 z2 G,2 z2| C,,2 z8 z4 z2| C,,2 z4 z2 G,,2 z4 z2| G,2 z8 z4 z2| _B,2 z4 z2 _A,2 z2 G,2 z2| C,,2 z8 z4 z2|]\n[V:el_harmony] [Q:1/4=168] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| C8 z8| D8 z8| _E8 z8| G8 z8| _B8 z8| G8 z8| _E8 z8| C8 z8| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:bass] [Q:1/4=168] C,,4 z4 C,,4 z4| G,,4 z4 G,,4 z4| _B,,,4 _A,,,4 G,,,4 z4| C,,4 z4 C,,4 z4| C,,4 z4 C,,4 z4| G,,4 z4 G,,4 z4| _B,,,4 _A,,,4 G,,,4 z4| C,,4 z4 C,,4 z4| C,,4 z4 C,,4 z4| G,,4 z4 G,,4 z4| _B,,,4 _A,,,4 G,,,4 z4| C,,4 z4 C,,4 z4| C,,4 z4 C,,4 z4| G,,4 z4 G,,4 z4| _B,,,4 _A,,,4 G,,,4 z4| C,,4 z4 C,,4 z4| F,,8 F,,8| G,,8 G,,8| _A,,8 _A,,8| _E,,8 C,,8| F,,8 F,,8| G,,8 G,,8| _A,,8 _A,,8| _E,,8 C,,8| F,,8 F,,8| G,,8 G,,8| _A,,8 _A,,8| _E,,8 C,,8| F,,8 F,,8| G,,8 G,,8| _A,,8 _A,,8| _E,,8 C,,8| C,,4 z4 C,,4 z4| G,,4 z4 G,,4 z4| _B,,,4 _A,,,4 G,,,4 z4| C,,4 z4 C,,4 z4| C,,4 z4 C,,4 z4| G,,4 z4 G,,4 z4| _B,,,4 _A,,,4 G,,,4 z4| C,,4 z4 C,,4 z4| C,,4 z4 C,,4 z4| G,,4 z4 G,,4 z4| _B,,,4 _A,,,4 G,,,4 z4| C,,4 z4 C,,4 z4| C,,4 z4 C,,4 z4| G,,4 z4 G,,4 z4| _B,,,4 _A,,,4 G,,,4 z4| C,,4 z4 C,,4 z4|]\n[V:ac_low] [Q:1/4=168] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:ac_mid] [Q:1/4=168] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:ac_high] [Q:1/4=168] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:ac_inner] [Q:1/4=168] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:drums] [Q:1/4=168] [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [C,,D,,^F,,] z ^F,, z|]\n",
+            "sha256": "77959c06b473a2aa393fe67a5af21fc674a39a7f44bf1576e23dd3b691154e99"
+          },
+          {
+            "sectionInstanceId": "56a5cbb0-d205-43a7-a752-c1dd45297e31",
+            "abc": "X:1\nT:Exposed Minor · Heavy Turn\nM:4/4\nL:1/16\nQ:1/4=108\nK:C\nV:electric name=\"electric\"\nV:lead name=\"lead\"\nV:el_harmony name=\"el harmony\"\nV:bass name=\"bass\"\nV:ac_low name=\"ac low\"\nV:ac_mid name=\"ac mid\"\nV:ac_high name=\"ac high\"\nV:ac_inner name=\"ac inner\"\nV:drums name=\"drums\"\n[V:electric] [Q:1/4=108] C,, C,, [C,,G,,C,]14| _A,, _A,, [_A,,_E,_A,]14| G,, G,, [G,,D,G,]14| C,, C,, [C,,G,,C,]14| C,, C,, [C,,G,,C,]14| _A,, _A,, [_A,,_E,_A,]14| G,, G,, [G,,D,G,]14| C,, C,, [C,,G,,C,]14|]\n[V:lead] [Q:1/4=108] z2 C,4 z8 z2| z2 _A,4 z8 z2| z2 G,4 z8 z2| z2 C,4 z8 z2| z2 C,4 z8 z2| z2 _A,4 z8 z2| z2 G,4 z8 z2| z2 C,4 z8 z2|]\n[V:el_harmony] [Q:1/4=108] z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:bass] [Q:1/4=108] C,, C,, C,,14| _A,, _A,, _A,,14| G,, G,, G,,14| C,, C,, C,,14| C,, C,, C,,14| _A,, _A,, _A,,14| G,, G,, G,,14| C,, C,, C,,14|]\n[V:ac_low] [Q:1/4=108] z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:ac_mid] [Q:1/4=108] z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:ac_high] [Q:1/4=108] z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:ac_inner] [Q:1/4=108] z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:drums] [Q:1/4=108] [C,,^F,,] C,, ^F,, z D,, z ^F,, z [C,,^F,,] C,, ^F,, z D,, z ^F,, z| [C,,^F,,] C,, ^F,, z D,, z ^F,, z [C,,^F,,] C,, ^F,, z D,, z ^F,, z| [C,,^F,,] C,, ^F,, z D,, z ^F,, z [C,,^F,,] C,, ^F,, z D,, z ^F,, z| [C,,^F,,] C,, ^F,, z D,, z ^F,, z [C,,^F,,] C,, ^F,, z D,, z ^F,, z| [C,,^F,,] C,, ^F,, z D,, z ^F,, z [C,,^F,,] C,, ^F,, z D,, z ^F,, z| [C,,^F,,] C,, ^F,, z D,, z ^F,, z [C,,^F,,] C,, ^F,, z D,, z ^F,, z| [C,,^F,,] C,, ^F,, z D,, z ^F,, z [C,,^F,,] C,, ^F,, z D,, z ^F,, z| [C,,^F,,] C,, ^F,, z D,, z ^F,, z [C,,^F,,] C,, ^F,, z D,, z ^F,, z|]\n",
+            "sha256": "d1843ef4dd4c129760fc7513a4339a29f04e01ed554e6d6df9ac8fbed1f892d8"
+          },
+          {
+            "sectionInstanceId": "526af24c-ba0c-4a02-8a4e-818b22d49bd4",
+            "abc": "X:1\nT:Exposed Minor · Final Return\nM:4/4\nL:1/16\nQ:1/4=144\nK:C\nV:electric name=\"electric\"\nV:lead name=\"lead\"\nV:el_harmony name=\"el harmony\"\nV:bass name=\"bass\"\nV:ac_low name=\"ac low\"\nV:ac_mid name=\"ac mid\"\nV:ac_high name=\"ac high\"\nV:ac_inner name=\"ac inner\"\nV:drums name=\"drums\"\n[V:electric] [Q:1/4=144] [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4| [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4| [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4| [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4| [C,,G,,C,]8 z8| [_B,,,F,,_B,,]8 z8| [F,,C,F,]8 z8| [_A,,_E,_A,]8 [G,,D,G,]8| [C,,G,,C,]8 z8| [_B,,,F,,_B,,]8 z8| [F,,C,F,]8 z8| [_A,,_E,_A,]8 [G,,D,G,]8|]\n[V:lead] [Q:1/4=144] z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| G4 _B4 c8| c16| _e4 d4 c8| c16| G4 _B4 c8| c16| _e4 d4 c8| c16|]\n[V:el_harmony] [Q:1/4=144] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:bass] [Q:1/4=144] C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,8 C,,8| _B,,,8 _B,,,8| F,,8 F,,8| _A,,8 G,,8| C,,8 C,,8| _B,,,8 _B,,,8| F,,8 F,,8| _A,,8 G,,8|]\n[V:ac_low] [Q:1/4=144] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:ac_mid] [Q:1/4=144] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:ac_high] [Q:1/4=144] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:ac_inner] [Q:1/4=144] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:drums] [Q:1/4=144] [C,,^F,,] z [C,,^F,,] z [D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z D,, D,, z2 [A,,C,,] z ^F,, z4 z| [C,,^F,,] z [C,,^F,,] z [D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z D,, D,, z2 [A,,C,,] z ^F,, z4 z| [C,,^F,,] z [C,,^F,,] z [D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z D,, D,, z2 [A,,C,,] z ^F,, z4 z| [C,,^F,,] z [C,,^F,,] z [D,,^F,,] z ^F,, z [C,,^F,,] z ^F,, z [D,,^F,,] z ^F,, z| [C,,^F,,] z ^F,, z D,, D,, z2 [A,,C,,] z ^F,, z4 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z|]\n",
+            "sha256": "dd9f655a7b5caf471426472bc3963daa60ef72d6c5a5235ce261427d906bcf7d"
+          },
+          {
+            "sectionInstanceId": "2dd550fb-34fe-4927-a34d-5a3b83a7297f",
+            "abc": "X:1\nT:Exposed Minor · Ending\nM:4/4\nL:1/16\nQ:1/4=144\nK:C\nV:electric name=\"electric\"\nV:lead name=\"lead\"\nV:el_harmony name=\"el harmony\"\nV:bass name=\"bass\"\nV:ac_low name=\"ac low\"\nV:ac_mid name=\"ac mid\"\nV:ac_high name=\"ac high\"\nV:ac_inner name=\"ac inner\"\nV:drums name=\"drums\"\n[V:electric] [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z8 [C,,G,,C,]4 z4| [C,,G,,C,]2 z2 [C,,G,,C,]2 z4 z2 .[C,,G,,C,]2 .[C,,G,,C,]2| z4 [C,,G,,C,]4- .[C,,G,,C,]8|]\n[V:lead] z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| z16|]\n[V:el_harmony] z16| z16| z16| z16|]\n[V:bass] C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| z4 C,,4- .C,,8|]\n[V:ac_low] z16| z16| z16| z16|]\n[V:ac_mid] z16| z16| z16| z16|]\n[V:ac_high] z16| z16| z16| z16|]\n[V:ac_inner] z16| z16| z16| z16|]\n[V:drums] z16| z16| z16| z4 .^C,12|]\n",
+            "sha256": "fe1d394f39454433704970c5195a76824ed6148979742ceef35c523eea70a497"
+          }
+        ],
+        "transitions": [
+          {
+            "id": "picked_to_refrain",
+            "label": "Picked Passage → Instrumental Refrain",
+            "firstBar": 17,
+            "barCount": 20,
+            "abc": "X:1\nT:Exposed Minor · picked passage into electric refrain\nM:4/4\nL:1/16\nQ:1/4=144\nK:C\nV:electric name=\"electric\"\nV:lead name=\"lead\"\nV:el_harmony name=\"el harmony\"\nV:bass name=\"bass\"\nV:ac_low name=\"ac low\"\nV:ac_mid name=\"ac mid\"\nV:ac_high name=\"ac high\"\nV:ac_inner name=\"ac inner\"\nV:drums name=\"drums\"\n[V:electric] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| [C,,G,,C,]8 z8| [_B,,,F,,_B,,]8 z8| [F,,C,F,]8 z8| [_A,,_E,_A,]8 [G,,D,G,]8| [C,,G,,C,]8 z8| [_B,,,F,,_B,,]8 z8| [F,,C,F,]8 z8| [_A,,_E,_A,]8 [G,,D,G,]8|]\n[V:lead] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| G4 _B4 c8| c16| _e4 d4 c8| c16| G4 _B4 c8| c16| _e4 d4 c8| c16|]\n[V:el_harmony] z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:bass] z16| z16| z16| z16| z16| z16| z16| z16| C,8 z8| C,8 z8| B,,8 z8| B,,8 z8| C,,8 C,,8| _B,,,8 _B,,,8| F,,8 F,,8| _A,,8 G,,8| C,,8 C,,8| _B,,,8 _B,,,8| F,,8 F,,8| _A,,8 G,,8|]\n[V:ac_low] C,8 z8| C,8 z8| C,8 z8| C,8 z8| C,8 z8| C,8 z8| B,,8 z8| B,,8 z8| C,8 z8| C,8 z8| B,,8 z8| B,,8 z8| z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:ac_mid] z4 G,8 z4| z4 G,8 z4| z4 G,8 z4| z4 G,8 z4| z4 F,8 z4| z4 F,8 z4| z4 D,8 z4| z4 D,8 z4| z4 F,8 z4| z4 F,8 z4| z4 D,8 z4| z4 D,8 z4| z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:ac_high] z8 C8| z8 G8| z8 B,8| z8 G8| z8 C8| z8 _A8| z8 G,8| z8 D8| z8 C8| z8 _A8| z8 G,8| z8 D8| z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:ac_inner] z8 z4 _E4| z8 z4 c4| z8 z4 _E4| z8 z4 B4| z8 z4 F4| z8 z4 c4| z8 z4 B,4| z8 z4 F4| z8 z4 F4| z8 z4 c4| z8 z4 B,4| z8 z4 F4| z16| z16| z16| z16| z16| z16| z16| z16|]\n[V:drums] z16| z16| z16| z16| z16| z16| z16| z16| z4 A,, z4 z2 z D,, z2 z| z4 A,, z4 z2 z D,, z2 z| z4 A,, z4 z2 z D,, z2 z| z4 A,, z4 z2 z D,, z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z| [C,,_E,] z2 z [D,,_E,] z2 z [C,,_E,] z2 z [D,,_E,] z2 z|]\n",
+            "sha256": "fa92c7d34d8991c8c7dcb0eb327168447fdd408c63105545338a6a70e10bbf9e"
+          }
+        ],
+        "barCount": 128,
+        "ticksPerBar": 16,
+        "label": "Composition sketch: timing, notes, and relationships; not final guitar tone."
+      },
+      "rendererExport": {
+        "status": "blocked",
+        "dialect": "YuE2 v0.8.1 documented Vocal/Ins two-voice ABC candidate; not yet validated through the exact custom renderer path",
+        "abc": "X:1\nT:Exposed Minor · YuE2 two-voice candidate\nM:4/4\nL:1/16\nQ:1/4=144\nK:C\nV:Vocal name=\"Vocal\"\nV:Ins name=\"Ins\"\n[V:Vocal] \"C5\" z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| \"Cm\" z16| z16| \"Cm(maj7)\" z16| z16| \"Fm/C\" z16| z16| \"G7/B\" z16| z16| \"Fm/C\" z16| z16| \"G7/B\" z16| z16| \"C5\" G4 _B4 c8| \"Bb5\" c16| \"F5\" _e4 d4 c8| \"Ab5\" \"G5\" c16| \"C5\" G4 _B4 c8| \"Bb5\" c16| \"F5\" _e4 d4 c8| \"Ab5\" \"G5\" c16| \"C5\" z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| z16| z16| \"C5\" z16| G8 _A8| z16| z16| z16| z16| [Q:1/4=168] \"C5\" C,,2 z4 z2 G,,2 z4 z2| \"G5\" G,2 z8 z4 z2| \"Bb5\" \"Ab5\" \"G5\" _B,2 z4 z2 _A,2 z2 G,2 z2| \"C5\" C,,2 z8 z4 z2| \"C5\" C,,2 z4 z2 G,,2 z4 z2| \"G5\" G,2 z8 z4 z2| \"Bb5\" \"Ab5\" \"G5\" _B,2 z4 z2 _A,2 z2 G,2 z2| \"C5\" C,,2 z8 z4 z2| \"C5\" C,,2 z4 z2 G,,2 z4 z2| \"G5\" G,2 z8 z4 z2| \"Bb5\" \"Ab5\" \"G5\" _B,2 z4 z2 _A,2 z2 G,2 z2| \"C5\" C,,2 z8 z4 z2| \"C5\" C,,2 z4 z2 G,,2 z4 z2| \"G5\" G,2 z8 z4 z2| \"Bb5\" \"Ab5\" \"G5\" _B,2 z4 z2 _A,2 z2 G,2 z2| \"C5\" C,,2 z8 z4 z2| \"F5\" F,2 z8 z4 z2| \"G5\" G,2 z8 z4 z2| \"Ab5\" _A,2 z4 z2 _E2 z4 z2| \"Eb5/D5/C5\" _E2 z2 D2 z2 C2 z4 z2| \"F5\" F,2 z8 z4 z2| \"G5\" G,2 z8 z4 z2| \"Ab5\" _A,2 z4 z2 _E2 z4 z2| \"Eb5/D5/C5\" _E2 z2 D2 z2 C2 z4 z2| \"F5\" F,2 z8 z4 z2| \"G5\" G,2 z8 z4 z2| \"Ab5\" _A,2 z4 z2 _E2 z4 z2| \"Eb5/D5/C5\" _E2 z2 D2 z2 C2 z4 z2| \"F5\" F,2 z8 z4 z2| \"G5\" G,2 z8 z4 z2| \"Ab5\" _A,2 z4 z2 _E2 z4 z2| \"Eb5/D5/C5\" _E2 z2 D2 z2 C2 z4 z2| \"C5\" C,,2 z4 z2 G,,2 z4 z2| \"G5\" G,2 z8 z4 z2| \"Bb5\" \"Ab5\" \"G5\" _B,2 z4 z2 _A,2 z2 G,2 z2| \"C5\" C,,2 z8 z4 z2| \"C5\" C,,2 z4 z2 G,,2 z4 z2| \"G5\" G,2 z8 z4 z2| \"Bb5\" \"Ab5\" \"G5\" _B,2 z4 z2 _A,2 z2 G,2 z2| \"C5\" C,,2 z8 z4 z2| \"C5\" C,,2 z4 z2 G,,2 z4 z2| \"G5\" G,2 z8 z4 z2| \"Bb5\" \"Ab5\" \"G5\" _B,2 z4 z2 _A,2 z2 G,2 z2| \"C5\" C,,2 z8 z4 z2| \"C5\" C,,2 z4 z2 G,,2 z4 z2| \"G5\" G,2 z8 z4 z2| \"Bb5\" \"Ab5\" \"G5\" _B,2 z4 z2 _A,2 z2 G,2 z2| \"C5\" C,,2 z8 z4 z2| [Q:1/4=108] \"C5\" z2 C,4 z8 z2| \"Ab5\" z2 _A,4 z8 z2| \"G5\" z2 G,4 z8 z2| \"C5\" z2 C,4 z8 z2| \"C5\" z2 C,4 z8 z2| \"Ab5\" z2 _A,4 z8 z2| \"G5\" z2 G,4 z8 z2| \"C5\" z2 C,4 z8 z2| [Q:1/4=144] \"C5\" z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| G4 _A4 z8| \"C5\" G4 _B4 c8| \"Bb5\" c16| \"F5\" _e4 d4 c8| \"Ab5\" \"G5\" c16| \"C5\" G4 _B4 c8| \"Bb5\" c16| \"F5\" _e4 d4 c8| \"Ab5\" \"G5\" c16| z8 .f2 ._e2 z4| G4 _A4 z8| z8 .f2 ._e2 z4| z16|]\n[V:Ins] C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,4 C,,2 z2 F,,4 ._E,,4| [C,,G,,]4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| z16| z16| z16| z16| z16| z16| z16| z16| C,8 z8| C,8 z8| B,,8 z8| B,,8 z8| C,,8 C,,8| _B,,,8 _B,,,8| F,,8 F,,8| _A,,8 G,,8| C,,8 C,,8| _B,,,8 _B,,,8| F,,8 F,,8| _A,,8 G,,8| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| z16| z16| z16| z16| C,, C,, C,, C,, z4 G,, G,, G,, G,, z4| C,, C,, C,, C,, z4 G,, G,, G,, G,, z4| C,, C,, C,, C,, z4 G,, G,, G,, G,, z4| C,, C,, C,, C,, z4 G,, G,, G,, G,, z4| [Q:1/4=168] C,,4 z4 C,,4 z4| G,,4 z4 G,,4 z4| _B,,,4 _A,,,4 G,,,4 z4| C,,4 z4 C,,4 z4| C,,4 z4 C,,4 z4| G,,4 z4 G,,4 z4| _B,,,4 _A,,,4 G,,,4 z4| C,,4 z4 C,,4 z4| C,,4 z4 C,,4 z4| G,,4 z4 G,,4 z4| _B,,,4 _A,,,4 G,,,4 z4| C,,4 z4 C,,4 z4| C,,4 z4 C,,4 z4| G,,4 z4 G,,4 z4| _B,,,4 _A,,,4 G,,,4 z4| C,,4 z4 C,,4 z4| F,,8 F,,8| G,,8 G,,8| _A,,8 _A,,8| _E,,8 C,,8| F,,8 F,,8| G,,8 G,,8| _A,,8 _A,,8| _E,,8 C,,8| F,,8 F,,8| G,,8 G,,8| _A,,8 _A,,8| _E,,8 C,,8| F,,8 F,,8| G,,8 G,,8| _A,,8 _A,,8| _E,,8 C,,8| C,,4 z4 C,,4 z4| G,,4 z4 G,,4 z4| _B,,,4 _A,,,4 G,,,4 z4| C,,4 z4 C,,4 z4| C,,4 z4 C,,4 z4| G,,4 z4 G,,4 z4| _B,,,4 _A,,,4 G,,,4 z4| C,,4 z4 C,,4 z4| C,,4 z4 C,,4 z4| G,,4 z4 G,,4 z4| _B,,,4 _A,,,4 G,,,4 z4| C,,4 z4 C,,4 z4| C,,4 z4 C,,4 z4| G,,4 z4 G,,4 z4| _B,,,4 _A,,,4 G,,,4 z4| C,,4 z4 C,,4 z4| [Q:1/4=108] C,, C,, C,,14| _A,, _A,, _A,,14| G,, G,, G,,14| C,, C,, C,,14| C,, C,, C,,14| _A,, _A,, _A,,14| G,, G,, G,,14| C,, C,, C,,14| [Q:1/4=144] C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,8 C,,8| _B,,,8 _B,,,8| F,,8 F,,8| _A,,8 G,,8| C,,8 C,,8| _B,,,8 _B,,,8| F,,8 F,,8| _A,,8 G,,8| C,,2 z2 C,,2 z2 F,,4 ._E,,4| G,,4 G,,4 C,,4 z4| C,,2 z2 C,,2 z2 F,,4 ._E,,4| z4 C,,4- .C,,8|]\n",
+        "adaptedStyle": "Instrumental C-minor groove/thrash. Drop C clipped hook with its one-beat stop; exposed steel-string picked Cm–Cm(maj7)–Fm/C–G7/B passage, electric refrain, rising fast movement, heavier C turn, exact hook return and deliberate low-C ending. Keep a steady aggressive pulse; no vocals.",
+        "adaptedLyrics": "[Instrumental]",
+        "limitations": [
+          "General composition sketch is eight musical roles/voices; YuE2 candidate has only two monophonic Vocal/Ins conditioning lines and chord labels.",
+          "Power-chord fifth-only voicing is not guaranteed by the native chord labels; exact acoustic six-string voicings and independent instrument entrances are not fully represented.",
+          "The ABC candidate uses standard inline tempo changes, but the pinned v0.8.1 custom runtime has not been qualified for this 128-bar score or tempo-map interpretation.",
+          "Bends, continuous slides, note chokes, exact dynamics, bass/drum separation, multivoice strumming, hard-locked recurrence and played-section boundaries are advisory rather than enforced performance constraints.",
+          "The UI starts semantic_max_tokens at 2,048 frames (81.92 sec); that is a default, not a cap. Control-plane validation currently allows up to 32,768 (1,310.72 sec). This score needs 5,159 frames (206.35 sec); its T4 completion, stop behavior, and transport remain unqualified.",
+          "The excerpt must be chosen from this composition range; appending a chorus tag and truncating at 448/2,048 is not an acceptable audition."
+        ],
+        "stylePolicy": "Service Road policy blocks compiled style above 1,000 UTF-16 code units; the pinned v0.8.1 parser requires non-empty style but has no 1,000-unit cap. This adaptation is 284 code units; source text is unchanged.",
+        "frameBudget": {
+          "exactFramesNumerator": 325000,
+          "exactFramesDenominator": 63,
+          "roundedFrames": 5159,
+          "currentUiDefaultFrames": 2048,
+          "currentUiDefaultSeconds": 81.92,
+          "controlPlaneMaxFrames": 32768,
+          "controlPlaneMaxSeconds": 1310.72,
+          "upstreamV081DefaultFrames": 9000,
+          "upstreamV081DefaultSeconds": 360
+        }
+      },
+      "provenance": [
+        {
+          "kind": "saved_plan",
+          "source": "Plan C9A6A647-ED5C-4123-9C56-0FABF267FAB0 · revision 2 · BB41C6BC-F2FC-42C8-94B4-EFBC224D85B3",
+          "observation": "The exact original notes and all 11 occurrence lyric/treatment strings remain unchanged; the section-level bars below follow those saved strings.",
+          "musicalRole": "Primary Exposed Minor intent and arrangement source.",
+          "confidence": "high",
+          "relevance": "Defines hook, picked passage, refrain, drum identity, fast A/B/A movement, heavy turn, return, and ending."
+        },
+        {
+          "kind": "saved_plan_wording",
+          "source": "Original notes field in the immutable source revision",
+          "observation": "The source says “77-144-BPM” and “66-168-BPM”. The saved section definitions and occurrences separately assign 144, 168 and 108 BPM.",
+          "musicalRole": "Tempo interpretation boundary.",
+          "confidence": "high",
+          "relevance": "The fixed section-tempo map is used only as a technical duration calculation; the unusual source strings are retained and unresolved."
+        },
+        {
+          "kind": "user_correction",
+          "source": "User supplied Composition Integration brief · section 6, Musical requirements",
+          "observation": "A memorable riff includes rhythm, contour, articulation and ending; picked accompaniment needs whole chord voicings with deliberate overlap; the band must remain connected through the fast movement.",
+          "musicalRole": "Composition checks beyond section labels.",
+          "confidence": "high",
+          "relevance": "Drives full motif repetition, the string-voice acoustic sketch and A/B/A arrangement."
+        },
+        {
+          "kind": "local_notation_study",
+          "source": "Local One / The Day That Never Comes studies; A New Level notation found in Desktop/All Desktop Contents/Tab Database",
+          "observation": "Prior reference studies supply contextual arrangement techniques only; they are not Exposed Minor source and do not establish recorded tone or full-band behavior.",
+          "musicalRole": "Reference context, not a note-for-note import.",
+          "confidence": "medium",
+          "relevance": "Avoids turning unrelated reference notation into Exposed Minor facts."
+        },
+        {
+          "kind": "measured_source_audio",
+          "source": "Saved Suno output report: 3:12",
+          "observation": "Duration is reported as 192 seconds, but no frame-alignment or full 128-bar adherence measurement is established.",
+          "musicalRole": "Comparison duration context.",
+          "confidence": "medium",
+          "relevance": "A longer source file alone does not prove the written arrangement was played."
+        },
+        {
+          "kind": "technical_draft_choice",
+          "source": "This revision’s ABC/MIDI rehearsal grid",
+          "observation": "The source pitch classes, contour and section relationships are kept distinct from draft register, onset, duration, voicing, bend approximation, burst subdivisions and heavy-turn chug pattern; these event-level timing/register choices are not note-for-note Suno transcription.",
+          "musicalRole": "Creates an auditionable composition without changing source wording.",
+          "confidence": "high",
+          "relevance": "No item in this row is Rylee’s taste or musical approval."
+        },
+        {
+          "kind": "external_runtime_check",
+          "source": "Pinned custom renderer source v0.8.1, current Service Road UI/control-plane validation, and audio.cpp YuE2 v0.8.2 documentation/PR references",
+          "observation": "The documented YuE2 ABC path is two melody lines plus chord labels; the 1,000 UTF-16-unit style rule is Service Road policy; 2,048 frames is the UI default, 32,768 is the control-plane validation maximum, and v0.8.1 has a 9,000-frame fallback default. Staged export and long-song tiling are not integrated or T4-qualified.",
+          "musicalRole": "Capability/loss boundary.",
+          "confidence": "high",
+          "relevance": "Blocks renderer export and long-form Commit until exact dialect, frame capacity and synchronous transport are qualified."
+        }
+      ]
+    }
+  },
+  "origin": "user_edit",
+  "summary": "Add a technical 128-bar composition draft and local symbolic audition; source wording is unchanged and human review is required."
+}

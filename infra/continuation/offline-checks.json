@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "serviceroad.continuation.offline-checks.v1",
+  "recordedAt": "2026-10-16T17:50:40.393587+00:00",
+  "scope": "Native continuation implementation, isolated no-model checks, actual CPU compile/link/preflight, and source-only image packaging; no CUDA image/model inference/deployment",
+  "checks": [
+    {
+      "name": "C++17 translation-unit syntax",
+      "command": "c++ -std=c++17 -fsyntax-only -Wall -Wextra -Werror -I infra/continuation/pinned-api infra/continuation/continuation.cpp",
+      "result": "passed; no linking and no native runtime compilation"
+    },
+    {
+      "name": "Python stdlib contract tests",
+      "command": "python -m unittest discover -s infra/continuation/tests -v",
+      "result": "32 passed; synthetic files and one scoped inert Python sleep child; no models or cloud SDK calls"
+    },
+    {
+      "name": "Python syntax",
+      "command": "python -m py_compile infra/continuation/runner.py infra/continuation/blob_worker.py",
+      "result": "passed"
+    },
+    {
+      "name": "Independent guarded boundary/process/transport review",
+      "result": "44 tests passed, 0 failures/errors/skips, 0 source drift. Native/link/CMake behavior source-inspected only.",
+      "evidenceSummarySha256": "dfb2ed2fd4c6c37d48c2e7787876dbd46272ef1436ab7198e0556fff956887c7",
+      "evidenceLogSha256": "e6bb11db16ca3de184ca8e68b05a74ee471a0639d1b58ef8e4f6f02962b50271",
+      "runtimeFiles": {
+        "continuation.cpp": "8caabdd27546675b230d3a83ec79d79c5860602c23a305be44b45b6cee4ce35a",
+        "runner.py": "340e5466806af8e2c7f53a34fca4b30db0363d21b52d2623eeeb53bfec36f9e7",
+        "blob_worker.py": "f511c7b40515122384db6e991c4f22305131cfd8cf3b139499e9173c558becf8",
+        "tests/test_contract.py": "48b30b697cc58b4d9aa1b0fc5be44e8c5ccee4cd042e1ed17c99ec11865f881a"
+      },
+      "postReviewChanges": [
+        "Force GGML_CUDA to CONTINUATION_CUDA to avoid stale CUDA cache when selecting CPU.",
+        "Add pre-weights native minimum-bar guard; final wrapper was CPU-linked and its boundary was exercised in the separately recorded no-model checks. Existing runner, Blob worker and original32 tests remain byte-identical.",
+        "Add source-only Docker packaging and six separate packaging tests; effects review recorded separately."
+      ]
+    },
+    {
+      "name": "Actual exact-source CPU compile/link",
+      "result": "CMake configure and GCC14.2/Make4.4.1 build exit0; complete2,285 source pins verified; linked GenerationPipeline::generate; all GPU/remote/dynamic backends off",
+      "binarySha256": "6a765cfbec2189e670291052bd0cd258a780d511c587840e19693f53ef7028f8",
+      "binaryBytes": 2842520,
+      "buildReceiptSha256": "82c5d173c1216c3ca89dcd4661073784612d5da765391bc2a6c8d06c63d28766",
+      "cmakeWheelSha256": "3c17bb24dba15f8ecc3fd706afe04264410ef88796f4115c119327c961d5dc57"
+    },
+    {
+      "name": "Actual CPU minimum-bar no-model preflight",
+      "result": "4/4@120 ceiling1.999 rejected before tokenizer; ceiling2 reached missing vocabulary; models empty before/after. Scrubbed environment and bounded resources; syscall instrumentation unavailable",
+      "receiptSha256": "ed3e6a512cc418dba595509531dd5910d32e96bc5e5f3347b717b8e092739027"
+    },
+    {
+      "name": "Actual CMake unpinned CUDA source rejection",
+      "result": "Configure rejected an added inert .cu; sentinel removed and all2,285 source hashes unchanged",
+      "receiptSha256": "976824d6ca5d3cf8d85de4c52765abc89f22347a32162beec051404cded3d301"
+    },
+    {
+      "name": "Packaging stdlib checks and actual local context assembly",
+      "result": "6 tests passed; original retained archive and standalone source-only archive assembled locally with exact pins, no Docker invocation. Fixture repository name is expressly nonproduction",
+      "testLogSha256": "8158fd17bc45e66d15dd01948008d8b9b61a12760612fec59dab0df31441e6aa",
+      "standaloneContextReceiptSha256": "31e2c2d5253b7bde1f3516418c163f8aa44325ceb38ea81c310fc4c78dede873"
+    },
+    {
+      "name": "Standalone source preservation",
+      "result": "Deterministic source-only archive of all2,285 exact regular files, no model/build/cache/link/credential contents",
+      "archiveSha256": "69174122d462484dca0fca0ef2d3dce9065bdc42ebb3e0aad4b85a3b76d7826d",
+      "archiveBytes": 5362579
+    },
+    {
+      "name": "Independent final native guard and packaging delta review",
+      "result": "No blocking source findings;6/6 guarded packaging tests passed,12 source hashes unchanged, saved source archive and CPU evidence independently verified. Initial audit-guard relative-path cleanup errors disclosed; same unchanged guard passed from its owned temporary cwd.",
+      "evidenceSummarySha256": "d1cd6242b4aa349ecde1d7aa7c3dcba17326f3323979c8ae0068f38490a1bb18",
+      "evidenceLogSha256": "d4c2c258d4baae355cc3b71d2ea5a989ccd1c2d4aeb04e83dd7d8f604e849e07",
+      "newNativeGuard": "Source-reviewed against exact native arithmetic; owner actual CPU no-model preflight separately verified",
+      "remaining": "CUDA image/device/model inference and Studio musical acceptance are not established"
+    }
+  ],
+  "notRun": [
+    "CUDA image build",
+    "CUDA/device runtime",
+    "model inference",
+    "cloud transport",
+    "paid build",
+    "deployment",
+    "Studio live journey",
+    "acoustic/music acceptance"
+  ],
+  "files": {
+    ".gitignore": "a7d3ec2efb2be8ee8da74403ec1b1bc0ab32cbe92efabe5aca57aa5b2c7613b4",
+    "CMakeLists.txt": "cf5a204527b911010c697d6383fa879c2952cdad1cab5205a034b7d9a4b06648",
+    "Dockerfile.in": "9107611fdd85833b8ffdfaf3a62cf73ecbc00d2158e30574ef7812d8bb197986",
+    "README.md": "fe409766124f7bd9b74b46328fd3f8d40833c1cc77a180c108a0a408ac195ac2",
+    "assemble_context.py": "e64ea25e91c2018c885f73791781f70f9281d93377e7bde9e09e9e510dbe9fc9",
+    "blob_worker.py": "f511c7b40515122384db6e991c4f22305131cfd8cf3b139499e9173c558becf8",
+    "continuation.cpp": "499182feb7bdfdf2a39b20949492f43d1105dd43aad31deb5cfd18899f71f50f",
+    "models-manifest.json": "ec5227ab7d1755feafdd8ec860817302040f25b3f52796c4ca0d75fffa65f4df",
+    "package_check.py": "bedc8eb71633d22b76e66217692088bf36a07aabee51e3214cb59c5e13be7bab",
+    "pinned-api/json.h": "e3ed8df287ce79c05f50a1caba7149f54447d43e50a85ab38271395ff6d7e7b3",
+    "pinned-api/yue2/audio.h": "b825f16b7bb7e94fad04ab3df6f239d3e41d9b51b6e026f24e15788544df0fa9",
+    "pinned-api/yue2/autoregressive.h": "419e1c22d87edbcdc8f5d600cbfc18f5d7b641ec239d36f73d9c7edae4ab8efe",
+    "pinned-api/yue2/c_api.h": "c34ce1f62f19eb7d2f7ba9be0339fe38aa609c1c5bb7e7cadf740e7264f0d883",
+    "pinned-api/yue2/c_api_v1.h": "d43f77a0438411c930c9a7dc78c0815737aa329f17f44f14c2cce8c0343ecd1e",
+    "pinned-api/yue2/generation.h": "460f7bc3bd357ed6a35f90ded92d6e46669c15d89c5405b11d9b5bb5fe74445f",
+    "pinned-api/yue2/generation_pipeline.h": "fa1853214b07d2ad6546fd8b9efcd35dcc7cd0c401bb7cc71ee6653b044c1556",
+    "pinned-api/yue2/mert2_encoder.h": "b4a14b4ed5dcb7a5d6e2a71a9e9fc6e6b386f3d324a87d3bf45632d6c9958ff3",
+    "pinned-api/yue2/mert2_frontend.h": "ee80bf37ad850310fb241181d106d16a915fbdea015f9030cdf7196684ba6a89",
+    "pinned-api/yue2/quantize.h": "b0685f2d108063afe847ab342e06e5c3c6addc57adf5c933553bc395414e61f0",
+    "pinned-api/yue2/runtime_info.h": "5bf70deeba4fd1d55f1d71bac8c1b69fc9324e65d6ec8f77f8d50701d39b001b",
+    "pinned-api/yue2/score_transform.h": "08993066050b5dc86a0eb400955f47e53b9667e93b3c7f752bc0ced93d9c78e6",
+    "pinned-api/yue2/sheetsage2_tokens.h": "c622c171871de552d80ccb5c683d0205bbe9edddc24c7eb4c89f00753fd6fee7",
+    "pinned-api/yue2/tokenizer.h": "9069968a1e00bfacf7c81b52cadb98d17849e73cbc0852639d7c548a26e3c360",
+    "pinned-api/yue2/transcription.h": "5155ac7dcf50ec3a34ccccd5b9e9853105a6dfed68abe6228767e433aade9d0e",
+    "pinned-api/yue2/vae.h": "49655506588af5c35829ed8dd0f62fe7075383a11efe3c60b9f0f8e8680d7ad1",
+    "retained-source-archive.json": "fb4418ead2e44a3c9358af3bf0d3fd2cd246bf0cf9c9efa6068574246352f86d",
+    "runner.py": "340e5466806af8e2c7f53a34fca4b30db0363d21b52d2623eeeb53bfec36f9e7",
+    "runtime-provenance.json": "22522e84cb48a68e90ecddf4d990382db22b56afa936d0635c0c1daf178e48cf",
+    "source-pins.json": "49eff33119de68dfad1243141445b1c5297c313dea4fa8da109701c9cb09f41d",
+    "tests/test_contract.py": "48b30b697cc58b4d9aa1b0fc5be44e8c5ccee4cd042e1ed17c99ec11865f881a",
+    "tests/test_packaging.py": "a9d9a88ea28c34d31e9448115b3d37281f6bfd9db4ba6b44b482eb67f6360f6b"
+  }
+}

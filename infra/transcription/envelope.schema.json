@@ -1,0 +1,484 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:service-road:sheetsage2-author:envelope:v1",
+  "title": "Private original-author SheetSage2 envelope v1",
+  "type": "object",
+  "required": [
+    "protocol",
+    "schemaVersion",
+    "preparedWav",
+    "model",
+    "inference",
+    "notation",
+    "lossReport",
+    "artifacts",
+    "qualification"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "protocol": {
+      "const": "service-road-sheetsage2-author-v1"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "preparedWav": {
+      "type": "object",
+      "required": [
+        "sha256",
+        "bytes",
+        "sampleCount",
+        "sampleRateHz",
+        "channels",
+        "format",
+        "durationSeconds",
+        "selectionSeconds"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 2094,
+          "maximum": 14400044
+        },
+        "sampleCount": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$"
+        },
+        "sampleRateHz": {
+          "const": 24000
+        },
+        "channels": {
+          "const": 1
+        },
+        "format": {
+          "const": "wav-pcm-s16le"
+        },
+        "durationSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 300
+        },
+        "selectionSeconds": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": 0
+            },
+            {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 300
+            }
+          ],
+          "items": false,
+          "minItems": 2
+        }
+      }
+    },
+    "model": {
+      "const": {
+        "repository": "m-a-p/SheetSage2",
+        "revision": "398b22834dac7dd05e09b9c4e40a39fc479ec502",
+        "codeRevision": "398b22834dac7dd05e09b9c4e40a39fc479ec502",
+        "sha256": "b235f68091a5f5b644000f2b5acb57d1e70432aca2b34ab1b9cf27236e1f4274",
+        "parentRepository": "m-a-p/MERT-v2-FullSong",
+        "parentRevision": "d8ba1c745e733b3908ce6ad16ebeb17ac7600a42",
+        "dtype": "fp32"
+      }
+    },
+    "inference": {
+      "type": "object",
+      "required": [
+        "outcome",
+        "mode",
+        "inputBinding",
+        "error",
+        "tokenSaturated"
+      ],
+      "properties": {
+        "outcome": {
+          "enum": [
+            "complete",
+            "failed"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "author",
+            "recorded-fixture"
+          ]
+        },
+        "inputBinding": {
+          "enum": [
+            "exact-prepared-wav",
+            "unverified-recorded-fixture"
+          ]
+        },
+        "error": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "tokenSaturated": {
+          "type": "boolean"
+        }
+      }
+    },
+    "notation": {
+      "type": "object",
+      "required": [
+        "status",
+        "originalAbc",
+        "candidateAbc",
+        "originalError",
+        "recoveryError"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "native",
+            "derived",
+            "failed"
+          ]
+        },
+        "originalAbc": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "candidateAbc": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "originalError": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "recoveryError": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "failed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidateAbc": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "candidateAbc": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "lossReport": {
+      "type": "object",
+      "properties": {
+        "sourceSelectionSeconds": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "projectionExtentSeconds": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "sourceSelectedNotes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "projectedSoundingNotes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "noteMappingVerified": {
+          "type": "boolean"
+        },
+        "notationLeadingQuarterNotes": {
+          "type": "string",
+          "pattern": "^-?[0-9]+(?:/[1-9][0-9]*)?$"
+        },
+        "perNote": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "sourceId",
+              "pitch",
+              "nativeVoice",
+              "sourceSubbeat",
+              "durationSteps",
+              "boundary",
+              "expectedAbcOnsetQuarters",
+              "expectedAbcDurationQuarters",
+              "noteGridMatched"
+            ],
+            "properties": {
+              "sourceId": {
+                "type": "string",
+                "pattern": "^window-0/event-[0-9]+/note-[0-9]+$"
+              },
+              "pitch": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "nativeVoice": {
+                "enum": [
+                  "Vocal",
+                  "Ins"
+                ]
+              },
+              "sourceSubbeat": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "durationSteps": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "boundary": {
+                "enum": [
+                  "within_selection",
+                  "right_censored"
+                ]
+              },
+              "expectedAbcOnsetQuarters": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^-?[0-9]+(?:/[1-9][0-9]*)?$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "expectedAbcDurationQuarters": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^-?[0-9]+(?:/[1-9][0-9]*)?$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "noteGridMatched": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "losses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "notationPadding": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "measure",
+              "gridIndex",
+              "atNativeQuarter",
+              "side",
+              "quarters"
+            ],
+            "properties": {
+              "measure": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "gridIndex": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "atNativeQuarter": {
+                "type": "string",
+                "pattern": "^[0-9]+(?:/[1-9][0-9]*)?$"
+              },
+              "side": {
+                "enum": [
+                  "leading",
+                  "trailing"
+                ]
+              },
+              "quarters": {
+                "type": "string",
+                "pattern": "^[0-9]+(?:/[1-9][0-9]*)?$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "bytes",
+          "sha256",
+          "base64"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?:native|derived|reports)/(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\]+$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 16777216
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "base64": {
+            "type": "string",
+            "contentEncoding": "base64"
+          }
+        }
+      }
+    },
+    "qualification": {
+      "type": "object",
+      "required": [
+        "originalPassed",
+        "productionQualified",
+        "ownerAccepted"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "originalPassed": {
+          "type": "boolean"
+        },
+        "productionQualified": {
+          "const": false
+        },
+        "ownerAccepted": {
+          "const": false
+        }
+      }
+    },
+    "limits": {
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "inference": {
+            "properties": {
+              "outcome": {
+                "const": "complete"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "lossReport": {
+            "required": [
+              "sourceSelectionSeconds",
+              "projectionExtentSeconds",
+              "sourceSelectedNotes",
+              "projectedSoundingNotes",
+              "noteMappingVerified",
+              "notationLeadingQuarterNotes",
+              "perNote",
+              "losses"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "inference": {
+            "properties": {
+              "mode": {
+                "const": "author"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "inference": {
+            "properties": {
+              "inputBinding": {
+                "const": "exact-prepared-wav"
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "inference": {
+            "properties": {
+              "inputBinding": {
+                "const": "unverified-recorded-fixture"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

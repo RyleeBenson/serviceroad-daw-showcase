@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { waveformCoordinatorReady } from '../src/waveform-worker-supervisor.mjs';
+const moduleUrl=new URL('../src/waveform-worker-supervisor.mjs',import.meta.url).href;
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+test('independent: API and worker processes agree on live child identity over loopback',{timeout:10000},async t=>{
+ const root=await mkdtemp('/tmp/waveform-process-review-');let worker;
+ t.after(async()=>{worker?.kill('SIGKILL');await rm(root,{recursive:true,force:true});});
+ await writeFile(root+'/coordinator-fixture.mjs',"import {randomUUID} from 'node:crypto';process.send({type:'waveform-ready',workerId:randomUUID()});process.on('SIGTERM',()=>process.exit(0));process.on('disconnect',()=>process.exit(0));setInterval(()=>{},1000);\n");
+ await writeFile(root+'/worker-harness.mjs',`import {createServer} from 'node:http';import {spawn} from 'node:child_process';import {createWaveformWorkerSupervisor} from ${JSON.stringify(moduleUrl)};let child;const s=createWaveformWorkerSupervisor({env:{CONTROL_WAVEFORM_COORDINATOR_ENABLED:'true'},loadConfig:async()=>({}),log:()=>{},spawnImpl:()=>child=spawn(process.execPath,[${JSON.stringify(root+'/coordinator-fixture.mjs')}],{stdio:['ignore','ignore','ignore','ipc']})});const server=createServer((req,res)=>{res.setHeader('content-type','application/json');res.end(JSON.stringify({waveformCoordinator:s.status()}));});server.listen(0,'127.0.0.1',async()=>{process.send({port:server.address().port});await s.start();});process.on('message',async m=>{if(m==='kill-child')child.kill('SIGTERM');if(m==='shutdown'){await s.stop();server.close(()=>process.exit(0));}});\n`);
+ worker=spawn(process.execPath,[root+'/worker-harness.mjs'],{stdio:['ignore','ignore','inherit','ipc']});
+ const [{port}]=await once(worker,'message');const read=async()=>{const response=await fetch(`http://127.0.0.1:${port}/healthz`);return (await response.json()).waveformCoordinator;};
+ const until=async predicate=>{const end=Date.now()+5000;while(Date.now()<end){const v=await read();if(predicate(v))return v;await sleep(20);}throw Error('Worker state deadline');};
+ const first=await until(x=>x.ready);assert.equal(await waveformCoordinatorReady({host:'127.0.0.1',port,workerId:first.workerId}),true);
+ worker.send('kill-child');await until(x=>!x.ready);assert.equal(await waveformCoordinatorReady({host:'127.0.0.1',port,workerId:first.workerId}),false);
+ const next=await until(x=>x.ready&&x.workerId!==first.workerId);assert.equal(await waveformCoordinatorReady({host:'127.0.0.1',port,workerId:first.workerId}),false);assert.equal(await waveformCoordinatorReady({host:'127.0.0.1',port,workerId:next.workerId}),true);
+ worker.send('shutdown');await once(worker,'exit');assert.equal(await waveformCoordinatorReady({host:'127.0.0.1',port,workerId:next.workerId}),false);
+});

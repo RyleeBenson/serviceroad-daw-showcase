@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "serviceroad.continuation.exact-native-patch.v1",
+  "baseSourcePinsSha256": "49eff33119de68dfad1243141445b1c5297c313dea4fa8da109701c9cb09f41d",
+  "policy": "abc-prefix-added-bars-final-clock-v1",
+  "files": [
+    {
+      "path": "include/yue2/generation.h",
+      "beforeSha256": "460f7bc3bd357ed6a35f90ded92d6e46669c15d89c5405b11d9b5bb5fe74445f",
+      "afterSha256": "a4ebff2a02041087a33cc64643cceab8b9fa152c7e54f7a05aafbf63d361a9ae",
+      "replacements": [
+        {
+          "before": "    std::uint32_t target_bars,\n    std::uint32_t outro_bars = 4);",
+          "after": "    std::uint32_t target_bars,\n    std::uint32_t outro_bars = 4,\n    std::uint32_t protected_prefix_bars = 0);"
+        },
+        {
+          "before": "    std::uint32_t retained_bars = 0);",
+          "after": "    std::uint32_t retained_bars = 0,\n    bool protect_retained_prefix = false);"
+        }
+      ]
+    },
+    {
+      "path": "include/yue2/generation_pipeline.h",
+      "beforeSha256": "fa1853214b07d2ad6546fd8b9efcd35dcc7cd0c401bb7cc71ee6653b044c1556",
+      "afterSha256": "cbc91c508ae827947a86c220bc52c1138db712aea1a08642a65dfecc671ec717",
+      "replacements": [
+        {
+          "before": "    std::uint32_t semantic_budget = 0;\n",
+          "after": "    std::uint32_t semantic_budget = 0;\n    // Actual effective new-token floor after score alignment and context checks.\n    std::uint32_t semantic_minimum = 0;\n"
+        }
+      ]
+    },
+    {
+      "path": "src/generation.cpp",
+      "beforeSha256": "3fdaddb99a3867cb8730ab211d124cc3ae83890b6ada42f1b9fb348394ad2981",
+      "afterSha256": "69beea92f7ded40db1a971a443c944154e778f2acf76d6991739f75dcd5d1fa3",
+      "replacements": [
+        {
+          "before": "    std::uint32_t target_bars,\n    std::uint32_t outro_bars) {",
+          "after": "    std::uint32_t target_bars,\n    std::uint32_t outro_bars,\n    std::uint32_t protected_prefix_bars) {"
+        },
+        {
+          "before": "    const auto head_count = static_cast<std::size_t>(target_bars - outro_bars);\n",
+          "after": "    const auto head_count = static_cast<std::size_t>(target_bars - outro_bars);\n    if (head_count < protected_prefix_bars) {\n        throw std::invalid_argument(\"YuE2 fitting would replace retained continuation bars\");\n    }\n"
+        },
+        {
+          "before": "    if (head_count > 0 && head_count < selected.size()) {\n        strip_trailing_tie(selected[head_count - 1].vocal);",
+          "after": "    if (head_count > 0 && head_count == protected_prefix_bars) {\n        // A source-owned unresolved tie cannot be silently shortened to make an\n        // ending fit. Admitted complete prefixes already have resolved ties.\n        auto vocal = selected[head_count - 1].vocal;\n        auto instrumental = selected[head_count - 1].instrumental;\n        strip_trailing_tie(vocal); strip_trailing_tie(instrumental);\n        if (vocal != selected[head_count - 1].vocal ||\n                instrumental != selected[head_count - 1].instrumental) {\n            throw std::invalid_argument(\"YuE2 retained continuation prefix has an unresolved boundary tie\");\n        }\n    }\n    if (head_count > 0 && head_count < selected.size()) {\n        strip_trailing_tie(selected[head_count - 1].vocal);"
+        },
+        {
+          "before": "    const double allowance = std::floor(max_seconds / seconds_per_bar);\n",
+          "after": "    const double allowance = std::floor(max_seconds / seconds_per_bar);\n    if (retained_bars != 0 && allowance < 1.0) {\n        throw std::invalid_argument(\"YuE2 final continuation timing cannot fit one new bar under its score ceiling\");\n    }\n"
+        },
+        {
+          "before": "    const auto outro = std::min(outro_bars == 0 ? 1U : outro_bars, allowed);\n    return fit_abc_score_to_bars(abc, allowed, outro);",
+          "after": "    const auto added = allowed - retained_bars;\n    const auto outro = std::min(outro_bars == 0 ? 1U : outro_bars, added);\n    return fit_abc_score_to_bars(abc, allowed, outro, retained_bars);"
+        },
+        {
+          "before": "    std::uint32_t retained_bars) {",
+          "after": "    std::uint32_t retained_bars,\n    bool protect_retained_prefix) {"
+        },
+        {
+          "before": "    if (retained_bars != 0 && allowance < 1.0) {",
+          "after": "    if (protect_retained_prefix && retained_bars != 0 && allowance < 1.0) {"
+        },
+        {
+          "before": "    const auto added = allowed - retained_bars;\n    const auto outro = std::min(outro_bars == 0 ? 1U : outro_bars, added);\n    return fit_abc_score_to_bars(abc, allowed, outro, retained_bars);",
+          "after": "    const auto protected_bars = protect_retained_prefix ? retained_bars : 0U;\n    const auto added = allowed - protected_bars;\n    const auto outro = std::min(outro_bars == 0 ? 1U : outro_bars, added);\n    return fit_abc_score_to_bars(abc, allowed, outro, protected_bars);"
+        }
+      ]
+    },
+    {
+      "path": "src/generation_pipeline.cpp",
+      "beforeSha256": "709bf9b97b7c780f7def865b395fc5fbc6ca80a808b605773cd3f4702f3c885a",
+      "afterSha256": "3c3bf87e483dec905f162498203bb2a759b3254e046fa5fd472c9285c4e066a0",
+      "replacements": [
+        {
+          "before": "            if (target != 0) {\n                result.abc = fit_abc_score_to_bars(\n                    result.abc, target, std::min(effective.outro_bars, target));",
+          "after": "            if (target != 0) {\n                if (supplied_prefix_bars != 0 && target <= supplied_prefix_bars) {\n                    throw std::invalid_argument(\"YuE2 continuation target leaves no newly planned bars\");\n                }\n                const auto added = target - supplied_prefix_bars;\n                result.abc = fit_abc_score_to_bars(\n                    result.abc, target, std::min(effective.outro_bars, added), supplied_prefix_bars);"
+        },
+        {
+          "before": "            const auto minimum = total_minimum > prefix_frames\n                ? total_minimum - prefix_frames : 1U;",
+          "after": "            auto minimum = total_minimum > prefix_frames\n                ? total_minimum - prefix_frames : 1U;\n            if (!effective.semantic_prefix.empty() && effective.abc_prefix) {\n                const auto source_score = inspect_abc_score(*effective.abc_prefix, true);\n                if (source_score.bars != 0) {\n                    if (result.score_bars <= source_score.bars) {\n                        throw std::invalid_argument(\"YuE2 continuation plan must add score bars beyond its retained prefix\");\n                    }\n                    // Prefix notation may contain pickup padding and a projected\n                    // clock. It was already supplied with the real audio; none\n                    // of that score/audio difference is newly requested music.\n                    // Use the final fitting clock, not independently timed score\n                    // totals, because final meter/tempo may differ from input.\n                    AbcScoreInfo added_score;\n                    added_score.bars = result.score_bars - source_score.bars;\n                    added_score.duration_seconds = static_cast<double>(added_score.bars) *\n                        (result.score_duration_seconds / static_cast<double>(result.score_bars));\n                    budget = score_aligned_semantic_budget(added_score);\n                    minimum = static_cast<std::uint32_t>(std::ceil(added_score.duration_seconds * 25.0));\n                }\n            }"
+        },
+        {
+          "before": "        result.semantic_budget = semantic_sampling.max_tokens;\n        AutoregressiveResult semantic;",
+          "after": "        result.semantic_budget = semantic_sampling.max_tokens;\n        result.semantic_minimum = semantic_sampling.min_tokens;\n        AutoregressiveResult semantic;"
+        },
+        {
+          "before": "                result.semantic_budget = semantic_sampling.max_tokens;\n            }\n            StageTimer semantic_timer",
+          "after": "                result.semantic_budget = semantic_sampling.max_tokens;\n                result.semantic_minimum = semantic_sampling.min_tokens;\n            }\n            StageTimer semantic_timer"
+        },
+        {
+          "before": "                if (supplied_prefix_bars != 0 && target <= supplied_prefix_bars) {\n                    throw std::invalid_argument(\"YuE2 continuation target leaves no newly planned bars\");\n                }\n                const auto added = target - supplied_prefix_bars;\n                result.abc = fit_abc_score_to_bars(\n                    result.abc, target, std::min(effective.outro_bars, added), supplied_prefix_bars);",
+          "after": "                const auto protected_bars = effective.semantic_prefix.empty() ? 0U : supplied_prefix_bars;\n                if (protected_bars != 0 && target <= protected_bars) {\n                    throw std::invalid_argument(\"YuE2 continuation target leaves no newly planned bars\");\n                }\n                const auto added = target - protected_bars;\n                result.abc = fit_abc_score_to_bars(\n                    result.abc, target, std::min(effective.outro_bars, added), protected_bars);"
+        },
+        {
+          "before": "                supplied_prefix_bars);",
+          "after": "                supplied_prefix_bars, !effective.semantic_prefix.empty());"
+        }
+      ]
+    }
+  ]
+}

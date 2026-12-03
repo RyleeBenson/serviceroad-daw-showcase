@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "serviceroad.continuation.retained-source-archive.v1",
+  "filename": "pinned-native-source.tar.gz",
+  "sha256": "69174122d462484dca0fca0ef2d3dce9065bdc42ebb3e0aad4b85a3b76d7826d",
+  "byteCount": 5362579,
+  "fileCount": 2285,
+  "uncompressedFileBytes": 25772545,
+  "sourcePinsSha256": "49eff33119de68dfad1243141445b1c5297c313dea4fa8da109701c9cb09f41d",
+  "originalArchiveSha256": "e1877156f362279f88d5fb6a9b0cb329c8a16be329ac0c68b94a9374c6abb5fb",
+  "entryPrefix": "src/yuey.cpp/",
+  "deterministicMetadata": {
+    "gzipMtime": 0,
+    "gzipFilename": "",
+    "tarFormat": "PAX",
+    "tarMtime": 0,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0644",
+    "order": "sorted path"
+  },
+  "contents": "Exact pinned regular native source files only; no models, Git metadata, build output, cache, links, or credentials"
+}

@@ -1,0 +1,256 @@
+name: Configure or promote packaged web to Cloudflare Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Configure root, promote packaged web, or diagnose the existing root deployment read-only
+        type: choice
+        options: [promote, configure-root, diagnose-root]
+        default: promote
+      control_api_origin:
+        description: Configure-root only; exact owner-reviewed origin from the qualified Azure app readback
+        required: false
+        type: string
+      azure_run_id:
+        description: Configure-root only; exact successful Deploy CPU Control Plane to Azure run ID
+        required: false
+        type: string
+      azure_run_attempt:
+        description: Configure-root only; exact Azure run attempt with the qualified runtime receipt
+        required: false
+        type: string
+      ci_run_id:
+        description: Promote or diagnose-root; exact successful eligible CI run ID
+        required: false
+        type: string
+      ci_run_attempt:
+        description: Promote or diagnose-root; exact successful CI run attempt
+        required: false
+        type: string
+      tested_commit:
+        description: Promote or diagnose-root; exact packaged commit SHA (PR test-merge SHA for previews)
+        required: false
+        type: string
+      source_commit:
+        description: Current trusted workflow main SHA for configure/diagnose; source main or PR SHA for promote
+        required: true
+        type: string
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+
+env:
+  PAGES_ROOT_ACCESS_AUDIENCE: ${{ vars.PAGES_ROOT_ACCESS_AUDIENCE }}
+  PAGES_PREVIEW_ACCESS_AUDIENCE: ${{ vars.PAGES_PREVIEW_ACCESS_AUDIENCE }}
+  PAGES_PRODUCTION_DEPLOY_ENABLED: ${{ vars.PAGES_PRODUCTION_DEPLOY_ENABLED }}
+  PAGES_PREVIEW_DEPLOY_ENABLED: ${{ vars.PAGES_PREVIEW_DEPLOY_ENABLED }}
+  PAGES_PRODUCTION_ACCESS_VERIFIED: ${{ vars.PAGES_PRODUCTION_ACCESS_VERIFIED }}
+  PAGES_PREVIEW_ACCESS_VERIFIED: ${{ vars.PAGES_PREVIEW_ACCESS_VERIFIED }}
+  # Backend ARM qualification + read-back root bindings; not full frontend acceptance.
+  PAGES_PRODUCTION_RUNTIME_VERIFIED: ${{ vars.PAGES_PRODUCTION_RUNTIME_VERIFIED }}
+  PAGES_PRODUCTION_CONTROL_API_ORIGIN: ${{ vars.PAGES_PRODUCTION_CONTROL_API_ORIGIN }}
+  PAGES_PREVIEW_RUNTIME_VERIFIED: ${{ vars.PAGES_PREVIEW_RUNTIME_VERIFIED }}
+
+jobs:
+  diagnose-root:
+    if: >-
+      inputs.mode == 'diagnose-root' &&
+      github.repository == 'SelfMadeSE/ServiceRoadDAW' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor == 'SelfMadeSE' &&
+      github.actor_id == '273175456'
+    runs-on: ubuntu-24.04
+    concurrency:
+      group: pages-main
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          path: trusted
+          sparse-checkout: scripts/pages
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22.22.0
+      - name: Install only pinned browser verification tooling without credentials
+        run: |
+          mkdir -p "$RUNNER_TEMP/pages-tooling"
+          npm install --prefix "$RUNNER_TEMP/pages-tooling" --no-audit --no-fund --save-exact playwright@1.62.1
+          "$RUNNER_TEMP/pages-tooling/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Qualify current trusted workflow separately from the pinned historical main-push release
+        id: select
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 trusted/scripts/pages/diagnose_root.py select "$RUNNER_TEMP/pages-existing.json"
+          python3 trusted/scripts/pages/diagnose_root.py select "$RUNNER_TEMP/pages-existing-fresh.json"
+          cmp "$RUNNER_TEMP/pages-existing.json" "$RUNNER_TEMP/pages-existing-fresh.json"
+      - name: Read only the fixed project, list variants and exact deployment with sanitized diagnostics
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: python3 trusted/scripts/pages/diagnose_root.py readback "$RUNNER_TEMP/pages-existing.json"
+      - name: Independently check anonymous root, wildcard and existing hash Access interception
+        if: always() && steps.select.outcome == 'success'
+        env:
+          PAGES_BROWSER_TOOLING: ${{ runner.temp }}/pages-tooling
+        run: node trusted/scripts/pages/check_access.mjs "$RUNNER_TEMP/pages-existing.json" "$RUNNER_TEMP/pages-existing.log"
+
+  configure-root:
+    if: >-
+      inputs.mode == 'configure-root' &&
+      github.repository == 'SelfMadeSE/ServiceRoadDAW' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor == 'SelfMadeSE' &&
+      github.actor_id == '273175456'
+    runs-on: ubuntu-24.04
+    concurrency:
+      # Same lock as root asset promotion; setup never races that workflow lane.
+      group: pages-main
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          path: trusted
+          sparse-checkout: scripts/pages
+      - name: Qualify owner/current-main and immutable qualified Azure runtime receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 trusted/scripts/pages/configure_root.py select "$RUNNER_TEMP/pages-root-selection.json"
+      - name: Refuse owner, current-main or Azure evidence changes immediately before configuration
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 trusted/scripts/pages/configure_root.py select "$RUNNER_TEMP/pages-root-selection-fresh.json"
+          cmp "$RUNNER_TEMP/pages-root-selection.json" "$RUNNER_TEMP/pages-root-selection-fresh.json"
+      - name: Configure only two production bindings and require exact project readback
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: python3 trusted/scripts/pages/configure_root.py apply "$RUNNER_TEMP/pages-root-selection.json"
+
+  qualify:
+    # Absent flags are disabled. Owner dispatch is the explicit release approval.
+    if: >-
+      inputs.mode == 'promote' &&
+      github.repository == 'SelfMadeSE/ServiceRoadDAW' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor == 'SelfMadeSE' &&
+      github.actor_id == '273175456' &&
+      (vars.PAGES_PRODUCTION_DEPLOY_ENABLED == 'true' || vars.PAGES_PREVIEW_DEPLOY_ENABLED == 'true')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      branch: ${{ steps.select.outputs.branch }}
+    steps:
+      # Explicit main dispatch uses trusted workflow code, never the selected PR SHA.
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          path: trusted
+          sparse-checkout: |
+            scripts/pages
+            .github/workflows
+            services/control-plane
+      - name: Qualify owner/admin dispatch, exact CI commit and current main or same-repo PR
+        id: select
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          python3 trusted/scripts/pages/release.py select "$RUNNER_TEMP/pages-selection.json"
+
+  deploy:
+    needs: qualify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: pages-${{ needs.qualify.outputs.branch }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          path: trusted
+          sparse-checkout: |
+            scripts/pages
+            .github/workflows
+            services/control-plane
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22.22.0
+      - name: Install pinned official deploy tooling before credentials are available
+        run: |
+          mkdir -p "$RUNNER_TEMP/pages-tooling" "$RUNNER_TEMP/pages-upload"
+          npm install --prefix "$RUNNER_TEMP/pages-tooling" --no-audit --no-fund --save-exact wrangler@4.145.0 playwright@1.62.1
+          "$RUNNER_TEMP/pages-tooling/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Requalify owner-approved inputs and fetch one immutable CI artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          python3 trusted/scripts/pages/release.py select "$RUNNER_TEMP/pages-selection.json"
+          python3 trusted/scripts/pages/release.py download "$RUNNER_TEMP/pages-selection.json" "$RUNNER_TEMP/pages-release.zip"
+      - name: Verify archive, identity, checksums and paths without executing artifact code
+        run: python3 trusted/scripts/pages/artifact.py unpack "$RUNNER_TEMP/pages-release.zip" "$RUNNER_TEMP/pages-selection.json" "$RUNNER_TEMP/pages-upload/site"
+      - name: Require live anonymous Access interception on root and wildcard preview routes
+        env:
+          PAGES_BROWSER_TOOLING: ${{ runner.temp }}/pages-tooling
+        run: node trusted/scripts/pages/check_access.mjs "$RUNNER_TEMP/pages-selection.json"
+      - name: Require exact Direct Upload project, fail-closed Functions and approved production bindings
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: python3 trusted/scripts/pages/verify_deployment.py preflight
+      - name: Refuse a branch or PR update while approval or checks were running
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 trusted/scripts/pages/release.py select "$RUNNER_TEMP/pages-selection-fresh.json"
+          cmp "$RUNNER_TEMP/pages-selection.json" "$RUNNER_TEMP/pages-selection-fresh.json"
+      - name: Promote exact precompiled CI output (no application build or credentialed checkout)
+        working-directory: ${{ runner.temp }}/pages-upload
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: <CLOUDFLARE_ACCOUNT_ID>
+          XDG_CONFIG_HOME: ${{ runner.temp }}/pages-wrangler-config
+          WRANGLER_SEND_METRICS: 'false'
+          # Official Miniflare override: block Wrangler's automatic local startup profiler.
+          MINIFLARE_WORKERD_PATH: /usr/bin/false
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN"
+          BRANCH="$(python3 -c 'import json,os; print(json.load(open(os.environ["RUNNER_TEMP"]+"/pages-selection.json"))["branch"])')"
+          COMMIT="$(python3 -c 'import json,os; print(json.load(open(os.environ["RUNNER_TEMP"]+"/pages-selection.json"))["tested_commit"])')"
+          "$RUNNER_TEMP/pages-tooling/node_modules/.bin/wrangler" pages deploy site --project-name serviceroad-daw --branch "$BRANCH" --commit-hash "$COMMIT" --commit-dirty=false --no-bundle 2>&1 | tee "$RUNNER_TEMP/pages-deploy.log"
+      - name: Require successful Pages deployment readback for the exact hash, commit and branch
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: python3 trusted/scripts/pages/verify_deployment.py "$RUNNER_TEMP/pages-selection.json" "$RUNNER_TEMP/pages-deploy.log"
+      - name: Verify returned deployment hash, branch alias and root remain Access protected
+        env:
+          PAGES_BROWSER_TOOLING: ${{ runner.temp }}/pages-tooling
+        run: node trusted/scripts/pages/check_access.mjs "$RUNNER_TEMP/pages-selection.json" "$RUNNER_TEMP/pages-deploy.log"
+      - name: Record promoted artifact identity
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, os
+          p=json.load(open(os.environ['RUNNER_TEMP']+'/pages-selection.json'))
+          print('Pages branch:', p['branch'])
+          print('Packaged commit:', p['tested_commit'])
+          print('Source commit:', p['source_commit'])
+          print('CI run:', p['run_id'], 'attempt:', p['run_attempt'])
+          print('Artifact SHA-256:', p['artifact_digest'])
+          if p.get('mode') == 'built-frontend':
+            print('Build/package evidence only; offline product suites and live Studio acceptance were not run by this build.')
+          print('Anonymous Access redirects passed. Authenticated application acceptance remains separate.')
+          PY

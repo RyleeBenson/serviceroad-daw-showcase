@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import vm from 'node:vm';
+import ts from 'typescript';
+const read = name => readFile(new URL(`../src/lib/workspace/${name}`, import.meta.url), 'utf8');
+const source = await read('poll-visibility.ts');
+const js = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } }).outputText;
+test('visibility watcher pauses/resumes without querying anything itself and cleans up', () => {
+  let handler, removed = false, resumes = 0, pauses = 0;
+  const document = { visibilityState: 'visible', addEventListener(name, fn) { assert.equal(name, 'visibilitychange'); handler = fn; }, removeEventListener(name, fn) { assert.equal(name, 'visibilitychange'); assert.equal(fn, handler); removed = true; } };
+  const context = vm.createContext({ exports: {}, document }); vm.runInContext(js, context);
+  const cleanup = context.exports.watchPollingVisibility(() => resumes++, () => pauses++);
+  assert.equal(resumes, 0); assert.equal(pauses, 0);
+  document.visibilityState = 'hidden'; handler(); assert.equal(pauses, 1); assert.equal(resumes, 0);
+  document.visibilityState = 'visible'; handler(); assert.equal(resumes, 1);
+  cleanup(); assert.equal(removed, true);
+});
+test('reviewed planning issues no idle/hidden polls and leaves terminal proposal reconciliation to user/resume events', async () => {
+  const svelte = await read('ReviewedPlan.svelte');
+  const script = svelte.match(/<script lang="ts">([\s\S]*?)<\/script>/)[1];
+  const ast = ts.createSourceFile('component.ts', script, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+  const fn = ast.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === 'refreshPendingWork');
+  let calls = 0, visible = true;
+  const context = vm.createContext({ observedPlanning:null, busy:'', songId:'song', planningSubmission:null, editedPlanningInputs:false, planDirty:false, planDetailsDirty:false, compositionDirty:false, compositionRequestDirty:false, planningObservationStoppedId:'', brief:'',style:'',writeLyrics:false, refreshing: false, active: false, initialPlanPending: false, completedProposalMissing: false, isPollingVisible: () => visible, refresh: () => { calls++; } });
+  const observation=ast.statements.find(node=>ts.isFunctionDeclaration(node)&&node.name?.text==='shouldObservePlanning');
+  vm.runInContext(ts.transpileModule(observation.getText(ast),{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText,context);
+  vm.runInContext(ts.transpileModule(fn.getText(ast), { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText, context);
+  context.refreshPendingWork(); assert.equal(calls, 0);
+  context.active = true; visible = false; context.refreshPendingWork(); assert.equal(calls, 0);
+  visible = true; context.refreshPendingWork(); assert.equal(calls, 1);
+  context.active = false; context.completedProposalMissing = true; context.refreshPendingWork(); assert.equal(calls, 1);
+  context.refreshPendingWork(); assert.equal(calls, 1, 'terminal missing proposal never creates a recurring server read');
+  const recovery = ast.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === 'refreshVisibleRecovery');
+  vm.runInContext(ts.transpileModule(recovery.getText(ast), { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText, context);
+  context.refreshVisibleRecovery(); assert.equal(calls, 2, 'an explicit resume can reconcile terminal work once');
+  context.completedProposalMissing = false; context.refreshVisibleRecovery(); assert.equal(calls, 2);
+});

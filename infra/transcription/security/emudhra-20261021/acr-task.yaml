@@ -1,0 +1,21 @@
+version: v1.1.0
+steps:
+  - id: build-dsh-security
+    build: --pull --build-arg SECURITY_BUILD_NONCE={{.Run.ID}} -f Dockerfile.dsh -t {{.Run.Registry}}/service-road-transcription:emudhra-dsh-{{.Run.ID}} .
+    timeout: 750
+    retries: 0
+    repeat: 0
+  - id: build-legacy-security
+    build: --pull --build-arg SECURITY_BUILD_NONCE={{.Run.ID}} -f Dockerfile.legacy -t {{.Run.Registry}}/service-road-transcription:emudhra-legacy-{{.Run.ID}} .
+    timeout: 750
+    retries: 0
+    repeat: 0
+    when: ['build-dsh-security']
+  - id: push-dsh-security
+    push: ['{{.Run.Registry}}/service-road-transcription:emudhra-dsh-{{.Run.ID}}']
+    timeout: 150
+    when: ['build-legacy-security']
+  - id: push-legacy-security
+    push: ['{{.Run.Registry}}/service-road-transcription:emudhra-legacy-{{.Run.ID}}']
+    timeout: 150
+    when: ['push-dsh-security']

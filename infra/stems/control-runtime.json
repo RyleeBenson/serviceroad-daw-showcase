@@ -1,0 +1,16 @@
+{
+  "jobResourceId": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.App/jobs/sr-stems-t4",
+  "imageDigest": "sha256:5ad07efe51a9aa2746d5b82c2b136c5c08db641a21e9185d54488b22c0374b27",
+  "container": {
+    "name": "stems",
+    "image": "srdawcpua4211249wus3.azurecr.io/service-road-stems@sha256:5ad07efe51a9aa2746d5b82c2b136c5c08db641a21e9185d54488b22c0374b27",
+    "resources": { "cpu": 8, "memory": "56Gi" },
+    "env": [
+      { "name": "STEMS_STORAGE_ACCOUNT", "value": "<storage-account>" },
+      { "name": "STEMS_STORAGE_CONTAINER", "value": "service-road-assets" },
+      { "name": "AZURE_CLIENT_ID", "value": "987fba0a-1737-4d8f-958f-9d946c1bd889" }
+    ]
+  },
+  "pollMs": 5000,
+  "timeoutMs": 1100000
+}

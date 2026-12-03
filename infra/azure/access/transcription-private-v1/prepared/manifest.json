@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "status": "prepared-not-applied",
+  "subscriptionId": "a4211249-b721-479a-be91-2df04ba5dfe8",
+  "tenantId": "3a90e527-7993-406a-b98f-bd6afd16e869",
+  "workerIdentityResourceId": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-sr-transcription-t4",
+  "workerIdentity": {
+    "createdAtObserved": "2026-10-05T02:53:23Z",
+    "approvalRequestMessage": "Sentinel_57b4c86abefc8191acf9c0ea9dc1ecf9",
+    "approvalMessage": "Sentinel_a6058007fb988191b35895c8a3cfd977",
+    "name": "id-sr-transcription-t4",
+    "resourceId": "/subscriptions/<SUBSCRIPTION_ID>/resourcegroups/<resource-group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-sr-transcription-t4",
+    "clientId": "10eb8cc4-577b-49ea-a89e-823183d3122a",
+    "principalId": "d32e43cf-5731-4b67-b32f-0ab89fb3bb5d",
+    "location": "westus3",
+    "jobCreated": false,
+    "roleAssignmentsCreated": false,
+    "tenantId": "3a90e527-7993-406a-b98f-bd6afd16e869",
+    "registry": {
+      "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.ContainerRegistry/registries/srdawcpua4211249wus3",
+      "loginServer": "srdawcpua4211249wus3.azurecr.io",
+      "sku": "Basic"
+    }
+  },
+  "jobResourceId": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.App/jobs/sr-transcription-t4",
+  "storageAccountResourceId": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.Storage/storageAccounts/<storage-account>",
+  "containerResourceId": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.Storage/storageAccounts/<storage-account>/blobServices/default/containers/service-road-assets",
+  "registryResourceId": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.ContainerRegistry/registries/srdawcpua4211249wus3",
+  "imageRepository": "service-road-transcription",
+  "registryMode": "LegacyRegistryPermissions",
+  "registryPermissionBoundary": "Entire exact registry: AcrPull cannot be restricted to this repository in the current mode.",
+  "roleDefinitions": [
+    {
+      "key": "blob-read",
+      "id": "/subscriptions/<SUBSCRIPTION_ID>/providers/Microsoft.Authorization/roleDefinitions/0f5cd5e3-d1ea-5a2b-8c92-02a4daf797f2",
+      "request": {
+        "properties": {
+          "roleName": "Service Road Transcription Blob Read v1",
+          "description": "Private transcription v1: Service Road Transcription Blob Read v1; use only reviewed exact-resource conditioned assignments.",
+          "type": "CustomRole",
+          "assignableScopes": [
+            "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>"
+          ],
+          "permissions": [
+            {
+              "actions": [],
+              "notActions": [],
+              "dataActions": [
+                "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read"
+              ],
+              "notDataActions": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "evidence-create",
+      "id": "/subscriptions/<SUBSCRIPTION_ID>/providers/Microsoft.Authorization/roleDefinitions/8b11380f-37ef-5b64-9306-654d62a46b98",
+      "request": {
+        "properties": {
+          "roleName": "Service Road Transcription Evidence Create v1",
+          "description": "Private transcription v1: Service Road Transcription Evidence Create v1; use only reviewed exact-resource conditioned assignments.",
+          "type": "CustomRole",
+          "assignableScopes": [
+            "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>"
+          ],
+          "permissions": [
+            {
+              "actions": [],
+              "notActions": [],
+              "dataActions": [
+                "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/add/action"
+              ],
+              "notDataActions": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "runtime-job",
+      "id": "/subscriptions/<SUBSCRIPTION_ID>/providers/Microsoft.Authorization/roleDefinitions/f1738a44-8f22-56dc-a0c7-4e37b3e4078c",
+      "request": {
+        "properties": {
+          "roleName": "Service Road Transcription Exact Job Runtime v1",
+          "description": "Private transcription v1: Service Road Transcription Exact Job Runtime v1; use only reviewed exact-resource conditioned assignments.",
+          "type": "CustomRole",
+          "assignableScopes": [
+            "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>"
+          ],
+          "permissions": [
+            {
+              "actions": [
+                "Microsoft.App/jobs/read",
+                "Microsoft.App/jobs/executions/read",
+                "Microsoft.App/jobs/execution/read",
+                "Microsoft.App/jobs/start/action",
+                "Microsoft.App/jobs/stop/execution/action"
+              ],
+              "notActions": [],
+              "dataActions": [],
+              "notDataActions": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "deploy-job-read",
+      "id": "/subscriptions/<SUBSCRIPTION_ID>/providers/Microsoft.Authorization/roleDefinitions/ce349de1-36e5-5d5d-9a46-123fd912a7f3",
+      "request": {
+        "properties": {
+          "roleName": "Service Road Transcription Exact Job Inspect v1",
+          "description": "Private transcription v1: Service Road Transcription Exact Job Inspect v1; use only reviewed exact-resource conditioned assignments.",
+          "type": "CustomRole",
+          "assignableScopes": [
+            "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>"
+          ],
+          "permissions": [
+            {
+              "actions": [
+                "Microsoft.App/jobs/read",
+                "Microsoft.App/jobs/executions/read",
+                "Microsoft.App/jobs/execution/read"
+              ],
+              "notActions": [],
+              "dataActions": [],
+              "notDataActions": []
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "roleAssignments": [
+    {
+      "key": "worker-read-prepared-dispatch-evidence",
+      "scope": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.Storage/storageAccounts/<storage-account>/blobServices/default/containers/service-road-assets",
+      "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.Storage/storageAccounts/<storage-account>/blobServices/default/containers/service-road-assets/providers/Microsoft.Authorization/roleAssignments/33fed8eb-ca02-5a75-9b51-aa4677872060",
+      "request": {
+        "properties": {
+          "principalId": "d32e43cf-5731-4b67-b32f-0ab89fb3bb5d",
+          "principalType": "ServicePrincipal",
+          "roleDefinitionId": "/subscriptions/<SUBSCRIPTION_ID>/providers/Microsoft.Authorization/roleDefinitions/0f5cd5e3-d1ea-5a2b-8c92-02a4daf797f2",
+          "description": "Approved dedicated private transcription connection; worker-read-prepared-dispatch-evidence",
+          "condition": "(!(ActionMatches{'Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read'} AND SubOperationMatches{'Blob.List'}))\nAND\n(\n  !(ActionMatches{'Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read'} AND NOT SubOperationMatches{'Blob.List'})\n  OR\n  (\n    @Resource[Microsoft.Storage/storageAccounts/blobServices/containers:name] StringEquals 'service-road-assets'\n    AND\n    @Resource[Microsoft.Storage/storageAccounts/blobServices/containers/blobs:path] ForAnyOfAnyValues:StringLike {'transcription-inputs/????????-????-????-????-????????????/????????-????-????-????-????????????/prepared-????????????????????????????????????????????????????????????????.wav', 'transcription-dispatch/????????-????-????-????-????????????/????????-????-????-????-????????????/manifest.json', 'transcription-dispatch/????????-????-????-????-????????????/????????-????-????-????-????????????/cancel_requested.json', 'transcription-job-evidence/????????-????-????-????-????????????/????????-????-????-????-????????????/worker_started.json', 'transcription-job-evidence/????????-????-????-????-????????????/????????-????-????-????-????????????/raw_response.json', 'transcription-job-evidence/????????-????-????-????-????????????/????????-????-????-????-????????????/terminal.json', 'transcription-job-evidence/????????-????-????-????-????????????/????????-????-????-????-????????????/runtime_????????????????????????????????????????????????????????????????.json'}\n  )\n)",
+          "conditionVersion": "2.0"
+        }
+      },
+      "requiresWorkerReadback": false
+    },
+    {
+      "key": "worker-create-evidence",
+      "scope": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.Storage/storageAccounts/<storage-account>/blobServices/default/containers/service-road-assets",
+      "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.Storage/storageAccounts/<storage-account>/blobServices/default/containers/service-road-assets/providers/Microsoft.Authorization/roleAssignments/b286d4c7-0190-52fc-9fb9-28fd409a62a4",
+      "request": {
+        "properties": {
+          "principalId": "d32e43cf-5731-4b67-b32f-0ab89fb3bb5d",
+          "principalType": "ServicePrincipal",
+          "roleDefinitionId": "/subscriptions/<SUBSCRIPTION_ID>/providers/Microsoft.Authorization/roleDefinitions/8b11380f-37ef-5b64-9306-654d62a46b98",
+          "description": "Approved dedicated private transcription connection; worker-create-evidence",
+          "condition": "(\n  !(ActionMatches{'Microsoft.Storage/storageAccounts/blobServices/containers/blobs/add/action'})\n  OR\n  (\n    @Resource[Microsoft.Storage/storageAccounts/blobServices/containers:name] StringEquals 'service-road-assets'\n    AND\n    @Resource[Microsoft.Storage/storageAccounts/blobServices/containers/blobs:path] ForAnyOfAnyValues:StringLike {'transcription-job-evidence/????????-????-????-????-????????????/????????-????-????-????-????????????/worker_started.json', 'transcription-job-evidence/????????-????-????-????-????????????/????????-????-????-????-????????????/raw_response.json', 'transcription-job-evidence/????????-????-????-????-????????????/????????-????-????-????-????????????/terminal.json', 'transcription-job-evidence/????????-????-????-????-????????????/????????-????-????-????-????????????/runtime_????????????????????????????????????????????????????????????????.json'}\n  )\n)",
+          "conditionVersion": "2.0"
+        }
+      },
+      "requiresWorkerReadback": false
+    },
+    {
+      "key": "worker-registry-pull",
+      "scope": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.ContainerRegistry/registries/srdawcpua4211249wus3",
+      "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.ContainerRegistry/registries/srdawcpua4211249wus3/providers/Microsoft.Authorization/roleAssignments/6ffb8488-7541-58ef-8444-270bab56d665",
+      "request": {
+        "properties": {
+          "principalId": "d32e43cf-5731-4b67-b32f-0ab89fb3bb5d",
+          "principalType": "ServicePrincipal",
+          "roleDefinitionId": "/subscriptions/<SUBSCRIPTION_ID>/providers/Microsoft.Authorization/roleDefinitions/7f951dda-4ed3-4680-a7ca-43fe172d538d",
+          "description": "Approved dedicated private transcription connection; worker-registry-pull"
+        }
+      },
+      "requiresWorkerReadback": false
+    },
+    {
+      "key": "deploy-read-admission",
+      "scope": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.Storage/storageAccounts/<storage-account>/blobServices/default/containers/service-road-assets",
+      "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.Storage/storageAccounts/<storage-account>/blobServices/default/containers/service-road-assets/providers/Microsoft.Authorization/roleAssignments/c4643c8c-1e30-59c7-a5a7-89b46ccefe3a",
+      "request": {
+        "properties": {
+          "principalId": "64bae792-6607-4cb3-846f-60b65f273f88",
+          "principalType": "ServicePrincipal",
+          "roleDefinitionId": "/subscriptions/<SUBSCRIPTION_ID>/providers/Microsoft.Authorization/roleDefinitions/0f5cd5e3-d1ea-5a2b-8c92-02a4daf797f2",
+          "description": "Approved dedicated private transcription connection; deploy-read-admission",
+          "condition": "(!(ActionMatches{'Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read'} AND SubOperationMatches{'Blob.List'}))\nAND\n(\n  !(ActionMatches{'Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read'} AND NOT SubOperationMatches{'Blob.List'})\n  OR\n  (\n    @Resource[Microsoft.Storage/storageAccounts/blobServices/containers:name] StringEquals 'service-road-assets'\n    AND\n    @Resource[Microsoft.Storage/storageAccounts/blobServices/containers/blobs:path] StringEquals 'transcription-dispatch/admission.json'\n  )\n)",
+          "conditionVersion": "2.0"
+        }
+      },
+      "requiresWorkerReadback": false
+    },
+    {
+      "key": "deploy-inspect-job",
+      "scope": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.App/jobs/sr-transcription-t4",
+      "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.App/jobs/sr-transcription-t4/providers/Microsoft.Authorization/roleAssignments/a811d230-0a2c-5f61-88b9-efcfd6885346",
+      "request": {
+        "properties": {
+          "principalId": "64bae792-6607-4cb3-846f-60b65f273f88",
+          "principalType": "ServicePrincipal",
+          "roleDefinitionId": "/subscriptions/<SUBSCRIPTION_ID>/providers/Microsoft.Authorization/roleDefinitions/ce349de1-36e5-5d5d-9a46-123fd912a7f3",
+          "description": "Approved dedicated private transcription connection; deploy-inspect-job"
+        }
+      },
+      "requiresWorkerReadback": false
+    },
+    {
+      "key": "runtime-operate-job",
+      "scope": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.App/jobs/sr-transcription-t4",
+      "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<resource-group>/providers/Microsoft.App/jobs/sr-transcription-t4/providers/Microsoft.Authorization/roleAssignments/fe46c224-1ecc-5634-b1a2-9e9793c1a7a3",
+      "request": {
+        "properties": {
+          "principalId": "c6d53a8b-2394-4a3c-9817-a6d9ff54f94e",
+          "principalType": "ServicePrincipal",
+          "roleDefinitionId": "/subscriptions/<SUBSCRIPTION_ID>/providers/Microsoft.Authorization/roleDefinitions/f1738a44-8f22-56dc-a0c7-4e37b3e4078c",
+          "description": "Approved dedicated private transcription connection; runtime-operate-job"
+        }
+      },
+      "requiresWorkerReadback": false
+    }
+  ],
+  "blobPatternSemantics": "Case-sensitive fixed-width StringLike masks. Azure ABAC does not enforce UUID/hex alphabets or per-attempt ownership. Worker code supplies those checks.",
+  "evidenceWriteMode": "Create-only add/action. Put Blob new block blobs; no write/overwrite, delete, list, tags or ACL permissions.",
+  "noLiveClaims": [
+    "No cloud mutation executed by this renderer.",
+    "No effective-access proof until complete inherited grants and principal-authenticated tests are verified.",
+    "No Private Link or WORM claim."
+  ]
+}
